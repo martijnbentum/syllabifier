@@ -1,0 +1,534 @@
+{
+  "en": {
+    "language": "en",
+    "audit": {
+      "source_rows": 160595,
+      "alternate_pronunciations": 96228,
+      "accepted_pronunciations_before_deduplication": 198425,
+      "normalized_source_phone_tokens": 113177,
+      "linking_r_tokens_retained": 9268,
+      "duplicates_within_lemma": 65374,
+      "multiword_pronunciations": 58317,
+      "invalid_nucleus_pronunciations": 81,
+      "unparsable_rows": 0,
+      "empty_pronunciations": 0,
+      "accepted_examples": 133051,
+      "source": "CELEX-2",
+      "source_file": "EPW.CD",
+      "source_sha256": "2546317253c19d320ed66b43ad97c74588471c53cc8b2a45a629c6f72dd56ec8",
+      "phone_roles": {
+        "aʊ": [
+          "vowel"
+        ],
+        "b": [
+          "consonant"
+        ],
+        "d": [
+          "consonant"
+        ],
+        "dʒ": [
+          "consonant"
+        ],
+        "eɪ": [
+          "vowel"
+        ],
+        "f": [
+          "consonant"
+        ],
+        "h": [
+          "consonant"
+        ],
+        "iː": [
+          "vowel"
+        ],
+        "j": [
+          "consonant"
+        ],
+        "k": [
+          "consonant"
+        ],
+        "l": [
+          "consonant"
+        ],
+        "l̩": [
+          "syllabic_consonant"
+        ],
+        "m": [
+          "consonant"
+        ],
+        "m̩": [
+          "syllabic_consonant"
+        ],
+        "n": [
+          "consonant"
+        ],
+        "n̩": [
+          "syllabic_consonant"
+        ],
+        "p": [
+          "consonant"
+        ],
+        "s": [
+          "consonant"
+        ],
+        "t": [
+          "consonant"
+        ],
+        "tʃ": [
+          "consonant"
+        ],
+        "uː": [
+          "vowel"
+        ],
+        "v": [
+          "consonant"
+        ],
+        "w": [
+          "consonant"
+        ],
+        "x": [
+          "consonant"
+        ],
+        "z": [
+          "consonant"
+        ],
+        "æ": [
+          "vowel"
+        ],
+        "æ̃": [
+          "vowel"
+        ],
+        "æ̃ː": [
+          "vowel"
+        ],
+        "ð": [
+          "consonant"
+        ],
+        "ŋ": [
+          "consonant"
+        ],
+        "ŋ̩": [
+          "syllabic_consonant"
+        ],
+        "ɑɪ": [
+          "vowel"
+        ],
+        "ɑː": [
+          "vowel"
+        ],
+        "ɑ̃ː": [
+          "vowel"
+        ],
+        "ɒ": [
+          "vowel"
+        ],
+        "ɒ̃ː": [
+          "vowel"
+        ],
+        "ɔɪ": [
+          "vowel"
+        ],
+        "ɔː": [
+          "vowel"
+        ],
+        "ə": [
+          "vowel"
+        ],
+        "əʊ": [
+          "vowel"
+        ],
+        "ɛ": [
+          "vowel"
+        ],
+        "ɛə": [
+          "vowel"
+        ],
+        "ɜː": [
+          "vowel"
+        ],
+        "ɡ": [
+          "consonant"
+        ],
+        "ɪ": [
+          "vowel"
+        ],
+        "ɪə": [
+          "vowel"
+        ],
+        "ɹ": [
+          "consonant"
+        ],
+        "ʃ": [
+          "consonant"
+        ],
+        "ʊ": [
+          "vowel"
+        ],
+        "ʊə": [
+          "vowel"
+        ],
+        "ʌ": [
+          "vowel"
+        ],
+        "ʒ": [
+          "consonant"
+        ],
+        "θ": [
+          "consonant"
+        ]
+      },
+      "grouping": "primary lemma id; word id when lemma id is missing",
+      "ambisyllabicity": "CELEX exporter partition; no duplicated phones",
+      "normalization": "NFC; DISC g -> ɡ; DISC w -> w; English r/R -> ɹ; German R -> r",
+      "linking_r_policy": "retain DISC R as rhotic phone; optional linking semantics are not generated at inference",
+      "split": {
+        "train": 106671,
+        "dev": 12951,
+        "test": 13429
+      },
+      "cross_split_overlap": {
+        "train_dev": {
+          "phone_sequences": 2382,
+          "identically_labeled": 2375
+        },
+        "train_test": {
+          "phone_sequences": 2487,
+          "identically_labeled": 2479
+        },
+        "dev_test": {
+          "phone_sequences": 414,
+          "identically_labeled": 414
+        }
+      },
+      "phone_sequences_with_conflicting_labels": 99
+    },
+    "test": {
+      "maximal_onset": {
+        "word_accuracy": 0.9040137016903715,
+        "precision": 0.9479712297709327,
+        "recall": 0.9479712297709327,
+        "f1": 0.9479712297709327,
+        "n": 13429,
+        "failed": 0
+      },
+      "counts": {
+        "word_accuracy": 0.9406508302926503,
+        "precision": 0.9682198420764601,
+        "recall": 0.9682198420764601,
+        "f1": 0.9682198420764601,
+        "n": 13429,
+        "failed": 0
+      },
+      "classifier": {
+        "word_accuracy": 0.9728200163824559,
+        "precision": 0.9856539754514894,
+        "recall": 0.9856539754514894,
+        "f1": 0.9856539754514894,
+        "n": 13429,
+        "failed": 0
+      }
+    },
+    "test_unseen_phone_sequences": {
+      "maximal_onset": {
+        "word_accuracy": 0.8897993003130179,
+        "precision": 0.9456588805641252,
+        "recall": 0.9456588805641252,
+        "f1": 0.9456588805641252,
+        "n": 10862,
+        "failed": 0
+      },
+      "counts": {
+        "word_accuracy": 0.9336218007733382,
+        "precision": 0.9677390921110621,
+        "recall": 0.9677390921110621,
+        "f1": 0.9677390921110621,
+        "n": 10862,
+        "failed": 0
+      },
+      "classifier": {
+        "word_accuracy": 0.9691585343399006,
+        "precision": 0.9851476421330982,
+        "recall": 0.9851476421330982,
+        "f1": 0.9851476421330982,
+        "n": 10862,
+        "failed": 0
+      }
+    },
+    "caveat": "lemma-disjoint; homophones may cross partitions; agreement with CELEX partition conventions, not all dialects"
+  },
+  "de": {
+    "language": "de",
+    "audit": {
+      "source_rows": 365530,
+      "alternate_pronunciations": 0,
+      "accepted_pronunciations_before_deduplication": 321093,
+      "normalized_source_phone_tokens": 75512,
+      "multiword_pronunciations": 44429,
+      "duplicates_within_lemma": 233,
+      "invalid_nucleus_pronunciations": 6,
+      "unparsable_rows": 2,
+      "empty_pronunciations": 0,
+      "linking_r_tokens_retained": 0,
+      "accepted_examples": 320860,
+      "source": "CELEX-2",
+      "source_file": "GPW.CD",
+      "source_sha256": "549000a7494a95a2ba9cde6f1ac7defb790847d05895bb3d860753298f241fd5",
+      "phone_roles": {
+        "a": [
+          "vowel"
+        ],
+        "ai": [
+          "vowel"
+        ],
+        "au": [
+          "vowel"
+        ],
+        "aʊ": [
+          "vowel"
+        ],
+        "aː": [
+          "vowel"
+        ],
+        "b": [
+          "consonant"
+        ],
+        "d": [
+          "consonant"
+        ],
+        "dʒ": [
+          "consonant"
+        ],
+        "eɪ": [
+          "vowel"
+        ],
+        "eː": [
+          "vowel"
+        ],
+        "f": [
+          "consonant"
+        ],
+        "h": [
+          "consonant"
+        ],
+        "iː": [
+          "vowel"
+        ],
+        "j": [
+          "consonant"
+        ],
+        "k": [
+          "consonant"
+        ],
+        "l": [
+          "consonant"
+        ],
+        "m": [
+          "consonant"
+        ],
+        "n": [
+          "consonant"
+        ],
+        "oː": [
+          "vowel"
+        ],
+        "p": [
+          "consonant"
+        ],
+        "pf": [
+          "consonant"
+        ],
+        "r": [
+          "consonant"
+        ],
+        "s": [
+          "consonant"
+        ],
+        "t": [
+          "consonant"
+        ],
+        "ts": [
+          "consonant"
+        ],
+        "tʃ": [
+          "consonant"
+        ],
+        "uː": [
+          "vowel"
+        ],
+        "v": [
+          "consonant"
+        ],
+        "w": [
+          "consonant"
+        ],
+        "x": [
+          "consonant"
+        ],
+        "yː": [
+          "vowel"
+        ],
+        "z": [
+          "consonant"
+        ],
+        "æ": [
+          "vowel"
+        ],
+        "æ̃": [
+          "vowel"
+        ],
+        "æ̃ː": [
+          "vowel"
+        ],
+        "øː": [
+          "vowel"
+        ],
+        "ŋ": [
+          "consonant"
+        ],
+        "œ": [
+          "vowel"
+        ],
+        "œ̃ː": [
+          "vowel"
+        ],
+        "ɑ": [
+          "vowel"
+        ],
+        "ɑɪ": [
+          "vowel"
+        ],
+        "ɑː": [
+          "vowel"
+        ],
+        "ɑ̃ː": [
+          "vowel"
+        ],
+        "ɒ̃ː": [
+          "vowel"
+        ],
+        "ɔ": [
+          "vowel"
+        ],
+        "ɔy": [
+          "vowel"
+        ],
+        "ɔɪ": [
+          "vowel"
+        ],
+        "ɔː": [
+          "vowel"
+        ],
+        "ə": [
+          "vowel"
+        ],
+        "ɛ": [
+          "vowel"
+        ],
+        "ɛː": [
+          "vowel"
+        ],
+        "ɜː": [
+          "vowel"
+        ],
+        "ɡ": [
+          "consonant"
+        ],
+        "ɪ": [
+          "vowel"
+        ],
+        "ʃ": [
+          "consonant"
+        ],
+        "ʊ": [
+          "vowel"
+        ],
+        "ʌ": [
+          "vowel"
+        ],
+        "ʏ": [
+          "vowel"
+        ],
+        "ʒ": [
+          "consonant"
+        ]
+      },
+      "grouping": "primary lemma id; word id when lemma id is missing",
+      "ambisyllabicity": "CELEX exporter partition; no duplicated phones",
+      "normalization": "NFC; DISC g -> ɡ; DISC w -> w; English r/R -> ɹ; German R -> r",
+      "linking_r_policy": "retain DISC R as rhotic phone; optional linking semantics are not generated at inference",
+      "split": {
+        "train": 257231,
+        "dev": 31585,
+        "test": 32044
+      },
+      "cross_split_overlap": {
+        "train_dev": {
+          "phone_sequences": 1737,
+          "identically_labeled": 1732
+        },
+        "train_test": {
+          "phone_sequences": 1680,
+          "identically_labeled": 1675
+        },
+        "dev_test": {
+          "phone_sequences": 259,
+          "identically_labeled": 259
+        }
+      },
+      "phone_sequences_with_conflicting_labels": 35
+    },
+    "test": {
+      "maximal_onset": {
+        "word_accuracy": 0.7257208837847959,
+        "precision": 0.8780972093526997,
+        "recall": 0.8780972093526997,
+        "f1": 0.8780972093526997,
+        "n": 32044,
+        "failed": 0
+      },
+      "counts": {
+        "word_accuracy": 0.8167519660466858,
+        "precision": 0.9235490198438008,
+        "recall": 0.9235490198438008,
+        "f1": 0.9235490198438008,
+        "n": 32044,
+        "failed": 0
+      },
+      "classifier": {
+        "word_accuracy": 0.9775933091998502,
+        "precision": 0.9913356358078917,
+        "recall": 0.9913356358078917,
+        "f1": 0.9913356358078917,
+        "n": 32044,
+        "failed": 0
+      }
+    },
+    "test_unseen_phone_sequences": {
+      "maximal_onset": {
+        "word_accuracy": 0.7180501962336334,
+        "precision": 0.8772329770535915,
+        "recall": 0.8772329770535915,
+        "f1": 0.8772329770535915,
+        "n": 30321,
+        "failed": 0
+      },
+      "counts": {
+        "word_accuracy": 0.8114837901124633,
+        "precision": 0.9228641901487405,
+        "recall": 0.9228641901487405,
+        "f1": 0.9228641901487405,
+        "n": 30321,
+        "failed": 0
+      },
+      "classifier": {
+        "word_accuracy": 0.9766828270835395,
+        "precision": 0.9911677504546926,
+        "recall": 0.9911677504546926,
+        "f1": 0.9911677504546926,
+        "n": 30321,
+        "failed": 0
+      }
+    },
+    "caveat": "lemma-disjoint; homophones may cross partitions; agreement with CELEX partition conventions, not all dialects"
+  }
+}

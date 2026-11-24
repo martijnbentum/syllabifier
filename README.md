@@ -1,0 +1,160 @@
+# syllabifier
+
+A dependency-free runtime for phonological syllabification of **IPA phone
+lists**, with explicit language and method selection.
+
+This is a local first version. English and German have CELEX-derived profiles
+and trained count/classifier models. French, Italian, and Spanish have
+experimental maximal-onset profiles, with no corpus training or held-out
+accuracy claim yet. Dutch remains in the separate `dutch_syllabifier` package
+until its compatibility migration.
+
+| Language | Code | Maximal onset | Counts / classifier |
+| --- | --- | --- | --- |
+| English | `en` | CELEX-observed training clusters | CELEX-trained |
+| German | `de` | CELEX-observed training clusters | CELEX-trained |
+| French | `fr` | Experimental rule table | Unavailable |
+| Italian | `it` | Experimental rule table | Unavailable |
+| Spanish | `es` | Experimental rule table | Unavailable |
+
+Source varieties describe coverage. Users decide whether a model suits their
+pronunciations; the API does not require a dialect match. Known-phone checks
+still apply to the selected inventory.
+
+## Setup
+
+Use Python 3.12 and uv from this repository:
+
+```bash
+uv venv .venv --python 3.12
+uv sync
+.venv/bin/python -m pytest
+```
+
+Install this checkout into another uv-managed project with
+`uv add /path/to/syllabifier`. No public package release has been made.
+
+## Syllabification
+
+```python
+from syllabifier import syllabify, resyllabify_phones, boundary_indices
+
+syllabify(['k', 'a', 's', 'a'], language='es')
+# [Syllable(['k', 'a']), Syllable(['s', 'a'])]
+
+boundary_indices(['k', 'a', 's', 'a'], language='es')
+# [2]
+
+resyllabify_phones(['p', 'a', 't', 't', 'o'], language='it')
+# [['p', 'a', 't'], ['t', 'o']]
+```
+
+Input must be a sequence of phone labels or objects with `.label`. A plain
+IPA string is rejected. Multi-character phones such as `tʃ`, diphthongs, and
+nasal vowels remain atomic. No spelling, stress, or morphology is required.
+Explicitly syllabic consonants such as `l̩` can be nuclei in the CELEX profiles.
+Separate vowel phones form separate nuclei; use a supported diphthong token
+or explicit glide where that is the intended transcription.
+
+Italian geminates provisionally use doubled tokens so a boundary can fall
+between them. A single `tː` is not silently expanded. Caller phone objects and
+labels are never rewritten, even when lookup accepts an alias.
+
+```python
+from syllabifier import ClassifierSyllabifier, CountSyllabifier
+
+model = ClassifierSyllabifier(language='en')
+groups = model.syllabify(['k', 'æ', 't'])
+starts = model.boundary_indices(['k', 'æ', 't'])
+
+# Equivalent method selection through the shared API:
+groups = syllabify(['k', 'æ', 't'], language='en', method='classifier')
+groups = syllabify(['k', 'æ', 't'], language='en', method=model)
+```
+
+Methods are `maximal_onset` (default), `counts`, and `classifier`. Unsupported
+languages, unavailable models, and mismatched model languages raise
+`ConfigurationError`. Unknown phone labels and missing nuclei raise
+`ValueError`. There is no fallback to another language or method.
+
+## Legality and stored boundaries
+
+```python
+from syllabifier import Legality, check_syllabification, is_legal_syllable
+
+verdict = Legality.judge(['k', 'a'], language='es')
+assert verdict.ok
+result = check_syllabification([['k', 'a'], ['s', 'a']], language='es')
+assert result.ok
+```
+
+Legality is a separate phonotactic judgment. Findings are `no_nucleus`,
+`multiple_nuclei`, `illegal_onset`, and `unlisted_coda`. Unlisted codas are
+advisory and do not make a syllable illegal. These tables are not exhaustive
+linguistic authorities: CELEX clusters are observed in the training split;
+the Romance profiles are provisional authored tables.
+
+Boundary checking accepts the same `method` selection. `Result.ok` requires
+both legal current syllables and boundaries matching that method.
+`Result.boundaries_match` exposes agreement separately. Results retain
+`.current`, `.suggested`, `.input`, `.reason`, `.uncheckable`,
+`.current_groups`, `.suggested_groups`, and `.method`.
+
+## phraser and duck-typed objects
+
+```python
+from syllabifier import analyse_word, analyse_phrase, is_valid_phrase
+
+# word.syllables holds syllables with .phones:
+result = analyse_word(word, language='en', method='classifier')
+
+# Check a flat phrase, allowing boundaries to move across words:
+result = analyse_phrase(phrase, language='en')
+
+# Or keep each word independent (requires phrase.words):
+result = analyse_phrase(phrase, language='en', cross_word_boundaries=False)
+valid = is_valid_phrase(phrase, language='en', cross_word_boundaries=False)
+```
+
+Also available: `analyse_syllable`, `is_valid_syllable`, and `is_valid_word`.
+The analysis helpers turn malformed input into falsy uncheckable Results;
+configuration errors still raise so an unavailable model cannot masquerade
+as bad input. A well-formed syllable with no nucleus receives a failing
+legality verdict. It is distinct from an input the wrapper cannot read.
+No phraser import is required. Phrase checking only regroups supplied phones;
+it does not generate liaison, deletions, or other connected-speech changes.
+
+## Command line
+
+```bash
+.venv/bin/python -m syllabifier --language es k a s a
+# k a . s a
+```
+
+Each phone is a separate shell argument. Quote labels when needed.
+
+## Training and evaluation
+
+English/German training needs the adjacent `../celex` checkout and licensed
+CELEX-2 data. Install training dependencies with `uv sync --group train`.
+Write to an explicit output directory:
+
+```bash
+.venv/bin/python -m syllabifier.training --language en \
+    --output .training-output/en
+```
+
+See [CELEX audit](docs/celex_audit.md) and
+[evaluation results](docs/celex_evaluation.json) for normalization corrections,
+source hashes, exclusions, pronunciation variants, split/overlap audits, and
+measured scores. Homophones shared across lemmas can occur in different
+splits; the audit reports this alongside lemma-disjoint evaluation.
+Scores measure agreement with CELEX boundaries, not universal linguistic
+correctness. The CLI does not overwrite installed package data by default.
+
+See [Romance profile conventions](docs/romance_profiles.md) for the current
+French/Italian/Spanish rules and limitations, and the
+[implementation plan](docs/implementation_plan.md) for remaining adapters,
+evaluation, and the later Dutch migration. Preserve source attribution and
+review dataset/model redistribution terms before publishing; see
+[NOTICE.md](NOTICE.md). No repository has been published or archived.

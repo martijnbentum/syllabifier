@@ -1,0 +1,274 @@
+'''Syllabification and legality with explicit language and method selection.'''
+
+from functools import lru_cache
+
+from .languages import ConfigurationError, get_language
+from .phones import phones_to_label
+from .syllables import Syllable
+
+
+METHODS = ('maximal_onset', 'counts', 'classifier')
+
+
+@lru_cache(maxsize=None)
+def _packaged_model(language, method):
+    from .learned import ClassifierSyllabifier, CountSyllabifier
+    factory = CountSyllabifier if method == 'counts' else ClassifierSyllabifier
+    return factory(language=language)
+
+
+def _context(language, method):
+    '''Resolve configuration before handling potentially invalid input.'''
+    profile = get_language(language)
+    if isinstance(method, str):
+        if method not in METHODS:
+            raise ConfigurationError(f'unknown method {method!r}: {METHODS}')
+        model = None if method == 'maximal_onset' else (
+            _packaged_model(language, method))
+        return profile, model, method
+    from .learned import _LearnedSyllabifier
+    if not isinstance(method, _LearnedSyllabifier):
+        raise ConfigurationError('method must be a name or syllabifier model')
+    if method.language != language:
+        raise ConfigurationError('method model language does not match request')
+    return profile, method, type(method).__name__
+
+
+def _phone_list(phones):
+    if isinstance(phones, (str, bytes)):
+        raise TypeError('phones must be a sequence of phones, not a string')
+    return list(phones)
+
+
+def _rule_boundaries(labels, profile):
+    nuclei = profile.nucleus_indices(labels)
+    if not nuclei:
+        raise ValueError('phone sequence has no nucleus')
+    boundaries = []
+    for left, right in zip(nuclei, nuclei[1:]):
+        split = right
+        for candidate in range(left + 1, right):
+            if profile.is_legal_onset(labels[candidate:right]):
+                split = candidate
+                break
+        boundaries.append(split)
+    return boundaries
+
+
+def boundary_indices(phones, language, method='maximal_onset'):
+    '''Return syllable starts, excluding the initial zero position.
+    phones                  list of IPA strings or objects with .label
+    language                explicit language code
+    method                  maximal_onset, counts, classifier, or model
+    '''
+    profile, model, _ = _context(language, method)
+    labels = phones_to_label(phones)
+    profile.check_known(labels)
+    if model is not None:
+        return model.boundary_indices(labels)
+    return _rule_boundaries(profile.canonical_labels(labels), profile)
+
+
+def syllabify(phones, language, method='maximal_onset'):
+    '''Suggest syllabification without rewriting or duplicating phones.
+    phones                  list of IPA strings or objects with .label
+    language                explicit language code
+    method                  boundary method name or model instance
+    '''
+    phones = _phone_list(phones)
+    boundaries = boundary_indices(phones, language, method)
+    return [Syllable(phones[start:end]) for start, end in
+        zip([0] + boundaries, boundaries + [len(phones)])]
+
+
+def resyllabify_phones(phones, language, method='maximal_onset'):
+    '''Regroup input phone objects into lists of phones.
+    phones                  list of IPA strings or objects with .label
+    language                explicit language code
+    method                  boundary method name or model instance
+    '''
+    return [s.phones for s in syllabify(phones, language, method)]
+
+
+class Legality:
+    '''Independent phonotactic findings for a single syllable.
+
+    Unlisted codas are advisory in this first version. Corpus-observed and
+    experimental cluster tables do not establish universal illegality.
+    '''
+
+    _FINDINGS = ('no_nucleus', 'multiple_nuclei', 'illegal_onset',
+        'unlisted_coda')
+    _FATAL = ('no_nucleus', 'multiple_nuclei', 'illegal_onset')
+
+    def __init__(self, no_nucleus=False, multiple_nuclei=False,
+            illegal_onset=False, unlisted_coda=False, offending_phones=()):
+        self.no_nucleus = no_nucleus
+        self.multiple_nuclei = multiple_nuclei
+        self.illegal_onset = illegal_onset
+        self.unlisted_coda = unlisted_coda
+        self.offending_phones = list(offending_phones)
+
+    @classmethod
+    def legal(cls):
+        return cls()
+
+    @classmethod
+    def judge(cls, syllable, language):
+        '''Judge nucleus and clusters under the selected language profile.
+        syllable                object with .phones or phone list
+        language                explicit language code
+        '''
+        profile = get_language(language)
+        phones = getattr(syllable, 'phones', syllable)
+        labels = phones_to_label(phones)
+        profile.check_known(labels)
+        labels = profile.canonical_labels(labels)
+        nuclei = profile.nucleus_indices(labels)
+        if not nuclei:
+            return cls(no_nucleus=True)
+        if len(nuclei) > 1:
+            return cls(multiple_nuclei=True)
+        nucleus = nuclei[0]
+        onset, coda = labels[:nucleus], labels[nucleus + 1:]
+        if not profile.is_legal_onset(onset):
+            return cls(illegal_onset=True, offending_phones=onset)
+        if not profile.is_legal_coda(coda):
+            return cls(unlisted_coda=True, offending_phones=coda)
+        return cls.legal()
+
+    @property
+    def ok(self):
+        return not any(getattr(self, flag) for flag in self._FATAL)
+
+    @property
+    def finding(self):
+        return next((flag for flag in self._FINDINGS
+            if getattr(self, flag)), None)
+
+    @property
+    def reason(self):
+        if self.finding is None:
+            return 'legal'
+        text = self.finding.replace('_', ' ')
+        if self.offending_phones:
+            return text + ': ' + ' '.join(self.offending_phones)
+        return text
+
+    def __bool__(self):
+        return self.ok
+
+    def __str__(self):
+        return self.reason
+
+    def __repr__(self):
+        return f'Legality({self.finding or "legal"})'
+
+
+def is_legal_syllable(syllable, language):
+    '''Return phonotactic legality, independently of boundary prediction.
+    syllable                object with .phones or phone list
+    language                explicit language code
+    '''
+    return Legality.judge(syllable, language).ok
+
+
+class Result:
+    '''Analysis outcome preserving inputs, suggestions, and findings.
+
+    ok requires both phonotactic legality and agreement with the selected
+    method. uncheckable distinguishes invalid input from incorrect syllables.
+    '''
+
+    def __init__(self, current=None, suggested=None, input=None, error=None,
+            method='maximal_onset'):
+        self.current = current
+        self.suggested = suggested
+        self.input = input
+        self.error = error
+        self.method = method
+
+    @property
+    def uncheckable(self):
+        return self.error is not None
+
+    @property
+    def _bad_syllable(self):
+        return next((s for s in self.current or []
+            if s.legality is not None and not s.legality.ok), None)
+
+    @property
+    def boundaries_match(self):
+        if self.current is None or self.suggested is None:
+            return False
+        return [phones_to_label(s.phones) for s in self.current] == [
+            phones_to_label(s.phones) for s in self.suggested]
+
+    @property
+    def ok(self):
+        return not self.uncheckable and self._bad_syllable is None and (
+            self.boundaries_match)
+
+    @property
+    def reason(self):
+        if self.error is not None:
+            return self.error
+        if self._bad_syllable is not None:
+            return self._bad_syllable.legality.reason
+        if self.current is not None and len(self.current) == 1:
+            verdict = self.current[0].legality
+            if verdict is not None:
+                return verdict.reason
+        if self.boundaries_match:
+            return 'correct syllable boundaries'
+        return f'boundaries differ from {self.method}'
+
+    @property
+    def current_groups(self):
+        if self.current is None:
+            return None
+        return [s.phones for s in self.current]
+
+    @property
+    def suggested_groups(self):
+        if self.suggested is None:
+            return None
+        return [s.phones for s in self.suggested]
+
+    def __bool__(self):
+        return self.ok
+
+    def __repr__(self):
+        return f'Result(ok={self.ok}, reason={self.reason!r})'
+
+    def __str__(self):
+        lines = [repr(self)]
+        for name in ('current', 'suggested'):
+            syllables = getattr(self, name)
+            if syllables is not None:
+                text = ' . '.join(s.label for s in syllables)
+                lines.append(f'  {name:>9}: {text}')
+        return '\n'.join(lines)
+
+
+def check_syllabification(syllables, language, method='maximal_onset'):
+    '''Judge legality and agreement with the selected boundary method.
+    syllables               non-empty sequence of syllable objects or lists
+    language                explicit language code
+    method                  boundary method name or model instance
+    '''
+    _, _, method_name = _context(language, method)
+    original = _phone_list(syllables)
+    if not original:
+        raise ValueError('no syllables to check')
+    current = [Syllable(getattr(s, 'phones', s)) for s in original]
+    for syllable in current:
+        syllable.legality = Legality.judge(syllable, language)
+    flat = [p for s in current for p in s.phones]
+    try:
+        suggested = syllabify(flat, language, method)
+    except ConfigurationError:
+        raise
+    except ValueError:
+        suggested = None
+    return Result(current, suggested, original, method=method_name)

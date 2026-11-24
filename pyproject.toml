@@ -1,0 +1,30 @@
+[build-system]
+requires = ['setuptools>=77', 'wheel']
+build-backend = 'setuptools.build_meta'
+
+[project]
+name = 'syllabifier'
+version = '0.1.0'
+description = 'Multilingual phonological syllabification of IPA phone lists'
+readme = 'README.md'
+requires-python = '>=3.12'
+license = 'MIT'
+license-files = ['LICENSE', 'NOTICE.md']
+dependencies = []
+authors = [{name = 'Martijn Bentum'}]
+
+[tool.setuptools.packages.find]
+include = ['syllabifier*']
+
+[tool.setuptools.package-data]
+syllabifier = ['data/*.json']
+
+[dependency-groups]
+dev = ['pytest>=9']
+train = ['scikit-learn>=1.8', 'celex']
+
+[tool.uv.sources]
+celex = {path = '../celex', editable = true}
+
+[tool.pytest.ini_options]
+testpaths = ['tests']

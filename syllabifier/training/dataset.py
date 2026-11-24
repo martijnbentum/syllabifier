@@ -1,0 +1,195 @@
+'''Stream licensed CELEX records without writing a parser cache.'''
+
+import hashlib
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+
+
+CELEX_NAMES = {'en': 'english', 'de': 'german'}
+
+
+def syllable_groups(phones, labels):
+    '''Group phones using boundary-after-phone labels.
+    phones                  tokenized IPA phones
+    labels                  binary labels of length len(phones) - 1
+    '''
+    if len(labels) != len(phones) - 1:
+        raise ValueError('boundary labels do not match the phone sequence')
+    if any(label not in (0, 1) for label in labels):
+        raise ValueError('boundary labels must be binary')
+    groups, start = [], 0
+    for index, label in enumerate(labels):
+        if label:
+            groups.append(phones[start:index + 1])
+            start = index + 1
+    groups.append(phones[start:])
+    return groups
+
+
+def _lemma_key(word):
+    '''Group all pronunciations and inflections by the primary lemma.'''
+    if word.id_number_lemma and word.id_number_lemma > 0:
+        return f'l{word.id_number_lemma}'
+    return f'w{word.id_number}'
+
+
+def _source_path(language, celex_data):
+    '''Find the licensed source without changing environment variables.'''
+    from celex.locations import word_form_path
+
+    name = CELEX_NAMES[language]
+    if celex_data is None:
+        return word_form_path(name)
+    folder, prefix = {'en': ('ENGLISH', 'EPW'),
+        'de': ('GERMAN', 'GPW')}[language]
+    return Path(celex_data) / folder / prefix / f'{prefix}.CD'
+
+
+def normalize_source_phone(phone, language):
+    '''Correct shared DISC mappings for the selected source language.
+    phone                   source CELEX Phone object
+    language                en or de
+
+    Linking R is retained as a rhotic phone, not a conditional marker.
+    The source's optional-linking interpretation is documented in the audit.
+    '''
+    overrides = {'g': 'ɡ', 'w': 'w'}
+    if language == 'en':
+        overrides.update({'r': 'ɹ', 'R': 'ɹ'})
+    else:
+        overrides['R'] = 'r'
+    label = overrides.get(phone.disc, phone.ipa)
+    return unicodedata.normalize('NFC', label)
+
+
+def _record(word, key, roles, stats, language):
+    '''Extract one pronunciation and record explicit nucleus roles.'''
+    from celex.training_data import word_to_example
+
+    if word.multiword:
+        stats['multiword_pronunciations'] += 1
+        return None
+    if not word.phones:
+        stats['empty_pronunciations'] += 1
+        return None
+    _, labels = word_to_example(word)
+    phones = [normalize_source_phone(p, language) for p in word.phones]
+    for phone in word.phones:
+        label = normalize_source_phone(phone, language)
+        roles[label].add(phone.phoneme_type)
+        if label != phone.ipa:
+            stats['normalized_source_phone_tokens'] += 1
+        if phone.disc == 'R':
+            stats['linking_r_tokens_retained'] += 1
+    groups = syllable_groups(phones, labels)
+    offset = 0
+    for group in groups:
+        source = word.phones[offset:offset + len(group)]
+        nuclei = sum(phone.phoneme_type != 'consonant'
+            for phone in source)
+        if nuclei != 1:
+            stats['invalid_nucleus_pronunciations'] += 1
+            return None
+        offset += len(group)
+    stats['accepted_pronunciations_before_deduplication'] += 1
+    return tuple(phones), tuple(labels), key
+
+
+def load_examples(language, celex_data=None):
+    '''Load CELEX examples, source inventory, and an aggregate audit.
+    language                en or de
+    celex_data              optional licensed CELEX root directory
+
+    Returns (examples, inventory, audit). Identical phones/labels within
+    one lemma are deduplicated; different labels are retained and audited.
+    Alternate pronunciations share the primary record's grouping key.
+    '''
+    if language not in CELEX_NAMES:
+        raise ValueError('CELEX training currently supports en and de')
+    from celex import parser
+
+    name = CELEX_NAMES[language]
+    header = parser.languages[name].read_text().split()
+    path = _source_path(language, celex_data)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    stats, roles, examples = Counter(), defaultdict(set), []
+    seen = set()
+    with path.open(encoding='latin-1') as source:
+        for line in source:
+            stats['source_rows'] += 1
+            primary = parser.parse_line(line.rstrip('\r\n'), header, name)
+            if primary is None:
+                stats['unparsable_rows'] += 1
+                continue
+            key = _lemma_key(primary)
+            variants = [primary] + primary.pronunciations
+            stats['alternate_pronunciations'] += len(variants) - 1
+            for word in variants:
+                example = _record(word, key, roles, stats, language)
+                if example is None:
+                    continue
+                if example in seen:
+                    stats['duplicates_within_lemma'] += 1
+                    continue
+                seen.add(example)
+                examples.append(example)
+    conflicts = {phone: sorted(types) for phone, types in roles.items()
+        if len(types) != 1}
+    if conflicts:
+        raise ValueError(f'inconsistent CELEX phone roles: {conflicts}')
+    nuclei = sorted(phone for phone, types in roles.items()
+        if next(iter(types)) != 'consonant')
+    consonants = sorted(set(roles) - set(nuclei))
+    inventory = {'nuclei': nuclei, 'consonants': consonants}
+    audit = dict(stats)
+    for name in ('source_rows', 'unparsable_rows',
+            'alternate_pronunciations', 'multiword_pronunciations',
+            'empty_pronunciations', 'invalid_nucleus_pronunciations',
+            'duplicates_within_lemma', 'normalized_source_phone_tokens',
+            'linking_r_tokens_retained'):
+        audit.setdefault(name, 0)
+    audit.update({'accepted_examples': len(examples),
+        'source': 'CELEX-2', 'source_file': path.name,
+        'source_sha256': digest,
+        'phone_roles': {phone: sorted(types)
+            for phone, types in sorted(roles.items())},
+        'grouping': 'primary lemma id; word id when lemma id is missing',
+        'ambisyllabicity': 'CELEX exporter partition; no duplicated phones',
+        'normalization': 'NFC; DISC g -> ɡ; DISC w -> w; '
+            'English r/R -> ɹ; German R -> r',
+        'linking_r_policy': 'retain DISC R as rhotic phone; optional '
+            'linking semantics are not generated at inference'})
+    return examples, inventory, audit
+
+
+def split_examples(examples):
+    '''Deterministic lemma-disjoint 80/10/10 train/dev/test split.'''
+    parts = [[], [], []]
+    for example in examples:
+        digest = hashlib.md5(example[2].encode('utf-8')).hexdigest()
+        bucket = int(digest, 16) % 10
+        part = 2 if bucket == 0 else 1 if bucket == 1 else 0
+        parts[part].append(example)
+    return tuple(parts)
+
+
+def overlap_audit(parts):
+    '''Count pronunciation leakage and contradictory labels, without text.'''
+    names = ('train', 'dev', 'test')
+    phones = [set(example[0] for example in part) for part in parts]
+    exact = [set((p, b) for p, b, _ in part) for part in parts]
+    overlap = {}
+    for left in range(3):
+        for right in range(left + 1, 3):
+            key = f'{names[left]}_{names[right]}'
+            overlap[key] = {
+                'phone_sequences': len(phones[left] & phones[right]),
+                'identically_labeled': len(exact[left] & exact[right])}
+    labels = defaultdict(set)
+    for part in parts:
+        for sequence, boundary, _ in part:
+            labels[sequence].add(boundary)
+    return {'cross_split_overlap': overlap,
+        'phone_sequences_with_conflicting_labels': sum(
+            len(values) > 1 for values in labels.values())}

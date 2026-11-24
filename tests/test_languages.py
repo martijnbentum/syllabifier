@@ -1,0 +1,87 @@
+import pytest
+
+from syllabifier import get_language, resyllabify_phones, syllabify
+
+
+@pytest.mark.parametrize('language,phones,groups', [
+    ('fr', ['m', 'ɛ', 'z', 'ɔ̃'], [['m', 'ɛ'], ['z', 'ɔ̃']]),
+    ('fr', ['t', 'a', 'b', 'l', 'o'], [['t', 'a'], ['b', 'l', 'o']]),
+    ('fr', ['a', 't', 'l', 'a', 's'], [['a', 't'], ['l', 'a', 's']]),
+    ('fr', ['p', 'o', 'ɛ', 't'], [['p', 'o'], ['ɛ', 't']]),
+    ('it', ['p', 'a', 't', 't', 'o'], [['p', 'a', 't'], ['t', 'o']]),
+    ('it', ['p', 'a', 'd', 'r', 'e'], [['p', 'a'], ['d', 'r', 'e']]),
+    ('it', ['k', 'w', 'a', 'n', 't', 'o'],
+        [['k', 'w', 'a', 'n'], ['t', 'o']]),
+    ('it', ['p', 'a', 's', 't', 'a'], [['p', 'a'], ['s', 't', 'a']]),
+    ('es', ['k', 'a', 's', 'a'], [['k', 'a'], ['s', 'a']]),
+    ('es', ['a', 'b', 'l', 'a', 'ɾ'], [['a'], ['b', 'l', 'a', 'ɾ']]),
+    ('es', ['a', 't', 'l', 'e', 't', 'a'],
+        [['a', 't'], ['l', 'e'], ['t', 'a']]),
+    ('es', ['t', 'j', 'e', 'r', 'a'], [['t', 'j', 'e'], ['r', 'a']]),
+    ('es', ['p', 'a', 'i', 's'], [['p', 'a'], ['i', 's']]),
+])
+def test_documented_experimental_conventions(language, phones, groups):
+    assert resyllabify_phones(phones, language=language) == groups
+    flat = [p for s in syllabify(phones, language=language) for p in s.phones]
+    assert flat == phones
+
+
+def test_interleaving_language_aliases_does_not_change_profiles():
+    french = get_language('fr')
+    spanish = get_language('es')
+    assert french.canonical_label('r') == 'ʁ'
+    assert spanish.canonical_label('r') == 'r'
+    for language in ('fr', 'es', 'fr', 'it', 'es'):
+        syllabify(['p', 'a', 'r', 'a'], language=language)
+    assert french.canonical_label('r') == 'ʁ'
+    assert spanish.canonical_label('r') == 'r'
+
+
+def test_english_normalization_does_not_apply_dutch_phone_collapses():
+    profile = get_language('en')
+    assert profile.canonical_label('w') == 'w'
+    assert profile.canonical_label('g') == 'ɡ'
+    assert profile.canonical_label('r') == 'ɹ'
+    assert '*' not in profile.known
+    phones = ['w', 'ɪ', 'g']
+    assert resyllabify_phones(phones, language='en') == [phones]
+
+
+@pytest.mark.parametrize('language', ['en', 'de'])
+def test_explicit_syllabic_consonants_are_nuclei(language):
+    profile = get_language(language)
+    assert profile.is_nucleus('l̩')
+    assert profile.is_nucleus('n̩')
+    phones = ['n̩', 't', 'l̩']
+    groups = resyllabify_phones(phones, language=language)
+    assert len(groups) == 2
+    assert [p for group in groups for p in group] == phones
+
+
+def test_atomic_affricate_is_not_a_consonant_cluster():
+    assert resyllabify_phones(['a', 'tʃ', 'a'], language='it') == [
+        ['a'], ['tʃ', 'a']]
+    assert get_language('it').is_legal_onset(['tʃ'])
+    assert not get_language('it').is_legal_onset(['t', 'ʃ'])
+
+
+def test_italian_length_marked_geminate_is_not_silently_expanded():
+    with pytest.raises(ValueError, match='unknown phone'):
+        syllabify(['p', 'a', 'tː', 'o'], language='it')
+
+
+def test_explicit_diphthong_and_hiatus_have_different_nucleus_counts():
+    assert len(syllabify(['p', 'ai̯', 's'], language='es')) == 1
+    assert len(syllabify(['p', 'a', 'i', 's'], language='es')) == 2
+
+
+def test_unicode_equivalent_nasal_vowels_are_accepted():
+    decomposed = 'ɔ\u0303'
+    groups = resyllabify_phones(['m', 'ɛ', 'z', decomposed], language='fr')
+    assert groups == [['m', 'ɛ'], ['z', decomposed]]
+
+
+@pytest.mark.parametrize('language', ['fr', 'it', 'es'])
+def test_experimental_status_is_visible_in_metadata(language):
+    metadata = get_language(language).metadata
+    assert 'experimental' in str(metadata).lower()
