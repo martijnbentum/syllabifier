@@ -193,3 +193,45 @@ def overlap_audit(parts):
     return {'cross_split_overlap': overlap,
         'phone_sequences_with_conflicting_labels': sum(
             len(values) > 1 for values in labels.values())}
+
+
+SYLLABIC = {'n': 'n̩', 'l': 'l̩', 'm': 'm̩'}
+SONORANTS = frozenset({'l', 'm', 'n', 'ŋ', 'r', 'j', 'w'})
+SYLLABIC_COPY_RULE = ('schwa + n/l/m after an obstruent within one '
+    'syllable becomes n̩/l̩/m̩; boundaries unchanged')
+
+
+def _make_syllabic(group, profile):
+    '''Return a syllable with its first eligible schwa+sonorant merged.'''
+    for index in range(1, len(group) - 1):
+        before, phone, after = group[index - 1:index + 2]
+        if phone != 'ə' or after not in SYLLABIC:
+            continue
+        if profile.is_nucleus(before) or before in SONORANTS:
+            continue
+        if SYLLABIC[after] not in profile.nuclei:
+            continue
+        return group[:index] + [SYLLABIC[after]] + group[index + 2:]
+    return group
+
+
+def syllabic_copies(examples, profile):
+    '''Synthetic copies with explicit syllabic consonants.
+    examples                (phones, boundary labels, grouping key) triples
+    profile                 language profile that lists n̩/l̩/m̩ as nuclei
+
+    Each copy keeps the source syllable boundaries; examples without an
+    eligible schwa+sonorant are skipped. See SYLLABIC_COPY_RULE.
+    '''
+    copies = []
+    for phones, labels, key in examples:
+        groups = [list(g) for g in syllable_groups(list(phones), labels)]
+        changed = [_make_syllabic(g, profile) for g in groups]
+        if changed == groups:
+            continue
+        flat, boundaries = [], []
+        for group in changed:
+            flat += group
+            boundaries += [0] * (len(group) - 1) + [1]
+        copies.append((tuple(flat), tuple(boundaries[:-1]), key))
+    return copies

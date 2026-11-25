@@ -1,4 +1,4 @@
-'''Dependency-free inference with per-language counts and linear weights.'''
+'''Dependency-free boundary models: maximal onset, counts, and classifier.'''
 
 import json
 import math
@@ -6,9 +6,10 @@ from functools import lru_cache
 from importlib import resources
 from types import MappingProxyType
 
-from .languages import ConfigurationError, get_language
+from .languages import ConfigurationError, LanguageProfile, get_language
 from .phones import phones_to_label
 from .syllables import Syllable
+from .utils import B, R, RE
 
 
 @lru_cache(maxsize=None)
@@ -49,16 +50,52 @@ def boundary_features(labels, boundary, profile):
     return features
 
 
-class _LearnedSyllabifier:
+def _resolve_profile(language, profile):
+    '''Return the packaged profile or check a caller-supplied one.'''
+    if profile is None:
+        return get_language(language)
+    if not isinstance(profile, LanguageProfile):
+        raise ConfigurationError('profile must be a LanguageProfile')
+    if profile.language != language:
+        raise ConfigurationError('profile language does not match request')
+    return profile
+
+
+def _require(artifact, keys, kind):
+    '''Raise ConfigurationError naming any missing artifact keys.'''
+    if not isinstance(artifact, dict):
+        raise ConfigurationError(f'{kind} artifact must be a dict')
+    missing = [key for key in keys if key not in artifact]
+    if missing:
+        raise ConfigurationError(
+            f'{kind} artifact is missing {", ".join(missing)}')
+
+
+def _cluster_table(artifact, name, kind):
+    '''Return a non-empty mapping of cluster strings to counts.'''
+    table = artifact[name]
+    if not isinstance(table, dict) or not table:
+        raise ConfigurationError(f'{kind} {name} must be a non-empty dict')
+    return MappingProxyType(dict(table))
+
+
+class _Syllabifier:
     '''Place exactly one boundary between consecutive nucleus phones.'''
 
-    def _configure(self, language, artifact):
-        self.profile = get_language(language)
+    def _configure(self, language, profile):
+        self.profile = _resolve_profile(language, profile)
         self.language = language
-        if artifact.get('language') != language:
+
+    def _check_artifact(self, artifact):
+        if artifact.get('language') != self.language:
             raise ConfigurationError('model language does not match request')
         if artifact.get('profile_version') != 1:
             raise ConfigurationError('unsupported model profile version')
+
+    def _boundary(self, labels, left, right):
+        '''Return the best syllable start between two nuclei.'''
+        return max(range(left + 1, right + 1),
+            key=lambda b: self.score(labels, b))
 
     def boundary_indices(self, phones):
         '''Predict syllable starts, excluding the initial zero position.
@@ -70,8 +107,7 @@ class _LearnedSyllabifier:
         nuclei = self.profile.nucleus_indices(labels)
         if not nuclei:
             raise ValueError('phone sequence has no nucleus')
-        return [max(range(left + 1, right + 1),
-            key=lambda b: self.score(labels, b))
+        return [self._boundary(labels, left, right)
             for left, right in zip(nuclei, nuclei[1:])]
 
     def syllabify(self, phones):
@@ -85,20 +121,44 @@ class _LearnedSyllabifier:
         return [Syllable(phones[start:end]) for start, end in
             zip([0] + boundaries, boundaries + [len(phones)])]
 
+    def __repr__(self):
+        return f'{R}{type(self).__name__}{RE} {B}language {RE}{self.language}'
 
-class CountSyllabifier(_LearnedSyllabifier):
-    '''Score candidate boundaries with smoothed onset and coda counts.
+
+class MaximalOnsetSyllabifier(_Syllabifier):
+    '''Give each syllable the longest onset listed in the profile.
     language                explicit language code
-    counts                  artifact dict; omit to load packaged counts
+    profile                 LanguageProfile; omit to load the packaged one
     '''
 
-    def __init__(self, language, counts=None):
-        get_language(language)
+    def __init__(self, language, profile=None):
+        self._configure(language, profile)
+
+    def _boundary(self, labels, left, right):
+        for candidate in range(left + 1, right):
+            if self.profile.is_split_onset(labels[candidate:right]):
+                return candidate
+        return right
+
+
+class CountSyllabifier(_Syllabifier):
+    '''Score boundaries with smoothed onset and coda counts.
+
+    Only boundaries whose onset occurs in the count table are considered;
+    unseen onsets are used only when no seen onset is possible.
+    language                explicit language code
+    counts                  artifact dict; omit to load packaged counts
+    profile                 LanguageProfile; omit to load the packaged one
+    '''
+
+    def __init__(self, language, counts=None, profile=None):
+        self._configure(language, profile)
         if counts is None:
             counts = load_artifact(language, 'counts')
-        self._configure(language, counts)
-        self.onsets = MappingProxyType(dict(counts['onsets']))
-        self.codas = MappingProxyType(dict(counts['codas']))
+        _require(counts, ('onsets', 'codas'), 'counts')
+        self._check_artifact(counts)
+        self.onsets = _cluster_table(counts, 'onsets', 'counts')
+        self.codas = _cluster_table(counts, 'codas', 'counts')
         if any(not isinstance(n, (int, float)) or not math.isfinite(n)
                 or n < 0 for n in (*self.onsets.values(),
                 *self.codas.values())):
@@ -106,21 +166,32 @@ class CountSyllabifier(_LearnedSyllabifier):
         self._onset_total = sum(self.onsets.values())
         self._coda_total = sum(self.codas.values())
 
+    def _onset(self, labels, boundary):
+        end = boundary
+        while end < len(labels) and not self.profile.is_nucleus(labels[end]):
+            end += 1
+        return ' '.join(labels[boundary:end])
+
+    def _coda(self, labels, boundary):
+        start = boundary - 1
+        while start >= 0 and not self.profile.is_nucleus(labels[start]):
+            start -= 1
+        return ' '.join(labels[start + 1:boundary])
+
+    def _boundary(self, labels, left, right):
+        candidates = range(left + 1, right + 1)
+        seen = [b for b in candidates
+            if self.onsets.get(self._onset(labels, b), 0) > 0]
+        return max(seen or candidates, key=lambda b: self.score(labels, b))
+
     def score(self, labels, boundary):
         '''Return the log score of one boundary.
         labels                  canonical phone labels
         boundary                candidate syllable start
         '''
-        start = boundary - 1
-        while start >= 0 and not self.profile.is_nucleus(labels[start]):
-            start -= 1
-        end = boundary
-        while end < len(labels) and not self.profile.is_nucleus(labels[end]):
-            end += 1
-        coda = ' '.join(labels[start + 1:boundary])
-        onset = ' '.join(labels[boundary:end])
-        return self._log_prob(self.codas, self._coda_total, coda) + (
-            self._log_prob(self.onsets, self._onset_total, onset))
+        return self._log_prob(self.codas, self._coda_total,
+            self._coda(labels, boundary)) + self._log_prob(self.onsets,
+            self._onset_total, self._onset(labels, boundary))
 
     @staticmethod
     def _log_prob(table, total, cluster):
@@ -128,18 +199,20 @@ class CountSyllabifier(_LearnedSyllabifier):
             (total + 0.5 * (len(table) + 1)))
 
 
-class ClassifierSyllabifier(_LearnedSyllabifier):
+class ClassifierSyllabifier(_Syllabifier):
     '''Linear boundary classifier with constrained decoding.
     language                explicit language code
     model                   artifact dict; omit to load packaged weights
+    profile                 LanguageProfile; omit to load the packaged one
     '''
 
-    def __init__(self, language, model=None):
-        get_language(language)
+    def __init__(self, language, model=None, profile=None):
+        self._configure(language, profile)
         if model is None:
             model = load_artifact(language, 'classifier')
-        self._configure(language, model)
-        self.weights = MappingProxyType(dict(model['weights']))
+        _require(model, ('intercept', 'weights'), 'classifier')
+        self._check_artifact(model)
+        self.weights = _cluster_table(model, 'weights', 'classifier')
         self.intercept = model['intercept']
         values = (*self.weights.values(), self.intercept)
         if any(not isinstance(n, (int, float)) or not math.isfinite(n)

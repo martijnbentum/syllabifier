@@ -1,5 +1,7 @@
 '''Phone containers and conversion without language-specific mutation.'''
 
+from .utils import B, R, RE
+
 
 class Phone:
     '''A phone label; language validation happens at analysis time.
@@ -16,7 +18,7 @@ class Phone:
         return self._label
 
     def __repr__(self):
-        return f'Phone({self.label!r})'
+        return f'{R}Phone{RE} {B}label {RE}{self.label}'
 
     def __eq__(self, other):
         if isinstance(other, str):

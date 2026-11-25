@@ -212,10 +212,10 @@
         "failed": 0
       },
       "counts": {
-        "word_accuracy": 0.9406508302926503,
-        "precision": 0.9682198420764601,
-        "recall": 0.9682198420764601,
-        "f1": 0.9682198420764601,
+        "word_accuracy": 0.9409486931268151,
+        "precision": 0.9683762020170432,
+        "recall": 0.9683762020170432,
+        "f1": 0.9683762020170432,
         "n": 13429,
         "failed": 0
       },
@@ -238,10 +238,10 @@
         "failed": 0
       },
       "counts": {
-        "word_accuracy": 0.9336218007733382,
-        "precision": 0.9677390921110621,
-        "recall": 0.9677390921110621,
-        "f1": 0.9677390921110621,
+        "word_accuracy": 0.9339900570797275,
+        "precision": 0.9679153812252094,
+        "recall": 0.9679153812252094,
+        "f1": 0.9679153812252094,
         "n": 10862,
         "failed": 0
       },
@@ -254,7 +254,7 @@
         "failed": 0
       }
     },
-    "caveat": "lemma-disjoint; homophones may cross partitions; agreement with CELEX partition conventions, not all dialects"
+    "caveat": "lemma-disjoint; homophones may cross partitions; agreement with CELEX partition conventions, not all dialects; maximal_onset splits with training-split onsets only"
   },
   "de": {
     "language": "de",
@@ -487,18 +487,18 @@
         "failed": 0
       },
       "counts": {
-        "word_accuracy": 0.8167519660466858,
-        "precision": 0.9235490198438008,
-        "recall": 0.9235490198438008,
-        "f1": 0.9235490198438008,
+        "word_accuracy": 0.8169392085881912,
+        "precision": 0.923621222878735,
+        "recall": 0.923621222878735,
+        "f1": 0.923621222878735,
         "n": 32044,
         "failed": 0
       },
       "classifier": {
-        "word_accuracy": 0.9775933091998502,
-        "precision": 0.9913356358078917,
-        "recall": 0.9913356358078917,
-        "f1": 0.9913356358078917,
+        "word_accuracy": 0.9767819248533267,
+        "precision": 0.9910227559898435,
+        "recall": 0.9910227559898435,
+        "f1": 0.9910227559898435,
         "n": 32044,
         "failed": 0
       }
@@ -513,22 +513,49 @@
         "failed": 0
       },
       "counts": {
-        "word_accuracy": 0.8114837901124633,
-        "precision": 0.9228641901487405,
-        "recall": 0.9228641901487405,
-        "f1": 0.9228641901487405,
+        "word_accuracy": 0.8116816727680486,
+        "precision": 0.9229389341505344,
+        "recall": 0.9229389341505344,
+        "f1": 0.9229389341505344,
         "n": 30321,
         "failed": 0
       },
       "classifier": {
-        "word_accuracy": 0.9766828270835395,
-        "precision": 0.9911677504546926,
-        "recall": 0.9911677504546926,
-        "f1": 0.9911677504546926,
+        "word_accuracy": 0.9758253355760035,
+        "precision": 0.9908438597802527,
+        "recall": 0.9908438597802527,
+        "f1": 0.9908438597802527,
         "n": 30321,
         "failed": 0
       }
     },
-    "caveat": "lemma-disjoint; homophones may cross partitions; agreement with CELEX partition conventions, not all dialects"
+    "caveat": "lemma-disjoint; homophones may cross partitions; agreement with CELEX partition conventions, not all dialects; maximal_onset splits with training-split onsets only",
+    "test_syllabic_copies": {
+      "maximal_onset": {
+        "word_accuracy": 0.6985728346456693,
+        "precision": 0.8746634239555285,
+        "recall": 0.8746634239555285,
+        "f1": 0.8746634239555285,
+        "n": 8128,
+        "failed": 0
+      },
+      "counts": {
+        "word_accuracy": 0.7806348425196851,
+        "precision": 0.9153565534613046,
+        "recall": 0.9153565534613046,
+        "f1": 0.9153565534613046,
+        "n": 8128,
+        "failed": 0
+      },
+      "classifier": {
+        "word_accuracy": 0.9781003937007874,
+        "precision": 0.9922261791018848,
+        "recall": 0.9922261791018848,
+        "f1": 0.9922261791018848,
+        "n": 8128,
+        "failed": 0
+      }
+    },
+    "test_syllabic_copies_rule": "schwa + n/l/m after an obstruent within one syllable becomes n̩/l̩/m̩; boundaries unchanged"
   }
 }

@@ -6,6 +6,8 @@ from functools import lru_cache
 from importlib import resources
 from types import MappingProxyType
 
+from .utils import B, R, RE
+
 
 LANGUAGES = ('en', 'de', 'fr', 'it', 'es')
 
@@ -17,6 +19,10 @@ class ConfigurationError(ValueError):
 class LanguageProfile:
     '''Inventory and cluster tables for one language.
     data                    decoded language profile JSON
+
+    'onsets' are the onsets maximal onset may create. Optional
+    'legal_onsets' are additional onsets the legality check accepts but
+    maximal onset does not use to split words, such as rare loanword onsets.
     '''
 
     def __init__(self, data):
@@ -27,6 +33,8 @@ class LanguageProfile:
         self.known = self.nuclei | self.consonants
         self.aliases = MappingProxyType(dict(data.get('aliases', {})))
         self.onsets = frozenset(tuple(c) for c in data['onsets'])
+        self.legal_onsets = self.onsets | frozenset(
+            tuple(c) for c in data.get('legal_onsets', []))
         self.codas = frozenset(tuple(c) for c in data['codas'])
         self.metadata = MappingProxyType(dict(data.get('metadata', {})))
         self._validate()
@@ -38,9 +46,15 @@ class LanguageProfile:
             raise ConfigurationError('aliases shadow canonical phones')
         if set(self.aliases.values()) - self.known:
             raise ConfigurationError('aliases target unknown phones')
-        for cluster in self.onsets | self.codas:
+        for cluster in self.legal_onsets | self.codas:
             if set(cluster) - self.consonants:
                 raise ConfigurationError('cluster contains a non-consonant')
+
+    def __repr__(self):
+        m = f'{R}LanguageProfile{RE} {B}language {RE}{self.language} | '
+        m += f'{B}nuclei {RE}{len(self.nuclei)} | '
+        m += f'{B}consonants {RE}{len(self.consonants)}'
+        return m
 
     def canonical_label(self, label):
         '''Normalize Unicode and map a language-specific input alias.
@@ -78,7 +92,14 @@ class LanguageProfile:
             if self.is_nucleus(label)]
 
     def is_legal_onset(self, labels):
-        '''Check a canonical onset whitelist; the empty onset is legal.
+        '''Check the legality onset table; the empty onset is legal.
+        labels                  list of IPA labels
+        '''
+        return not labels or tuple(self.canonical_labels(labels)) in (
+            self.legal_onsets)
+
+    def is_split_onset(self, labels):
+        '''Check whether maximal onset may create this onset.
         labels                  list of IPA labels
         '''
         return not labels or tuple(self.canonical_labels(labels)) in (

@@ -107,7 +107,7 @@ def test_result_preserves_inputs_and_explains_boundary_difference():
     assert result.suggested_groups[1][0] is first.phones[-1]
     assert 'maximal_onset' in result.reason
     assert 'suggested' in str(result)
-    assert 'ok=False' in repr(result)
+    assert 'ok' in repr(result) and 'False' in repr(result)
 
 
 def test_correct_syllables_receive_legality():

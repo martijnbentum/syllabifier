@@ -520,6 +520,13 @@
       "d"
     ],
     [
+      "dʒ"
+    ],
+    [
+      "dʒ",
+      "s"
+    ],
+    [
       "f"
     ],
     [
@@ -617,6 +624,21 @@
     ],
     [
       "l",
+      "j"
+    ],
+    [
+      "l",
+      "j",
+      "s",
+      "t"
+    ],
+    [
+      "l",
+      "j",
+      "t"
+    ],
+    [
+      "l",
       "k"
     ],
     [
@@ -633,6 +655,12 @@
     [
       "l",
       "k",
+      "t"
+    ],
+    [
+      "l",
+      "k",
+      "ts",
       "t"
     ],
     [
@@ -703,6 +731,11 @@
       "l",
       "s",
       "t"
+    ],
+    [
+      "l",
+      "s",
+      "ts"
     ],
     [
       "l",
@@ -850,6 +883,11 @@
     [
       "m",
       "ʃ",
+      "s"
+    ],
+    [
+      "m",
+      "ʃ",
       "s",
       "t"
     ],
@@ -864,6 +902,11 @@
     [
       "n",
       "d"
+    ],
+    [
+      "n",
+      "d",
+      "s"
     ],
     [
       "n",
@@ -893,6 +936,17 @@
     [
       "n",
       "k"
+    ],
+    [
+      "n",
+      "k",
+      "s",
+      "t"
+    ],
+    [
+      "n",
+      "k",
+      "t"
     ],
     [
       "n",
@@ -939,6 +993,11 @@
       "t",
       "k",
       "t"
+    ],
+    [
+      "n",
+      "t",
+      "l"
     ],
     [
       "n",
@@ -1563,16 +1622,27 @@
     "source_normalization": "NFC; DISC g -> ɡ; DISC w -> w; English r/R -> ɹ; German R -> r",
     "linking_r_policy": "retain DISC R as rhotic phone; optional linking semantics are not generated at inference",
     "inventory": "observed parsed source phone roles",
-    "clusters": "training syllables only; not independently vetted",
-    "coda_policy": "unlisted codas are advisory",
-    "variety": "CELEX source pronunciation conventions",
-    "variety_policy": "descriptive coverage; no dialect match gate",
-    "syllabicity": "explicit syllabic consonant phones are nuclei",
     "additional_nuclei_unobserved_in_source": [
       "l̩",
       "m̩",
       "n̩"
     ],
-    "additional_nuclei_policy": "authored explicit syllabic support; not observed or evaluated in this CELEX source"
-  }
+    "clusters": "onsets: training-split syllables, used to split; legal_onsets: further onsets from all accepted CELEX syllables, accepted by legality only; codas: all accepted CELEX syllables; observed, not independently vetted",
+    "coda_policy": "unlisted codas are advisory",
+    "variety": "CELEX source pronunciation conventions",
+    "variety_policy": "descriptive coverage; no dialect match gate",
+    "syllabicity": "explicit syllabic consonant phones are nuclei",
+    "additional_nuclei_policy": "authored explicit syllabic support; not observed in this CELEX source; the classifier trains on synthetic copies: schwa + n/l/m after an obstruent within one syllable becomes n̩/l̩/m̩; boundaries unchanged"
+  },
+  "legal_onsets": [
+    [
+      "d",
+      "m"
+    ],
+    [
+      "s",
+      "p",
+      "l"
+    ]
+  ]
 }

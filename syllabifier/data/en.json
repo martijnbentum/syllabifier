@@ -736,7 +736,18 @@
     ],
     [
       "f",
+      "t",
+      "θ",
+      "s"
+    ],
+    [
+      "f",
       "θ"
+    ],
+    [
+      "f",
+      "θ",
+      "s"
     ],
     [
       "h"
@@ -847,6 +858,12 @@
     ],
     [
       "l",
+      "f",
+      "θ",
+      "s"
+    ],
+    [
+      "l",
       "k"
     ],
     [
@@ -925,6 +942,12 @@
       "l",
       "t",
       "s"
+    ],
+    [
+      "l",
+      "t",
+      "s",
+      "t"
     ],
     [
       "l",
@@ -1434,11 +1457,41 @@
     "source_normalization": "NFC; DISC g -> ɡ; DISC w -> w; English r/R -> ɹ; German R -> r",
     "linking_r_policy": "retain DISC R as rhotic phone; optional linking semantics are not generated at inference",
     "inventory": "observed parsed source phone roles",
-    "clusters": "training syllables only; not independently vetted",
+    "additional_nuclei_unobserved_in_source": [],
+    "clusters": "onsets: training-split syllables, used to split; legal_onsets: further onsets from all accepted CELEX syllables, accepted by legality only; codas: all accepted CELEX syllables; observed, not independently vetted",
     "coda_policy": "unlisted codas are advisory",
     "variety": "CELEX source pronunciation conventions",
     "variety_policy": "descriptive coverage; no dialect match gate",
-    "syllabicity": "explicit syllabic consonant phones are nuclei",
-    "additional_nuclei_unobserved_in_source": []
-  }
+    "syllabicity": "explicit syllabic consonant phones are nuclei"
+  },
+  "legal_onsets": [
+    [
+      "b",
+      "l",
+      "j"
+    ],
+    [
+      "f",
+      "θ"
+    ],
+    [
+      "k",
+      "ɹ",
+      "w"
+    ],
+    [
+      "p",
+      "t"
+    ],
+    [
+      "s",
+      "k",
+      "l",
+      "j"
+    ],
+    [
+      "ʃ",
+      "t"
+    ]
+  ]
 }

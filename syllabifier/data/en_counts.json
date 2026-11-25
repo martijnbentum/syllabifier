@@ -21,9 +21,9 @@
     },
     "artifact_policy": "aggregate data; licensed source not included",
     "tools": {
-      "celex": "0.0.31",
-      "phone-mapper": "0.1.17",
-      "scikit-learn": "1.9.0"
+      "celex": "0.0.41",
+      "phone-mapper": "0.1.19",
+      "scikit-learn": "1.9.1"
     }
   },
   "onsets": {

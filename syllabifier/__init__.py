@@ -1,7 +1,9 @@
 '''Multilingual phonological syllabification of IPA phone sequences.'''
 
-from .languages import LANGUAGES, ConfigurationError, get_language
-from .learned import ClassifierSyllabifier, CountSyllabifier
+from .languages import (LANGUAGES, ConfigurationError, LanguageProfile,
+    get_language)
+from .learned import (ClassifierSyllabifier, CountSyllabifier,
+    MaximalOnsetSyllabifier)
 from .phones import Phone, phone_to_label, phones_to_label
 from .syllabify_phraser import (
     analyse_phrase,
@@ -25,7 +27,8 @@ from .syllables import Syllable
 
 __all__ = [
     'LANGUAGES', 'METHODS', 'ClassifierSyllabifier', 'ConfigurationError',
-    'CountSyllabifier', 'Legality', 'Phone', 'Result', 'Syllable',
+    'CountSyllabifier', 'LanguageProfile', 'Legality',
+    'MaximalOnsetSyllabifier', 'Phone', 'Result', 'Syllable',
     'analyse_phrase', 'analyse_syllable', 'analyse_word', 'boundary_indices',
     'check_syllabification', 'get_language', 'is_legal_syllable',
     'is_valid_phrase', 'is_valid_syllable', 'is_valid_word', 'phone_to_label',

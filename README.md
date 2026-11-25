@@ -11,8 +11,8 @@ until its compatibility migration.
 
 | Language | Code | Maximal onset | Counts / classifier |
 | --- | --- | --- | --- |
-| English | `en` | CELEX-observed training clusters | CELEX-trained |
-| German | `de` | CELEX-observed training clusters | CELEX-trained |
+| English | `en` | CELEX-observed clusters | CELEX-trained |
+| German | `de` | CELEX-observed clusters | CELEX-trained |
 | French | `fr` | Experimental rule table | Unavailable |
 | Italian | `it` | Experimental rule table | Unavailable |
 | Spanish | `es` | Experimental rule table | Unavailable |
@@ -72,10 +72,32 @@ groups = syllabify(['k', 'æ', 't'], language='en', method='classifier')
 groups = syllabify(['k', 'æ', 't'], language='en', method=model)
 ```
 
-Methods are `maximal_onset` (default), `counts`, and `classifier`. Unsupported
-languages, unavailable models, and mismatched model languages raise
-`ConfigurationError`. Unknown phone labels and missing nuclei raise
-`ValueError`. There is no fallback to another language or method.
+Methods are `maximal_onset` (default), `counts`, and `classifier`, with the
+classes `MaximalOnsetSyllabifier`, `CountSyllabifier`, and
+`ClassifierSyllabifier`. The count model only considers boundaries whose onset
+occurs in its training counts. Unsupported languages, unavailable or malformed
+models, and mismatched model languages raise `ConfigurationError`. Unknown
+phone labels and missing nuclei raise `ValueError`. There is no fallback to
+another language or method.
+
+Every model accepts an optional `profile`, a `LanguageProfile` used instead of
+the packaged one, for example to run a freshly trained model from a training
+output folder:
+
+```python
+import json
+from syllabifier import ClassifierSyllabifier, LanguageProfile
+
+folder = '.training-output/de'
+profile = LanguageProfile(json.load(open(f'{folder}/de.json')))
+weights = json.load(open(f'{folder}/de_classifier.json'))
+model = ClassifierSyllabifier('de', weights, profile)
+```
+
+German `l̩`, `m̩`, and `n̩` are accepted as nuclei. CELEX German never uses
+them, so the German classifier is trained on synthetic copies of training
+words in which schwa plus `n`/`l`/`m` after an obstruent is written as the
+syllabic consonant, with unchanged boundaries.
 
 ## Legality and stored boundaries
 
@@ -91,13 +113,18 @@ assert result.ok
 Legality is a separate phonotactic judgment. Findings are `no_nucleus`,
 `multiple_nuclei`, `illegal_onset`, and `unlisted_coda`. Unlisted codas are
 advisory and do not make a syllable illegal. These tables are not exhaustive
-linguistic authorities: CELEX clusters are observed in the training split;
-the Romance profiles are provisional authored tables.
+linguistic authorities: CELEX clusters are observed in all accepted CELEX
+words; the Romance profiles are provisional authored tables. CELEX profiles
+distinguish onsets maximal onset may create (`onsets`, from the training
+split) from rarer onsets that are only accepted as legal (`legal_onsets`,
+such as English `p t`), so a word like *captain* is still split `k æ p . t ɪ n`.
 
 Boundary checking accepts the same `method` selection. `Result.ok` requires
 both legal current syllables and boundaries matching that method.
-`Result.boundaries_match` exposes agreement separately. Results retain
-`.current`, `.suggested`, `.input`, `.reason`, `.uncheckable`,
+`Result.boundaries_match` exposes agreement separately. Advisory findings
+such as unlisted codas do not affect `ok`; they are listed in
+`Result.warnings` and appended to `Result.reason`. Results retain
+`.current`, `.suggested`, `.input`, `.reason`, `.warnings`, `.uncheckable`,
 `.current_groups`, `.suggested_groups`, and `.method`.
 
 ## phraser and duck-typed objects

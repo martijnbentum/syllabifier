@@ -1,4 +1,5 @@
 from .phones import phones_to_label
+from .utils import B, R, RE
 
 
 class Syllable:
@@ -18,7 +19,7 @@ class Syllable:
         return ' '.join(phones_to_label(self.phones))
 
     def __repr__(self):
-        return f'Syllable({phones_to_label(self.phones)!r})'
+        return f'{R}Syllable{RE} {B}phones {RE}{self.label}'
 
     def __eq__(self, other):
         if not hasattr(other, 'phones'):

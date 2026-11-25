@@ -1,0 +1,7 @@
+'''ANSI colors for readable reprs, matching the other phonology packages.'''
+
+R = '\033[91m'
+G = '\033[92m'
+B = '\033[94m'
+GR = '\033[90m'
+RE = '\033[0m'
