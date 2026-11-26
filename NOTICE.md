@@ -13,6 +13,17 @@ are not a grant of rights to the source data. This local first version has
 not been published; review applicable redistribution terms before publishing
 derived artifacts.
 
-French, Italian, and Spanish profiles are experimental authored rule tables.
-Their source references and convention choices are in docs/romance_profiles.md.
-Lexique, PhonItalia, and EsPal datasets have not been imported in this version.
+The French profile (syllabifier/data/fr.json) applies an authored onset rule;
+its legal_onsets and codas are derived from Lexique 3.83 (Boris New,
+Christophe Pallier et al., http://www.lexique.org), licensed CC BY-SA 4.0.
+That file is therefore distributed under CC BY-SA 4.0, with this
+attribution; the code remains MIT. Cite New, Pallier, Brysbaert & Ferrand
+(2004), Behavior Research Methods, Instruments, & Computers 36(3), 516-524.
+Raw Lexique records are not included. syllabifier/pallier.py implements the
+syllabification rules of Christophe Pallier's syllabation.awk
+(openlexicon scripts/french-syllabation) for IPA phone lists; it is a
+re-implementation of the documented rules, not a copy of that script.
+
+Italian and Spanish profiles are experimental authored rule tables. Their
+source references and convention choices are in docs/romance_profiles.md.
+PhonItalia and EsPal datasets have not been imported in this version.

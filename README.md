@@ -4,7 +4,9 @@ A dependency-free runtime for phonological syllabification of **IPA phone
 lists**, with explicit language and method selection.
 
 This is a local first version. English and German have CELEX-derived profiles
-and trained count/classifier models. French, Italian, and Spanish have
+and trained count/classifier models. French has an explicit onset rule and
+Pallier's Lexique rules, both under evaluation (see
+[French methods](docs/french_methods.md)). Italian and Spanish have
 experimental maximal-onset profiles, with no corpus training or held-out
 accuracy claim yet. Dutch remains in the separate `dutch_syllabifier` package
 until its compatibility migration.
@@ -13,7 +15,7 @@ until its compatibility migration.
 | --- | --- | --- | --- |
 | English | `en` | CELEX-observed clusters | CELEX-trained |
 | German | `de` | CELEX-observed clusters | CELEX-trained |
-| French | `fr` | Experimental rule table | Unavailable |
+| French | `fr` | Explicit onset rule; `pallier` method | Trainable from Lexique, not shipped |
 | Italian | `it` | Experimental rule table | Unavailable |
 | Spanish | `es` | Experimental rule table | Unavailable |
 
@@ -72,10 +74,12 @@ groups = syllabify(['k', 'æ', 't'], language='en', method='classifier')
 groups = syllabify(['k', 'æ', 't'], language='en', method=model)
 ```
 
-Methods are `maximal_onset` (default), `counts`, and `classifier`, with the
-classes `MaximalOnsetSyllabifier`, `CountSyllabifier`, and
-`ClassifierSyllabifier`. The count model only considers boundaries whose onset
-occurs in its training counts. Unsupported languages, unavailable or malformed
+Methods are `maximal_onset` (default), `counts`, `classifier`, and
+`pallier` (French only), with the classes `MaximalOnsetSyllabifier`,
+`CountSyllabifier`, `ClassifierSyllabifier`, and `PallierSyllabifier`. The
+count model only considers boundaries whose onset occurs in its training
+counts, and never leaves a syllable after a coda without an onset unless its
+training data had such syllables (English and German do; French does not). Unsupported languages, unavailable or malformed
 models, and mismatched model languages raise `ConfigurationError`. Unknown
 phone labels and missing nuclei raise `ValueError`. There is no fallback to
 another language or method.
@@ -163,7 +167,10 @@ Each phone is a separate shell argument. Quote labels when needed.
 ## Training and evaluation
 
 English/German training needs the adjacent `../celex` checkout and licensed
-CELEX-2 data. Install training dependencies with `uv sync --group train`.
+CELEX-2 data; French training reads Lexique 3.83 from the ignored `data/lexique/`
+folder (or `--lexique-data`). Install training dependencies with
+`uv sync --group train`; the train group uses the local `../phone_mapper`
+checkout (Lexique phone table) until that is published.
 Write to an explicit output directory:
 
 ```bash

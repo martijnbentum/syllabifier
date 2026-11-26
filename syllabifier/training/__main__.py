@@ -1,4 +1,4 @@
-'''Train English/German models from licensed CELEX into an explicit folder.'''
+'''Train models from CELEX (en, de) or Lexique (fr) into an explicit folder.'''
 
 import argparse
 import json
@@ -12,6 +12,9 @@ from .classifier import train_classifier
 from .counts import count_onsets_codas
 from .dataset import (SYLLABIC_COPY_RULE, load_examples, overlap_audit,
     split_examples, syllabic_copies)
+from .lexique import load_examples as load_lexique
+
+SOURCE_ALIASES = {'en': {'r': 'ɹ'}, 'de': {}, 'fr': {'r': 'ʁ', 'ɑ': 'a'}}
 from .evaluate import evaluate
 
 
@@ -23,12 +26,10 @@ def _write(path, value):
 
 def _profile(language, inventory, audit):
     '''Build the inventory before deriving cluster tables.'''
-    name = {'en': 'English', 'de': 'German'}[language]
-    aliases = {}
+    name = {'en': 'English', 'de': 'German', 'fr': 'French'}[language]
+    aliases = dict(SOURCE_ALIASES[language])
     if 'ɡ' in inventory['consonants'] and 'g' not in inventory['consonants']:
         aliases['g'] = 'ɡ'
-    if language == 'en':
-        aliases['r'] = 'ɹ'
     if language == 'de' and 'ai' in inventory['nuclei']:
         aliases['aɪ'] = 'ai'
     elif 'ɑɪ' in inventory['nuclei'] and 'aɪ' not in inventory['nuclei']:
@@ -37,21 +38,22 @@ def _profile(language, inventory, audit):
     if language == 'de':
         added_nuclei = sorted({'n̩', 'l̩', 'm̩'} - set(inventory['nuclei']))
     nuclei = sorted(set(inventory['nuclei']) | set(added_nuclei))
-    metadata = {'profile_version': 1, 'source': 'CELEX-2',
+    metadata = {'profile_version': 1, 'source': audit['source'],
         'status': 'experimental corpus-derived baseline',
         'source_sha256': audit['source_sha256'],
         'source_normalization': audit['normalization'],
-        'linking_r_policy': audit['linking_r_policy'],
         'inventory': 'observed parsed source phone roles',
         'additional_nuclei_unobserved_in_source': added_nuclei,
         'clusters': 'onsets: training-split syllables, used to split; '
-            'legal_onsets: further onsets from all accepted CELEX '
+            'legal_onsets: further onsets from all accepted source '
             'syllables, accepted by legality only; codas: all accepted '
-            'CELEX syllables; observed, not independently vetted',
+            'source syllables; observed, not independently vetted',
         'coda_policy': 'unlisted codas are advisory',
-        'variety': 'CELEX source pronunciation conventions',
+        'variety': f'{audit["source"]} pronunciation conventions',
         'variety_policy': 'descriptive coverage; no dialect match gate',
         'syllabicity': 'explicit syllabic consonant phones are nuclei'}
+    if 'linking_r_policy' in audit:
+        metadata['linking_r_policy'] = audit['linking_r_policy']
     if added_nuclei:
         metadata['additional_nuclei_policy'] = ('authored explicit syllabic '
             'support; not observed in this CELEX source; the classifier '
@@ -87,14 +89,22 @@ def _scores(models, examples):
         for name, model in models.items()}
 
 
-def train(language, output, celex_data=None):
+def _load(language, celex_data, lexique_data):
+    '''Load examples from the language's source lexicon.'''
+    if language == 'fr':
+        return load_lexique(lexique_data)
+    return load_examples(language, celex_data)
+
+
+def train(language, output, celex_data=None, lexique_data=None):
     '''Audit, split, train, and evaluate one source language.
-    language                en or de
+    language                en, de, or fr
     output                  explicit output folder for JSON artifacts
     celex_data              optional licensed CELEX root
+    lexique_data            optional Lexique383.tsv path
     '''
-    print(f'loading {language} CELEX pronunciations', flush=True)
-    examples, inventory, audit = load_examples(language, celex_data)
+    print(f'loading {language} pronunciations', flush=True)
+    examples, inventory, audit = _load(language, celex_data, lexique_data)
     parts = split_examples(examples)
     train_set, dev, test = parts
     if not all(parts):
@@ -110,15 +120,19 @@ def train(language, output, celex_data=None):
         count_onsets_codas(examples, profile))
     shipped_profile = LanguageProfile(profile_data)
     copies = syllabic_copies(train_set, profile) if language == 'de' else []
-    metadata = {'source': 'CELEX-2', 'source_sha256':
+    metadata = {'source': audit['source'], 'source_sha256':
         audit['source_sha256'], 'split': audit['split'],
-        'split_method': 'md5(primary lemma key) modulo 10; test 0, dev 1',
-        'alternate_pronunciations': 'included under primary lemma key',
+        'split_method': 'md5(grouping key) modulo 10; test 0, dev 1',
+        'grouping': audit['grouping'],
         'normalization': audit['normalization'],
-        'linking_r_policy': audit['linking_r_policy'],
-        'deduplication': 'identical phones and labels within lemma',
+        'deduplication': audit.get('deduplication',
+            'identical phones and labels within lemma'),
         'classifier': {'min_count': 3, 'c': 1.0, 'random_state': 0},
-        'artifact_policy': 'aggregate data; licensed source not included'}
+        'artifact_policy': 'aggregate data; source records not included'}
+    if 'linking_r_policy' in audit:
+        metadata['linking_r_policy'] = audit['linking_r_policy']
+        metadata['alternate_pronunciations'] = ('included under primary '
+            'lemma key')
     metadata['tools'] = {name: version(name) for name in
         ('celex', 'phone-mapper', 'scikit-learn')}
     common = {'language': language, 'profile_version': 1,
@@ -146,9 +160,10 @@ def train(language, output, celex_data=None):
     evaluation = {'language': language, 'audit': audit, 'test': scores,
         'test_unseen_phone_sequences':
             _scores(models, novel_test) if novel_test else {},
-        'caveat': 'lemma-disjoint; homophones may cross partitions; '
-            'agreement with CELEX partition conventions, not all dialects; '
-            'maximal_onset splits with training-split onsets only'}
+        'caveat': f'{audit["grouping"]}; agreement with '
+            f'{audit["source"]} syllabification conventions, not all '
+            'dialects; maximal_onset splits with training-split onsets '
+            'only'}
     test_copies = syllabic_copies(test, profile) if copies else []
     if test_copies:
         evaluation['test_syllabic_copies'] = _scores(models, test_copies)
@@ -162,11 +177,13 @@ def train(language, output, celex_data=None):
 def main():
     '''Parse the reproducible command-line training configuration.'''
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--language', choices=('en', 'de'), required=True)
+    parser.add_argument('--language', choices=('en', 'de', 'fr'),
+        required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--celex-data', type=Path)
+    parser.add_argument('--lexique-data', type=Path)
     args = parser.parse_args()
-    train(args.language, args.output, args.celex_data)
+    train(args.language, args.output, args.celex_data, args.lexique_data)
 
 
 if __name__ == '__main__':

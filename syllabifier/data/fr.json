@@ -71,6 +71,11 @@
     ],
     [
       "b",
+      "l",
+      "ɥ"
+    ],
+    [
+      "b",
       "w"
     ],
     [
@@ -90,6 +95,11 @@
       "b",
       "ʁ",
       "w"
+    ],
+    [
+      "b",
+      "ʁ",
+      "ɥ"
     ],
     [
       "d"
@@ -119,6 +129,11 @@
       "d",
       "ʁ",
       "w"
+    ],
+    [
+      "d",
+      "ʁ",
+      "ɥ"
     ],
     [
       "f"
@@ -167,6 +182,11 @@
       "f",
       "ʁ",
       "w"
+    ],
+    [
+      "f",
+      "ʁ",
+      "ɥ"
     ],
     [
       "j"
@@ -251,6 +271,10 @@
       "w"
     ],
     [
+      "m",
+      "ɥ"
+    ],
+    [
       "n"
     ],
     [
@@ -293,14 +317,6 @@
     ],
     [
       "p",
-      "n"
-    ],
-    [
-      "p",
-      "s"
-    ],
-    [
-      "p",
       "w"
     ],
     [
@@ -322,52 +338,16 @@
       "w"
     ],
     [
+      "p",
+      "ʁ",
+      "ɥ"
+    ],
+    [
       "s"
     ],
     [
       "s",
       "j"
-    ],
-    [
-      "s",
-      "k"
-    ],
-    [
-      "s",
-      "k",
-      "l"
-    ],
-    [
-      "s",
-      "k",
-      "ʁ"
-    ],
-    [
-      "s",
-      "l"
-    ],
-    [
-      "s",
-      "p"
-    ],
-    [
-      "s",
-      "p",
-      "l"
-    ],
-    [
-      "s",
-      "p",
-      "ʁ"
-    ],
-    [
-      "s",
-      "t"
-    ],
-    [
-      "s",
-      "t",
-      "ʁ"
     ],
     [
       "s",
@@ -420,11 +400,11 @@
     ],
     [
       "v",
-      "l"
+      "w"
     ],
     [
       "v",
-      "w"
+      "ɥ"
     ],
     [
       "v",
@@ -436,10 +416,32 @@
       "j"
     ],
     [
+      "v",
+      "ʁ",
+      "w"
+    ],
+    [
+      "v",
+      "ʁ",
+      "ɥ"
+    ],
+    [
       "w"
     ],
     [
       "x"
+    ],
+    [
+      "x",
+      "j"
+    ],
+    [
+      "x",
+      "w"
+    ],
+    [
+      "x",
+      "ɥ"
     ],
     [
       "z"
@@ -453,7 +455,23 @@
       "w"
     ],
     [
+      "z",
+      "ɥ"
+    ],
+    [
       "ŋ"
+    ],
+    [
+      "ŋ",
+      "j"
+    ],
+    [
+      "ŋ",
+      "w"
+    ],
+    [
+      "ŋ",
+      "ɥ"
     ],
     [
       "ɡ"
@@ -478,6 +496,11 @@
     ],
     [
       "ɡ",
+      "l",
+      "ɥ"
+    ],
+    [
+      "ɡ",
       "w"
     ],
     [
@@ -499,10 +522,27 @@
       "w"
     ],
     [
+      "ɡ",
+      "ʁ",
+      "ɥ"
+    ],
+    [
       "ɥ"
     ],
     [
       "ɲ"
+    ],
+    [
+      "ɲ",
+      "j"
+    ],
+    [
+      "ɲ",
+      "w"
+    ],
+    [
+      "ɲ",
+      "ɥ"
     ],
     [
       "ʁ"
@@ -527,11 +567,23 @@
       "j"
     ],
     [
+      "ʃ",
+      "w"
+    ],
+    [
+      "ʃ",
+      "ɥ"
+    ],
+    [
       "ʒ"
     ],
     [
       "ʒ",
       "j"
+    ],
+    [
+      "ʒ",
+      "w"
     ],
     [
       "ʒ",
@@ -541,6 +593,10 @@
   "codas": [
     [
       "b"
+    ],
+    [
+      "b",
+      "l"
     ],
     [
       "b",
@@ -554,7 +610,19 @@
       "ʁ"
     ],
     [
+      "d",
+      "ʒ"
+    ],
+    [
       "f"
+    ],
+    [
+      "f",
+      "l"
+    ],
+    [
+      "f",
+      "t"
     ],
     [
       "f",
@@ -564,11 +632,49 @@
       "j"
     ],
     [
+      "j",
+      "d"
+    ],
+    [
+      "j",
+      "l"
+    ],
+    [
+      "j",
+      "m"
+    ],
+    [
+      "j",
+      "n"
+    ],
+    [
+      "j",
+      "s"
+    ],
+    [
+      "j",
+      "t"
+    ],
+    [
       "k"
     ],
     [
       "k",
+      "l"
+    ],
+    [
+      "k",
       "s"
+    ],
+    [
+      "k",
+      "s",
+      "s"
+    ],
+    [
+      "k",
+      "s",
+      "t"
     ],
     [
       "k",
@@ -583,11 +689,27 @@
     ],
     [
       "l",
+      "b"
+    ],
+    [
+      "l",
       "d"
     ],
     [
       "l",
+      "f"
+    ],
+    [
+      "l",
       "k"
+    ],
+    [
+      "l",
+      "m"
+    ],
+    [
+      "l",
+      "p"
     ],
     [
       "l",
@@ -598,21 +720,66 @@
       "t"
     ],
     [
+      "l",
+      "v"
+    ],
+    [
+      "l",
+      "ʒ"
+    ],
+    [
       "m"
     ],
     [
+      "m",
+      "s"
+    ],
+    [
       "n"
+    ],
+    [
+      "n",
+      "d"
+    ],
+    [
+      "n",
+      "k"
+    ],
+    [
+      "n",
+      "s"
+    ],
+    [
+      "n",
+      "t"
+    ],
+    [
+      "n",
+      "ʃ"
     ],
     [
       "p"
     ],
     [
       "p",
+      "l"
+    ],
+    [
+      "p",
       "s"
     ],
     [
       "p",
       "t"
+    ],
+    [
+      "p",
+      "t",
+      "ʁ"
+    ],
+    [
+      "p",
+      "ʁ"
     ],
     [
       "s"
@@ -623,14 +790,39 @@
     ],
     [
       "s",
+      "m"
+    ],
+    [
+      "s",
+      "p"
+    ],
+    [
+      "s",
       "t"
+    ],
+    [
+      "s",
+      "t",
+      "ʁ"
     ],
     [
       "t"
     ],
     [
       "t",
+      "m"
+    ],
+    [
+      "t",
+      "s"
+    ],
+    [
+      "t",
       "ʁ"
+    ],
+    [
+      "t",
+      "ʃ"
     ],
     [
       "v"
@@ -643,16 +835,45 @@
       "w"
     ],
     [
+      "w",
+      "n"
+    ],
+    [
+      "w",
+      "n",
+      "d"
+    ],
+    [
+      "w",
+      "t"
+    ],
+    [
       "x"
     ],
     [
       "z"
     ],
     [
+      "z",
+      "m"
+    ],
+    [
       "ŋ"
     ],
     [
       "ɡ"
+    ],
+    [
+      "ɡ",
+      "l"
+    ],
+    [
+      "ɡ",
+      "m"
+    ],
+    [
+      "ɡ",
+      "s"
     ],
     [
       "ɡ",
@@ -669,11 +890,33 @@
     ],
     [
       "ʁ",
+      "b"
+    ],
+    [
+      "ʁ",
       "d"
     ],
     [
       "ʁ",
+      "d",
+      "ʁ"
+    ],
+    [
+      "ʁ",
+      "f"
+    ],
+    [
+      "ʁ",
       "k"
+    ],
+    [
+      "ʁ",
+      "k",
+      "l"
+    ],
+    [
+      "ʁ",
+      "l"
     ],
     [
       "ʁ",
@@ -685,6 +928,10 @@
     ],
     [
       "ʁ",
+      "p"
+    ],
+    [
+      "ʁ",
       "s"
     ],
     [
@@ -693,7 +940,29 @@
     ],
     [
       "ʁ",
+      "t",
+      "s"
+    ],
+    [
+      "ʁ",
+      "t",
+      "ʁ"
+    ],
+    [
+      "ʁ",
+      "v"
+    ],
+    [
+      "ʁ",
+      "z"
+    ],
+    [
+      "ʁ",
       "ɡ"
+    ],
+    [
+      "ʁ",
+      "ɲ"
     ],
     [
       "ʁ",
@@ -713,20 +982,151 @@
   "metadata": {
     "status": "experimental",
     "method": "maximal_onset",
+    "rule": "explicit French onset rule (scripts/build_french_profile.py): single consonant; obstruent + liquid except tl dl vl; either + glide. sC splits medially. Not Lexique syll (see method pallier for that convention).",
     "training_source": null,
     "held_out_validation": false,
-    "coda_policy": "advisory; not corpus-vetted",
+    "legal_onsets": "word-initial Lexique 3.83 onsets in >= 3 pronunciations; legality only, never used to split",
+    "coda_policy": "advisory; rule codas on Lexique 3.83 in >= 3 pronunciations plus all single consonants",
+    "source": "Lexique 3.83 (New & Pallier), CC BY-SA 4.0",
+    "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
     "coverage": [
       "Broad metropolitan-French phone inventory; coverage is descriptive, not a dialect requirement.",
       "Nasal vowels are single tokens; j, w, and ɥ are consonantal glides.",
-      "A context-free maximal-onset whitelist, not a reproduction of Lexique syll labels. In particular sC and longer clusters can differ.",
-      "All single consonants are accepted as draft onsets/codas; some marginal loanword phones and edge restrictions remain unaudited.",
-      "No liaison, schwa insertion/deletion, or stress inference.",
-      "ɑ is an alias of a (Lexique does not distinguish them); x occurs only in Spanish loans (Lexique 3.83)."
+      "ɑ is an alias of a (Lexique does not distinguish them); x occurs only in Spanish loans.",
+      "No liaison, schwa insertion/deletion, or stress inference."
     ],
     "sources": [
       "https://pallier.org/extra/syllabif/syllabation.html",
-      "https://lexique.org/_documentation/Manuel_Lexique.3.2.pdf"
+      "http://www.lexique.org"
     ]
-  }
+  },
+  "legal_onsets": [
+    [
+      "d",
+      "ʒ"
+    ],
+    [
+      "f",
+      "t"
+    ],
+    [
+      "k",
+      "n"
+    ],
+    [
+      "k",
+      "s"
+    ],
+    [
+      "m",
+      "n"
+    ],
+    [
+      "p",
+      "n"
+    ],
+    [
+      "p",
+      "s"
+    ],
+    [
+      "p",
+      "t"
+    ],
+    [
+      "s",
+      "f"
+    ],
+    [
+      "s",
+      "k"
+    ],
+    [
+      "s",
+      "k",
+      "j"
+    ],
+    [
+      "s",
+      "k",
+      "l"
+    ],
+    [
+      "s",
+      "k",
+      "w"
+    ],
+    [
+      "s",
+      "k",
+      "ʁ"
+    ],
+    [
+      "s",
+      "l"
+    ],
+    [
+      "s",
+      "m"
+    ],
+    [
+      "s",
+      "n"
+    ],
+    [
+      "s",
+      "p"
+    ],
+    [
+      "s",
+      "p",
+      "l"
+    ],
+    [
+      "s",
+      "p",
+      "ʁ"
+    ],
+    [
+      "s",
+      "t"
+    ],
+    [
+      "s",
+      "t",
+      "ʁ"
+    ],
+    [
+      "s",
+      "v"
+    ],
+    [
+      "t",
+      "s"
+    ],
+    [
+      "t",
+      "ʃ"
+    ],
+    [
+      "ɡ",
+      "n"
+    ],
+    [
+      "ɡ",
+      "z"
+    ],
+    [
+      "ʃ",
+      "l"
+    ],
+    [
+      "ʃ",
+      "n"
+    ],
+    [
+      "ʃ",
+      "t"
+    ]
+  ]
 }

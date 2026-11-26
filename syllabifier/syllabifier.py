@@ -8,16 +8,18 @@ from .syllables import Syllable
 from .utils import B, GR, R, RE
 
 
-METHODS = ('maximal_onset', 'counts', 'classifier')
+METHODS = ('maximal_onset', 'counts', 'classifier', 'pallier')
 
 
 @lru_cache(maxsize=None)
 def _packaged_model(language, method):
     from .learned import (ClassifierSyllabifier, CountSyllabifier,
         MaximalOnsetSyllabifier)
+    from .pallier import PallierSyllabifier
     factory = {'maximal_onset': MaximalOnsetSyllabifier,
         'counts': CountSyllabifier,
-        'classifier': ClassifierSyllabifier}[method]
+        'classifier': ClassifierSyllabifier,
+        'pallier': PallierSyllabifier}[method]
     return factory(language=language)
 
 
@@ -47,7 +49,8 @@ def boundary_indices(phones, language, method='maximal_onset'):
     '''Return syllable starts, excluding the initial zero position.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
-    method                  maximal_onset, counts, classifier, or model
+    method                  maximal_onset, counts, classifier, pallier
+                            (fr only), or a model instance
     '''
     _, model, _ = _context(language, method)
     return model.boundary_indices(phones)

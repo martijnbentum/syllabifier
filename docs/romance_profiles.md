@@ -9,6 +9,10 @@ describes convention and source coverage without imposing dialect matching.
 
 ## French
 
+Superseded: French now uses an explicit onset rule and a Pallier method;
+see [french_methods.md](french_methods.md). The notes below are the
+original background.
+
 The [Lexique manual](https://lexique.org/_documentation/Manuel_Lexique.3.2.pdf)
 distinguishes phonological `syll` from spelling-based `orthosyll`.
 [Pallier's description](https://pallier.org/extra/syllabif/syllabation.html)

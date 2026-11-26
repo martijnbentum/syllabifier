@@ -1,0 +1,301 @@
+item	word	sampled_for	categories	cv_tokens	methods_disagree	rules (maximal_onset)	pallier	counts	classifier	maus
+fr001	capbreton	three or more consonants	single consonant; three or more consonants	3	0	k a p . b ʁ ə . t ɔ̃	k a p . b ʁ ə . t ɔ̃	k a p . b ʁ ə . t ɔ̃	k a p . b ʁ ə . t ɔ̃	k a p . b ʁ ə . t ɔ̃
+fr002	chef-lieu	obstruent + liquid + glide	compound or clitic; obstruent + liquid + glide	8	1	ʃ ɛ . f l j ø	ʃ ɛ f . l j ø	ʃ ɛ f . l j ø	ʃ ɛ f . l j ø	ʃ ɛ . f l j ø
+fr003	administrations	s + consonant	other two consonants; s + consonant; single consonant	13	1	a d . m i . n i s . t ʁ a . s j ɔ̃	a d . m i . n i s . t ʁ a . s j ɔ̃	a d . m i . n i . s t ʁ a . s j ɔ̃	a d . m i . n i s . t ʁ a . s j ɔ̃	a . d m i . n i s . t ʁ a . s j ɔ̃
+fr004	sibonnerie	other two consonants	other two consonants; single consonant	3	1	s i . b o n . ʁ i	s i . b o n . ʁ i	s i . b o n . ʁ i	s i . b o . n ʁ i	s i . b o . n ʁ i
+fr005	geignaient	ordinary word	single consonant	3	0	ʒ i . ɲ ɛ	ʒ i . ɲ ɛ	ʒ i . ɲ ɛ	ʒ i . ɲ ɛ	ʒ i . ɲ ɛ
+fr006	développa	obstruent + liquid	obstruent + liquid; schwa deletion; single consonant	5	1	d e v . l o . p a	d e . v l o . p a	d e v . l o . p a	d e . v l o . p a	d e . v l o . p a
+fr007	industriels	s + consonant	hiatus; s + consonant; single consonant	10	1	ɛ̃ . d y s . t ʁ i . ɛ l	ɛ̃ . d y s . t ʁ i . ɛ l	ɛ̃ . d y . s t ʁ i . ɛ l	ɛ̃ . d y s . t ʁ i . ɛ l	ɛ̃ . d y s . t ʁ i . ɛ l
+fr008	frôlement	schwa deletion	other two consonants; schwa deletion	3	0	f ʁ ɔ l . m ɑ̃	f ʁ ɔ l . m ɑ̃	f ʁ ɔ l . m ɑ̃	f ʁ ɔ l . m ɑ̃	f ʁ ɔ l . m ɑ̃
+fr009	expédie	three or more consonants	single consonant; three or more consonants	3	1	ɛ k s . p e . d i	ɛ k . s p e . d i	ɛ k . s p e . d i	ɛ k . s p e . d i	ɛ k s . p e . d i
+fr010	n’aurez	other two consonants	compound or clitic; other two consonants	13	1	a n . ʁ e	a n . ʁ e	a n . ʁ e	a . n ʁ e	a . n ʁ e
+fr011	s'engageait	compound or clitic	compound or clitic; three or more consonants	2	1	s ə ŋ ɡ . ʒ ɛ	s ə ŋ . ɡ ʒ ɛ	s ə ŋ ɡ . ʒ ɛ	s ə ŋ . ɡ ʒ ɛ	s ə ŋ . ɡ ʒ ɛ
+fr012	suivrons	ordinary word	obstruent + liquid	3	0	s ɥ i . v ʁ ɔ̃	s ɥ i . v ʁ ɔ̃	s ɥ i . v ʁ ɔ̃	s ɥ i . v ʁ ɔ̃	s ɥ i . v ʁ ɔ̃
+fr013	développe	obstruent + liquid	obstruent + liquid; schwa deletion	4	1	d e v . l ɔ p	d e . v l ɔ p	d e v . l ɔ p	d e . v l ɔ p	d e . v l ɔ p
+fr014	monstrueuse	s + consonant	hiatus; s + consonant	8	1	m ɔ̃ s . t ʁ y . ø z	m ɔ̃ s . t ʁ y . ø z	m ɔ̃ . s t ʁ y . ø z	m ɔ̃ s . t ʁ y . ø z	m ɔ̃ s . t ʁ y . ø z
+fr015	obstiné	three or more consonants	single consonant; three or more consonants	6	1	ɔ b s . t i . n e	ɔ b . s t i . n e	ɔ b . s t i . n e	ɔ b . s t i . n e	ɔ b s . t i . n e
+fr016	ventiseri	ordinary word	single consonant	4	0	v ɑ̃ . t i . z ə . ʁ i	v ɑ̃ . t i . z ə . ʁ i	v ɑ̃ . t i . z ə . ʁ i	v ɑ̃ . t i . z ə . ʁ i	v ɑ̃ . t i . z ə . ʁ i
+fr017	s'effaçait	compound or clitic	compound or clitic; single consonant	3	0	s e . f a . s ɛ	s e . f a . s ɛ	s e . f a . s ɛ	s e . f a . s ɛ	s e . f a . s ɛ
+fr018	m’exprimer	compound or clitic	compound or clitic; single consonant; three or more consonants	3	1	m ɛ k s . p ʁ i . m e	m ɛ k . s p ʁ i . m e	m ɛ k . s p ʁ i . m e	m ɛ k . s p ʁ i . m e	m ɛ k s . p ʁ i . m e
+fr019	directions	three or more consonants	single consonant; three or more consonants	8	0	d i . ʁ ɛ k . s j ɔ̃	d i . ʁ ɛ k . s j ɔ̃	d i . ʁ ɛ k . s j ɔ̃	d i . ʁ ɛ k . s j ɔ̃	d i . ʁ ɛ . k s j ɔ̃
+fr020	avoine	consonant + glide	consonant + glide	2	0	a . v w a n	a . v w a n	a . v w a n	a . v w a n	a . v w a n
+fr021	poissonnerie	schwa deletion	other two consonants; schwa deletion; single consonant	6	1	p w a . s o n . ʁ i	p w a . s o n . ʁ i	p w a . s o n . ʁ i	p w a . s o . n ʁ i	p w a . s o . n ʁ i
+fr022	exploitations	three or more consonants	s + consonant; single consonant; three or more consonants	4	1	ɛ k s . p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃	ɛ k s . p l w a . t a . s j ɔ̃
+fr023	qu'obstacles	compound or clitic	compound or clitic; three or more consonants	3	1	k ɔ b s . t a k l	k ɔ b . s t a k l	k ɔ b . s t a k l	k ɔ b . s t a k l	k ɔ b s . t a k l
+fr024	administratif	other two consonants	other two consonants; s + consonant; single consonant	2	1	a d . m i . n i s . t ʁ a . t i f	a d . m i . n i s . t ʁ a . t i f	a d . m i . n i . s t ʁ a . t i f	a d . m i . n i s . t ʁ a . t i f	a . d m i . n i s . t ʁ a . t i f
+fr025	châtres-la-forêt	compound or clitic	compound or clitic; single consonant; three or more consonants	3	1	ʃ ɑ t ʁ . l a . f o . ʁ ɛ	ʃ ɑ t . ʁ l a . f o . ʁ ɛ	ʃ ɑ t ʁ . l a . f o . ʁ ɛ	ʃ ɑ . t ʁ l a . f o . ʁ ɛ	ʃ ɑ . t ʁ l a . f o . ʁ ɛ
+fr026	maître-nageur	hiatus	compound or clitic; hiatus; schwa deletion; single consonant; three or more consonants	2	1	m a . i t ʁ . n a . ʒ œ ʁ	m a . i t . ʁ n a . ʒ œ ʁ	m a . i t ʁ . n a . ʒ œ ʁ	m a . i . t ʁ n a . ʒ œ ʁ	m a . i . t ʁ n a . ʒ œ ʁ
+fr027	rassat	ordinary word	single consonant	4	0	ʁ a . s a	ʁ a . s a	ʁ a . s a	ʁ a . s a	ʁ a . s a
+fr028	wolfgang	three or more consonants	three or more consonants	5	1	w o l f . ɡ ɑ̃ ɡ	w o l . f ɡ ɑ̃ ɡ	w o l f . ɡ ɑ̃ ɡ	w o l . f ɡ ɑ̃ ɡ	w o l f . ɡ ɑ̃ ɡ
+fr029	abstiendrons	obstruent + liquid	hiatus; obstruent + liquid; three or more consonants	3	1	a b s . t i . ɛ̃ . d ʁ ɔ̃	a b . s t i . ɛ̃ . d ʁ ɔ̃	a b . s t i . ɛ̃ . d ʁ ɔ̃	a b s . t i . ɛ̃ . d ʁ ɔ̃	a b s . t i . ɛ̃ . d ʁ ɔ̃
+fr030	faiblit	obstruent + liquid	obstruent + liquid	2	0	f ɛ . b l i	f ɛ . b l i	f ɛ . b l i	f ɛ . b l i	f ɛ . b l i
+fr031	vingt-quatre-trente-quatre	compound or clitic	compound or clitic; other two consonants; single consonant; three or more consonants	2	1	v ɛ̃ . k a t ʁ . t ʁ ɑ̃ t . k a t ʁ	v ɛ̃ . k a t . ʁ t ʁ ɑ̃ t . k a t ʁ	v ɛ̃ . k a t ʁ . t ʁ ɑ̃ t . k a t ʁ	v ɛ̃ . k a . t ʁ t ʁ ɑ̃ t . k a t ʁ	v ɛ̃ . k a t ʁ . t ʁ ɑ̃ t . k a t ʁ
+fr032	contre-révolution	schwa deletion	compound or clitic; s + consonant; schwa deletion; single consonant; three or more consonants	3	1	k ɔ̃ t ʁ . ʁ e . v o . l y . s j ɔ̃	k ɔ̃ t . ʁ ʁ e . v o . l y . s j ɔ̃	k ɔ̃ t ʁ . ʁ e . v o . l y . s j ɔ̃	k ɔ̃ t . ʁ ʁ e . v o . l y . s j ɔ̃	k ɔ̃ . t ʁ ʁ e . v o . l y . s j ɔ̃
+fr033	nogent-le-rotrou	obstruent + liquid	compound or clitic; obstruent + liquid; other two consonants; single consonant	8	1	n ɔ ʒ . l ə . ʁ o . t ʁ u	n ɔ . ʒ l ə . ʁ o . t ʁ u	n ɔ ʒ . l ə . ʁ o . t ʁ u	n ɔ ʒ . l ə . ʁ o . t ʁ u	n ɔ . ʒ l ə . ʁ o . t ʁ u
+fr034	porte-voix	schwa deletion	compound or clitic; schwa deletion; three or more consonants	4	1	p ɔ ʁ t . v w a	p ɔ ʁ . t v w a	p ɔ ʁ t . v w a	p ɔ ʁ . t v w a	p ɔ ʁ . t v w a
+fr035	koudjouni	other two consonants	other two consonants; single consonant	3	1	k u d . ʒ u . n i	k u d . ʒ u . n i	k u . d ʒ u . n i	k u d . ʒ u . n i	k u . d ʒ u . n i
+fr036	contre-pouvoir	consonant + glide	compound or clitic; consonant + glide; three or more consonants	4	1	k ɔ̃ t ʁ . p u . v w a ʁ	k ɔ̃ t . ʁ p u . v w a ʁ	k ɔ̃ t ʁ . p u . v w a ʁ	k ɔ̃ . t ʁ p u . v w a ʁ	k ɔ̃ t ʁ . p u . v w a ʁ
+fr037	cinquante-trois	three or more consonants	compound or clitic; single consonant; three or more consonants	294	0	s ɛ̃ . k ɑ̃ t . t ʁ w a	s ɛ̃ . k ɑ̃ t . t ʁ w a	s ɛ̃ . k ɑ̃ t . t ʁ w a	s ɛ̃ . k ɑ̃ t . t ʁ w a	s ɛ̃ . k ɑ̃ t . t ʁ w a
+fr038	drôlement	schwa deletion	other two consonants; schwa deletion	4	0	d ʁ ɔ l . m ɑ̃	d ʁ ɔ l . m ɑ̃	d ʁ ɔ l . m ɑ̃	d ʁ ɔ l . m ɑ̃	d ʁ ɔ l . m ɑ̃
+fr039	impasse	ordinary word	single consonant	899	0	ɛ̃ . p a s	ɛ̃ . p a s	ɛ̃ . p a s	ɛ̃ . p a s	ɛ̃ . p a s
+fr040	fresne-lès-reims	s + consonant	compound or clitic; s + consonant; single consonant	2	1	f ʁ ɛ s n . l ɛ . ʁ ɛ m	f ʁ ɛ s . n l ɛ . ʁ ɛ m	f ʁ ɛ s n . l ɛ . ʁ ɛ m	f ʁ ɛ s . n l ɛ . ʁ ɛ m	f ʁ ɛ . s n l ɛ . ʁ ɛ m
+fr041	zieselsberg	three or more consonants	hiatus; single consonant; three or more consonants	3	1	z i . ə . z ɛ l s . b ɛ ʁ ɡ	z i . ə . z ɛ l . s b ɛ ʁ ɡ	z i . ə . z ɛ l s . b ɛ ʁ ɡ	z i . ə . z ɛ l . s b ɛ ʁ ɡ	z i . ə . z ɛ l s . b ɛ ʁ ɡ
+fr042	passerait	s + consonant	s + consonant; schwa deletion	5	1	p a s . ʁ ɛ	p a . s ʁ ɛ	p a s . ʁ ɛ	p a . s ʁ ɛ	p a . s ʁ ɛ
+fr043	traitements	schwa deletion	other two consonants; schwa deletion	9	0	t ʁ ɛ t . m ɑ̃	t ʁ ɛ t . m ɑ̃	t ʁ ɛ t . m ɑ̃	t ʁ ɛ t . m ɑ̃	t ʁ ɛ . t m ɑ̃
+fr044	oili	ordinary word	single consonant	3	0	w a . l i	w a . l i	w a . l i	w a . l i	w a . l i
+fr045	législateur	s + consonant	s + consonant; single consonant	7	1	l e . ʒ i s . l a . t œ ʁ	l e . ʒ i . s l a . t œ ʁ	l e . ʒ i s . l a . t œ ʁ	l e . ʒ i . s l a . t œ ʁ	l e . ʒ i . s l a . t œ ʁ
+fr046	châtillon-en-bazois	consonant + glide	compound or clitic; consonant + glide; hiatus; single consonant	3	0	ʃ a . t i . j ɔ̃ . ɑ̃ . b a . z w a	ʃ a . t i . j ɔ̃ . ɑ̃ . b a . z w a	ʃ a . t i . j ɔ̃ . ɑ̃ . b a . z w a	ʃ a . t i . j ɔ̃ . ɑ̃ . b a . z w a	ʃ a . t i . j ɔ̃ . ɑ̃ . b a . z w a
+fr047	chapuis	consonant + glide	consonant + glide	3	0	ʃ a . p ɥ i	ʃ a . p ɥ i	ʃ a . p ɥ i	ʃ a . p ɥ i	ʃ a . p ɥ i
+fr048	stiring-wendel	consonant + glide	compound or clitic; consonant + glide; single consonant	12	1	s t i . ʁ i . ŋ w ɑ̃ . d ɛ l	s t i . ʁ i . ŋ w ɑ̃ . d ɛ l	s t i . ʁ i ŋ . w ɑ̃ . d ɛ l	s t i . ʁ i . ŋ w ɑ̃ . d ɛ l	s t i . ʁ i . ŋ w ɑ̃ . d ɛ l
+fr049	décongélation	s + consonant	s + consonant; single consonant	3	0	d e . k ɔ̃ . ʒ e . l a . s j ɔ̃	d e . k ɔ̃ . ʒ e . l a . s j ɔ̃	d e . k ɔ̃ . ʒ e . l a . s j ɔ̃	d e . k ɔ̃ . ʒ e . l a . s j ɔ̃	d e . k ɔ̃ . ʒ e . l a . s j ɔ̃
+fr050	assommera	schwa deletion	other two consonants; schwa deletion; single consonant	3	1	a . s o m . ʁ a	a . s o m . ʁ a	a . s o m . ʁ a	a . s o . m ʁ a	a . s o . m ʁ a
+fr051	expliquez-moi	consonant + glide	compound or clitic; consonant + glide; single consonant; three or more consonants	11	1	ɛ k s . p l i . k e . m w a	ɛ k . s p l i . k e . m w a	ɛ k . s p l i . k e . m w a	ɛ k . s p l i . k e . m w a	ɛ k s . p l i . k e . m w a
+fr052	cordes-sur-ciel	other two consonants	compound or clitic; hiatus; other two consonants; three or more consonants	2	1	k ɔ ʁ d . s y ʁ . s i . ɛ l	k ɔ ʁ . d s y ʁ . s i . ɛ l	k ɔ ʁ d . s y ʁ . s i . ɛ l	k ɔ ʁ . d s y ʁ . s i . ɛ l	k ɔ ʁ . d s y ʁ . s i . ɛ l
+fr053	patry	obstruent + liquid	obstruent + liquid	4	0	p a . t ʁ i	p a . t ʁ i	p a . t ʁ i	p a . t ʁ i	p a . t ʁ i
+fr054	notre-dame-d'allençon	other two consonants	compound or clitic; other two consonants; single consonant; three or more consonants	3	1	n o t ʁ . d a m . d a . l ɑ̃ . s ɔ̃	n o t . ʁ d a m . d a . l ɑ̃ . s ɔ̃	n o t ʁ . d a m . d a . l ɑ̃ . s ɔ̃	n o . t ʁ d a m . d a . l ɑ̃ . s ɔ̃	n o t ʁ . d a m . d a . l ɑ̃ . s ɔ̃
+fr055	refroidir	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	8	1	ʁ ə . f ʁ w a . d i ʁ	ʁ ə f . ʁ w a . d i ʁ	ʁ ə . f ʁ w a . d i ʁ	ʁ ə f . ʁ w a . d i ʁ	ʁ ə . f ʁ w a . d i ʁ
+fr056	déployèrent	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	3	1	d e . p l w a . j ɛ ʁ	d e p . l w a . j ɛ ʁ	d e . p l w a . j ɛ ʁ	d e p . l w a . j ɛ ʁ	d e . p l w a . j ɛ ʁ
+fr057	s'obscurcir	other two consonants	compound or clitic; other two consonants; three or more consonants	3	1	s ɔ b s . k y ʁ . s i ʁ	s ɔ b . s k y ʁ . s i ʁ	s ɔ b . s k y ʁ . s i ʁ	s ɔ b . s k y ʁ . s i ʁ	s ɔ b s . k y ʁ . s i ʁ
+fr058	tâtèrent	ordinary word	single consonant	4	0	t a . t ɛ ʁ	t a . t ɛ ʁ	t a . t ɛ ʁ	t a . t ɛ ʁ	t a . t ɛ ʁ
+fr059	coucherai	ordinary word	single consonant	3	0	k u . ʃ ə . ʁ e	k u . ʃ ə . ʁ e	k u . ʃ ə . ʁ e	k u . ʃ ə . ʁ e	k u . ʃ ə . ʁ e
+fr060	extérieurement	schwa deletion	hiatus; other two consonants; schwa deletion; single consonant; three or more consonants	8	1	ɛ k s . t e . ʁ i . œ ʁ . m ɑ̃	ɛ k . s t e . ʁ i . œ ʁ . m ɑ̃	ɛ k . s t e . ʁ i . œ ʁ . m ɑ̃	ɛ k . s t e . ʁ i . œ ʁ . m ɑ̃	ɛ k s . t e . ʁ i . œ . ʁ m ɑ̃
+fr061	cheverny	other two consonants	other two consonants; single consonant	3	0	ʃ ə . v ɛ ʁ . n i	ʃ ə . v ɛ ʁ . n i	ʃ ə . v ɛ ʁ . n i	ʃ ə . v ɛ ʁ . n i	ʃ ə . v ɛ . ʁ n i
+fr062	ille-sur-têt	compound or clitic	compound or clitic; other two consonants; three or more consonants	3	1	i l l . s y ʁ . t ɛ	i l . l s y ʁ . t ɛ	i l l . s y ʁ . t ɛ	i l . l s y ʁ . t ɛ	i l l . s y ʁ . t ɛ
+fr063	dispose	s + consonant	s + consonant	13	0	d i s . p o z	d i s . p o z	d i s . p o z	d i s . p o z	d i s . p o z
+fr064	s’accroître	compound or clitic	compound or clitic; obstruent + liquid + glide	3	1	a . k ʁ w i t ʁ	a k . ʁ w i t ʁ	a . k ʁ w i t ʁ	a k . ʁ w i t ʁ	a . k ʁ w i t ʁ
+fr065	réception	three or more consonants	single consonant; three or more consonants	8	0	ʁ e . s ɛ p . s j ɔ̃	ʁ e . s ɛ p . s j ɔ̃	ʁ e . s ɛ p . s j ɔ̃	ʁ e . s ɛ p . s j ɔ̃	ʁ e . s ɛ . p s j ɔ̃
+fr066	textuellement	schwa deletion	hiatus; other two consonants; schwa deletion; three or more consonants	3	1	t ɛ k s . t y . ɛ l . m ɑ̃	t ɛ k . s t y . ɛ l . m ɑ̃	t ɛ k . s t y . ɛ l . m ɑ̃	t ɛ k . s t y . ɛ l . m ɑ̃	t ɛ k s . t y . ɛ l . m ɑ̃
+fr067	notre-dame-de-lorette	three or more consonants	compound or clitic; other two consonants; single consonant; three or more consonants	3	1	n o t ʁ . d a m . d ə . l o . ʁ ɛ t	n o t . ʁ d a m . d ə . l o . ʁ ɛ t	n o t ʁ . d a m . d ə . l o . ʁ ɛ t	n o . t ʁ d a m . d ə . l o . ʁ ɛ t	n o t ʁ . d a m . d ə . l o . ʁ ɛ t
+fr068	exprimèrent-ils	three or more consonants	compound or clitic; single consonant; three or more consonants	3	1	ɛ k s . p ʁ i . m ɛ . ʁ i l	ɛ k . s p ʁ i . m ɛ . ʁ i l	ɛ k . s p ʁ i . m ɛ . ʁ i l	ɛ k . s p ʁ i . m ɛ . ʁ i l	ɛ k s . p ʁ i . m ɛ . ʁ i l
+fr069	constructeurs	other two consonants	other two consonants; s + consonant	8	1	k ɔ̃ s . t ʁ y k . t œ ʁ	k ɔ̃ s . t ʁ y k . t œ ʁ	k ɔ̃ . s t ʁ y k . t œ ʁ	k ɔ̃ s . t ʁ y k . t œ ʁ	k ɔ̃ s . t ʁ y k . t œ ʁ
+fr070	dites-lui	obstruent + liquid + glide	compound or clitic; obstruent + liquid + glide	11	0	d i t . l ɥ i	d i t . l ɥ i	d i t . l ɥ i	d i t . l ɥ i	d i . t l ɥ i
+fr071	vignoux-sous-les-aix	hiatus	compound or clitic; hiatus; single consonant; three or more consonants	6	1	v i ɲ ɡ . s u . l e . ɛ	v i ɲ . ɡ s u . l e . ɛ	v i ɲ ɡ . s u . l e . ɛ	v i ɲ . ɡ s u . l e . ɛ	v i ɲ . ɡ s u . l e . ɛ
+fr072	saint-antonin-noble-val	hiatus	compound or clitic; hiatus; single consonant; three or more consonants	7	1	s ɛ̃ . ɑ̃ . t o . n ɛ̃ . n ɔ b l . v a l	s ɛ̃ . ɑ̃ . t o . n ɛ̃ . n ɔ b . l v a l	s ɛ̃ . ɑ̃ . t o . n ɛ̃ . n ɔ b l . v a l	s ɛ̃ . ɑ̃ . t o . n ɛ̃ . n ɔ . b l v a l	s ɛ̃ . ɑ̃ . t o . n ɛ̃ . n ɔ b l . v a l
+fr073	extravagant	three or more consonants	single consonant; three or more consonants	3	1	ɛ k s . t ʁ a . v a . ɡ ɑ̃	ɛ k . s t ʁ a . v a . ɡ ɑ̃	ɛ k . s t ʁ a . v a . ɡ ɑ̃	ɛ k . s t ʁ a . v a . ɡ ɑ̃	ɛ k s . t ʁ a . v a . ɡ ɑ̃
+fr074	washington	ordinary word	single consonant	12	0	w a . ʃ ɛ̃ . t ɔ̃	w a . ʃ ɛ̃ . t ɔ̃	w a . ʃ ɛ̃ . t ɔ̃	w a . ʃ ɛ̃ . t ɔ̃	w a . ʃ ɛ̃ . t ɔ̃
+fr075	expliquerait-il	compound or clitic	compound or clitic; hiatus; single consonant; three or more consonants	2	1	ɛ k s . p l i . k ə . ʁ ɛ . i l	ɛ k . s p l i . k ə . ʁ ɛ . i l	ɛ k . s p l i . k ə . ʁ ɛ . i l	ɛ k . s p l i . k ə . ʁ ɛ . i l	ɛ k s . p l i . k ə . ʁ ɛ . i l
+fr076	vésuvienne	hiatus	hiatus; single consonant	6	0	v e . z y . v i . ɛ n	v e . z y . v i . ɛ n	v e . z y . v i . ɛ n	v e . z y . v i . ɛ n	v e . z y . v i . ɛ n
+fr077	praxi-blassans	compound or clitic	compound or clitic; single consonant; three or more consonants	25	1	p ʁ a k s . b l a . s ɑ̃	p ʁ a k . s b l a . s ɑ̃	p ʁ a k s . b l a . s ɑ̃	p ʁ a k . s b l a . s ɑ̃	p ʁ a k s . b l a . s ɑ̃
+fr078	expédié	hiatus	hiatus; single consonant; three or more consonants	6	1	ɛ k s . p e . d i . e	ɛ k . s p e . d i . e	ɛ k . s p e . d i . e	ɛ k . s p e . d i . e	ɛ k s . p e . d i . e
+fr079	ultras	three or more consonants	hiatus; three or more consonants	10	0	y l . t ʁ a . ɛ s	y l . t ʁ a . ɛ s	y l . t ʁ a . ɛ s	y l . t ʁ a . ɛ s	y l . t ʁ a . ɛ s
+fr080	distribua	s + consonant	hiatus; s + consonant; single consonant	4	1	d i s . t ʁ i . b y . a	d i s . t ʁ i . b y . a	d i . s t ʁ i . b y . a	d i s . t ʁ i . b y . a	d i s . t ʁ i . b y . a
+fr081	emploi-retraite	obstruent + liquid	compound or clitic; obstruent + liquid; obstruent + liquid + glide; single consonant	9	1	ɑ̃ . p l w a . ʁ ə . t ʁ ɛ t	ɑ̃ p . l w a . ʁ ə . t ʁ ɛ t	ɑ̃ . p l w a . ʁ ə . t ʁ ɛ t	ɑ̃ p . l w a . ʁ ə . t ʁ ɛ t	ɑ̃ . p l w a . ʁ ə . t ʁ ɛ t
+fr082	vendeuvre-du-poitou	consonant + glide	compound or clitic; consonant + glide; single consonant; three or more consonants	3	1	v ɑ̃ . d ø v ʁ . d y . p w a . t u	v ɑ̃ . d ø v . ʁ d y . p w a . t u	v ɑ̃ . d ø v ʁ . d y . p w a . t u	v ɑ̃ . d ø . v ʁ d y . p w a . t u	v ɑ̃ . d ø v ʁ . d y . p w a . t u
+fr083	distribution	s + consonant	s + consonant; single consonant	3	1	d i s . t ʁ i . b y . s j ɔ̃	d i s . t ʁ i . b y . s j ɔ̃	d i . s t ʁ i . b y . s j ɔ̃	d i s . t ʁ i . b y . s j ɔ̃	d i s . t ʁ i . b y . s j ɔ̃
+fr084	tenré	ordinary word	single consonant	3	0	t ə . ʁ e	t ə . ʁ e	t ə . ʁ e	t ə . ʁ e	t ə . ʁ e
+fr085	nogent-le-roi	consonant + glide	compound or clitic; consonant + glide; other two consonants	5	1	n ɔ ʒ . l ə . ʁ w a	n ɔ . ʒ l ə . ʁ w a	n ɔ ʒ . l ə . ʁ w a	n ɔ ʒ . l ə . ʁ w a	n ɔ . ʒ l ə . ʁ w a
+fr086	rayonnement	schwa deletion	other two consonants; schwa deletion; single consonant	3	0	ʁ ɛ . j o n . m ɑ̃	ʁ ɛ . j o n . m ɑ̃	ʁ ɛ . j o n . m ɑ̃	ʁ ɛ . j o n . m ɑ̃	ʁ ɛ . j o . n m ɑ̃
+fr087	explosions	consonant + glide	consonant + glide; three or more consonants	3	1	ɛ k s . p l o . z j ɔ̃	ɛ k . s p l o . z j ɔ̃	ɛ k . s p l o . z j ɔ̃	ɛ k . s p l o . z j ɔ̃	ɛ k s . p l o . z j ɔ̃
+fr088	saint-sulpice-la-pointe	consonant + glide	compound or clitic; consonant + glide; other two consonants; s + consonant; single consonant	3	1	s ɛ̃ . s y l . p i s . l a . p w ɛ̃ t	s ɛ̃ . s y l . p i . s l a . p w ɛ̃ t	s ɛ̃ . s y l . p i s . l a . p w ɛ̃ t	s ɛ̃ . s y l . p i . s l a . p w ɛ̃ t	s ɛ̃ . s y l . p i . s l a . p w ɛ̃ t
+fr089	pavloviens	obstruent + liquid	hiatus; obstruent + liquid; single consonant	6	1	p a v . l o . v i . ɛ̃	p a . v l o . v i . ɛ̃	p a v . l o . v i . ɛ̃	p a . v l o . v i . ɛ̃	p a . v l o . v i . ɛ̃
+fr090	installés	s + consonant	s + consonant; single consonant	9	0	ɛ̃ s . t a . l e	ɛ̃ s . t a . l e	ɛ̃ s . t a . l e	ɛ̃ s . t a . l e	ɛ̃ s . t a . l e
+fr091	notre-dame-de-bliquetuit	consonant + glide	compound or clitic; consonant + glide; obstruent + liquid; other two consonants; single consonant; three or more consonants	3	1	n o t ʁ . d a m . d ə . b l i . k ə . t ɥ i	n o t . ʁ d a m . d ə . b l i . k ə . t ɥ i	n o t ʁ . d a m . d ə . b l i . k ə . t ɥ i	n o . t ʁ d a m . d ə . b l i . k ə . t ɥ i	n o t ʁ . d a m . d ə . b l i . k ə . t ɥ i
+fr092	sextuple	three or more consonants	three or more consonants	3	1	s ɛ k s . t y p l	s ɛ k . s t y p l	s ɛ k . s t y p l	s ɛ k . s t y p l	s ɛ k s . t y p l
+fr093	apostrophes	s + consonant	s + consonant; single consonant	3	1	a . p o s . t ʁ ɔ f	a . p o s . t ʁ ɔ f	a . p o . s t ʁ ɔ f	a . p o s . t ʁ ɔ f	a . p o s . t ʁ ɔ f
+fr094	effroi	obstruent + liquid + glide	obstruent + liquid + glide	13	1	e . f ʁ w a	e f . ʁ w a	e . f ʁ w a	e f . ʁ w a	e . f ʁ w a
+fr095	entre-bâillée	three or more consonants	compound or clitic; single consonant; three or more consonants	2	1	ɑ̃ t ʁ . b a . j e	ɑ̃ t . ʁ b a . j e	ɑ̃ t ʁ . b a . j e	ɑ̃ . t ʁ b a . j e	ɑ̃ t ʁ . b a . j e
+fr096	vingt-trois-un	obstruent + liquid + glide	compound or clitic; hiatus; obstruent + liquid + glide	5	1	v ɛ̃ . t ʁ w a . œ̃	v ɛ̃ . t ʁ w a . œ̃	v ɛ̃ . t ʁ w a . œ̃	v ɛ̃ t . ʁ w a . œ̃	v ɛ̃ . t ʁ w a . œ̃
+fr097	semble-t-il	three or more consonants	compound or clitic; three or more consonants	18	1	s ɑ̃ b l . t i l	s ɑ̃ b . l t i l	s ɑ̃ b l . t i l	s ɑ̃ . b l t i l	s ɑ̃ b l . t i l
+fr098	lamarque	ordinary word	single consonant	6	0	l a . m a ʁ k	l a . m a ʁ k	l a . m a ʁ k	l a . m a ʁ k	l a . m a ʁ k
+fr099	pâtisserie	s + consonant	s + consonant; schwa deletion; single consonant	12	1	p a . t i s . ʁ i	p a . t i . s ʁ i	p a . t i s . ʁ i	p a . t i . s ʁ i	p a . t i . s ʁ i
+fr100	adjudant-général	compound or clitic	compound or clitic; other two consonants; single consonant	7	1	a d . ʒ y . d ɑ̃ . ʒ e . n e . ʁ a l	a d . ʒ y . d ɑ̃ . ʒ e . n e . ʁ a l	a . d ʒ y . d ɑ̃ . ʒ e . n e . ʁ a l	a d . ʒ y . d ɑ̃ . ʒ e . n e . ʁ a l	a . d ʒ y . d ɑ̃ . ʒ e . n e . ʁ a l
+fr101	infrastructure	obstruent + liquid	obstruent + liquid; other two consonants; s + consonant	3	1	ɛ̃ . f ʁ a s . t ʁ y k . t y ʁ	ɛ̃ . f ʁ a s . t ʁ y k . t y ʁ	ɛ̃ . f ʁ a . s t ʁ y k . t y ʁ	ɛ̃ . f ʁ a s . t ʁ y k . t y ʁ	ɛ̃ . f ʁ a s . t ʁ y k . t y ʁ
+fr102	maintenait	ordinary word	single consonant	3	0	m ɛ̃ . t ə . n ɛ	m ɛ̃ . t ə . n ɛ	m ɛ̃ . t ə . n ɛ	m ɛ̃ . t ə . n ɛ	m ɛ̃ . t ə . n ɛ
+fr103	lave-linge	obstruent + liquid	compound or clitic; obstruent + liquid	6	1	l a v . l ɛ̃ ʒ	l a . v l ɛ̃ ʒ	l a v . l ɛ̃ ʒ	l a . v l ɛ̃ ʒ	l a . v l ɛ̃ ʒ
+fr104	foudroyer	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	6	0	f u . d ʁ w a . j e	f u . d ʁ w a . j e	f u . d ʁ w a . j e	f u . d ʁ w a . j e	f u . d ʁ w a . j e
+fr105	enveloppant	obstruent + liquid	obstruent + liquid; schwa deletion; single consonant	3	1	ɑ̃ v . l o . p ɑ̃	ɑ̃ . v l o . p ɑ̃	ɑ̃ v . l o . p ɑ̃	ɑ̃ . v l o . p ɑ̃	ɑ̃ . v l o . p ɑ̃
+fr106	sigean	ordinary word	single consonant	3	0	s i . ʒ ɑ̃	s i . ʒ ɑ̃	s i . ʒ ɑ̃	s i . ʒ ɑ̃	s i . ʒ ɑ̃
+fr107	s’approche	obstruent + liquid	compound or clitic; obstruent + liquid	6	0	a . p ʁ ɔ ʃ	a . p ʁ ɔ ʃ	a . p ʁ ɔ ʃ	a . p ʁ ɔ ʃ	a . p ʁ ɔ ʃ
+fr108	fumets	ordinary word	single consonant	2	0	f y . m ɛ	f y . m ɛ	f y . m ɛ	f y . m ɛ	f y . m ɛ
+fr109	quatre-vingt-douze	schwa deletion	compound or clitic; schwa deletion; single consonant; three or more consonants	196	1	k a t ʁ . v ɛ̃ . d u z	k a t . ʁ v ɛ̃ . d u z	k a t ʁ . v ɛ̃ . d u z	k a . t ʁ v ɛ̃ . d u z	k a t ʁ . v ɛ̃ . d u z
+fr110	s'expriment	three or more consonants	compound or clitic; single consonant; three or more consonants	3	1	s ɛ k s . p ʁ i . m ɑ̃	s ɛ k . s p ʁ i . m ɑ̃	s ɛ k . s p ʁ i . m ɑ̃	s ɛ k . s p ʁ i . m ɑ̃	s ɛ k s . p ʁ i . m ɑ̃
+fr111	femme-là	other two consonants	compound or clitic; other two consonants	3	1	f a m . l a	f a m . l a	f a m . l a	f a . m l a	f a . m l a
+fr112	exploser	three or more consonants	single consonant; three or more consonants	2	1	ɛ k s . p l ɔ . z e	ɛ k . s p l ɔ . z e	ɛ k . s p l ɔ . z e	ɛ k . s p l ɔ . z e	ɛ k s . p l ɔ . z e
+fr113	donnera	schwa deletion	other two consonants; schwa deletion	28	1	d o n . ʁ a	d o n . ʁ a	d o n . ʁ a	d o . n ʁ a	d o . n ʁ a
+fr114	orbieu	three or more consonants	three or more consonants	4	0	ɔ ʁ . b j ø	ɔ ʁ . b j ø	ɔ ʁ . b j ø	ɔ ʁ . b j ø	ɔ ʁ . b j ø
+fr115	concevoir	consonant + glide	consonant + glide; single consonant	3	0	k ɔ̃ . s ə . v w a ʁ	k ɔ̃ . s ə . v w a ʁ	k ɔ̃ . s ə . v w a ʁ	k ɔ̃ . s ə . v w a ʁ	k ɔ̃ . s ə . v w a ʁ
+fr116	schwartzenberg	three or more consonants	single consonant; three or more consonants	5	1	ʃ w a ʁ t . s ɑ̃ . b ɛ ʁ ɡ	ʃ w a ʁ . t s ɑ̃ . b ɛ ʁ ɡ	ʃ w a ʁ t . s ɑ̃ . b ɛ ʁ ɡ	ʃ w a ʁ . t s ɑ̃ . b ɛ ʁ ɡ	ʃ w a ʁ . t s ɑ̃ . b ɛ ʁ ɡ
+fr117	quatre-vingt-dix-sept	compound or clitic	compound or clitic; s + consonant; schwa deletion; single consonant; three or more consonants	635	1	k a t ʁ . v ɛ̃ . d i s . s ɛ t	k a t . ʁ v ɛ̃ . d i s . s ɛ t	k a t ʁ . v ɛ̃ . d i s . s ɛ t	k a . t ʁ v ɛ̃ . d i s . s ɛ t	k a t ʁ . v ɛ̃ . d i . s s ɛ t
+fr118	contexture	three or more consonants	single consonant; three or more consonants	3	1	k ɔ̃ . t ɛ k s . t y ʁ	k ɔ̃ . t ɛ k . s t y ʁ	k ɔ̃ . t ɛ k . s t y ʁ	k ɔ̃ . t ɛ k . s t y ʁ	k ɔ̃ . t ɛ k s . t y ʁ
+fr119	n’aurions	compound or clitic	compound or clitic; hiatus; other two consonants	3	1	a n . ʁ i . ɔ̃	a n . ʁ i . ɔ̃	a n . ʁ i . ɔ̃	a . n ʁ i . ɔ̃	a . n ʁ i . ɔ̃
+fr120	westminster	s + consonant	s + consonant	6	1	w ɛ s t . m ɛ̃ s . t e	w ɛ s . t m ɛ̃ s . t e	w ɛ s t . m ɛ̃ s . t e	w ɛ s . t m ɛ̃ s . t e	w ɛ s . t m ɛ̃ s . t e
+fr121	obstination	s + consonant	s + consonant; single consonant; three or more consonants	9	1	ɔ b s . t i . n a . s j ɔ̃	ɔ b . s t i . n a . s j ɔ̃	ɔ b . s t i . n a . s j ɔ̃	ɔ b . s t i . n a . s j ɔ̃	ɔ b s . t i . n a . s j ɔ̃
+fr122	coueslan	hiatus	hiatus; s + consonant	3	1	k u . ə s . l ɑ̃	k u . ə . s l ɑ̃	k u . ə s . l ɑ̃	k u . ə . s l ɑ̃	k u . ə . s l ɑ̃
+fr123	tresser	ordinary word	single consonant	2	0	t ʁ ɛ . s e	t ʁ ɛ . s e	t ʁ ɛ . s e	t ʁ ɛ . s e	t ʁ ɛ . s e
+fr124	substance	three or more consonants	three or more consonants	4	1	s y b s . t ɑ̃ s	s y b . s t ɑ̃ s	s y b . s t ɑ̃ s	s y b . s t ɑ̃ s	s y b s . t ɑ̃ s
+fr125	balme-de-sillingy	three or more consonants	compound or clitic; single consonant; three or more consonants	4	1	b a l m . d ə . s i . j i . n i ʒ	b a l . m d ə . s i . j i . n i ʒ	b a l m . d ə . s i . j i . n i ʒ	b a l . m d ə . s i . j i . n i ʒ	b a l m . d ə . s i . j i . n i ʒ
+fr126	cesny-aux-vignes	hiatus	compound or clitic; hiatus; s + consonant; single consonant	4	0	s ɛ s . n i . o . v i ɲ	s ɛ s . n i . o . v i ɲ	s ɛ s . n i . o . v i ɲ	s ɛ s . n i . o . v i ɲ	s ɛ . s n i . o . v i ɲ
+fr127	milan	ordinary word	single consonant	17	0	m i . l ɑ̃	m i . l ɑ̃	m i . l ɑ̃	m i . l ɑ̃	m i . l ɑ̃
+fr128	passeroux	s + consonant	s + consonant	3	1	p a s . ʁ u	p a . s ʁ u	p a s . ʁ u	p a . s ʁ u	p a . s ʁ u
+fr129	correspondra	s + consonant	obstruent + liquid; s + consonant; single consonant	3	0	k o . ʁ ɛ s . p ɔ̃ . d ʁ a	k o . ʁ ɛ s . p ɔ̃ . d ʁ a	k o . ʁ ɛ s . p ɔ̃ . d ʁ a	k o . ʁ ɛ s . p ɔ̃ . d ʁ a	k o . ʁ ɛ s . p ɔ̃ . d ʁ a
+fr130	adjuvants	other two consonants	other two consonants; single consonant	2	1	a d . ʒ y . v ɑ̃	a d . ʒ y . v ɑ̃	a . d ʒ y . v ɑ̃	a d . ʒ y . v ɑ̃	a . d ʒ y . v ɑ̃
+fr131	m'enfermer	compound or clitic	compound or clitic; other two consonants; single consonant	2	0	m ɑ̃ . f ɛ ʁ . m e	m ɑ̃ . f ɛ ʁ . m e	m ɑ̃ . f ɛ ʁ . m e	m ɑ̃ . f ɛ ʁ . m e	m ɑ̃ . f ɛ . ʁ m e
+fr132	lorsqu’un	hiatus	compound or clitic; hiatus; three or more consonants	8	1	l ɔ ʁ s . k y . y . œ̃	l ɔ ʁ . s k y . y . œ̃	l ɔ ʁ . s k y . y . œ̃	l ɔ ʁ . s k y . y . œ̃	l ɔ ʁ s . k y . y . œ̃
+fr133	aujourd’hui	three or more consonants	compound or clitic; single consonant; three or more consonants	555	1	o . ʒ u ʁ d . ʃ ɥ i	o . ʒ u ʁ . d ʃ ɥ i	o . ʒ u ʁ d . ʃ ɥ i	o . ʒ u ʁ . d ʃ ɥ i	o . ʒ u ʁ . d ʃ ɥ i
+fr134	laisse-la	compound or clitic	compound or clitic; s + consonant	3	1	l ɛ s . l a	l ɛ . s l a	l ɛ s . l a	l ɛ . s l a	l ɛ . s l a
+fr135	développées	obstruent + liquid	obstruent + liquid; schwa deletion; single consonant	3	1	d e v . l o . p e	d e . v l o . p e	d e v . l o . p e	d e . v l o . p e	d e . v l o . p e
+fr136	transformée	s + consonant	other two consonants; s + consonant	3	0	t ʁ ɑ̃ s . f ɔ ʁ . m e	t ʁ ɑ̃ s . f ɔ ʁ . m e	t ʁ ɑ̃ s . f ɔ ʁ . m e	t ʁ ɑ̃ s . f ɔ ʁ . m e	t ʁ ɑ̃ . s f ɔ . ʁ m e
+fr137	confort	ordinary word	single consonant	13	0	k ɔ̃ . f ɔ ʁ	k ɔ̃ . f ɔ ʁ	k ɔ̃ . f ɔ ʁ	k ɔ̃ . f ɔ ʁ	k ɔ̃ . f ɔ ʁ
+fr138	expédient	consonant + glide	consonant + glide; three or more consonants	3	1	ɛ k s . p e . d j ɑ̃	ɛ k . s p e . d j ɑ̃	ɛ k . s p e . d j ɑ̃	ɛ k . s p e . d j ɑ̃	ɛ k s . p e . d j ɑ̃
+fr139	pépinois	consonant + glide	consonant + glide; single consonant	6	0	p e . p i . n w a	p e . p i . n w a	p e . p i . n w a	p e . p i . n w a	p e . p i . n w a
+fr140	loiselet	ordinary word	single consonant	2	0	l w a . z ə . l ɛ	l w a . z ə . l ɛ	l w a . z ə . l ɛ	l w a . z ə . l ɛ	l w a . z ə . l ɛ
+fr141	landerneau	other two consonants	other two consonants; single consonant	3	0	l ɑ̃ . d ɛ ʁ . n o	l ɑ̃ . d ɛ ʁ . n o	l ɑ̃ . d ɛ ʁ . n o	l ɑ̃ . d ɛ ʁ . n o	l ɑ̃ . d ɛ . ʁ n o
+fr142	progressivement	schwa deletion	obstruent + liquid; other two consonants; schwa deletion; single consonant	7	0	p ʁ o . ɡ ʁ ɛ . s i v . m ɑ̃	p ʁ o . ɡ ʁ ɛ . s i v . m ɑ̃	p ʁ o . ɡ ʁ ɛ . s i v . m ɑ̃	p ʁ o . ɡ ʁ ɛ . s i v . m ɑ̃	p ʁ o . ɡ ʁ ɛ . s i . v m ɑ̃
+fr143	effroyables	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	3	1	e . f ʁ w a . j a b l	e f . ʁ w a . j a b l	e . f ʁ w a . j a b l	e f . ʁ w a . j a b l	e . f ʁ w a . j a b l
+fr144	voulte-sur-rhône	three or more consonants	compound or clitic; other two consonants; three or more consonants	18	1	v u l t . s y ʁ . ʁ o n	v u l . t s y ʁ . ʁ o n	v u l t . s y ʁ . ʁ o n	v u l . t s y ʁ . ʁ o n	v u l . t s y . ʁ ʁ o n
+fr145	saint-aignan-grandlieu	obstruent + liquid + glide	compound or clitic; hiatus; obstruent + liquid; obstruent + liquid + glide; single consonant	4	0	s ɛ̃ . ɛ . ɲ ɑ̃ . ɡ ʁ ɑ̃ d . l j ø	s ɛ̃ . ɛ . ɲ ɑ̃ . ɡ ʁ ɑ̃ d . l j ø	s ɛ̃ . ɛ . ɲ ɑ̃ . ɡ ʁ ɑ̃ d . l j ø	s ɛ̃ . ɛ . ɲ ɑ̃ . ɡ ʁ ɑ̃ d . l j ø	s ɛ̃ . ɛ . ɲ ɑ̃ . ɡ ʁ ɑ̃ . d l j ø
+fr146	chantemerle-les-blés	obstruent + liquid	compound or clitic; obstruent + liquid; other two consonants; three or more consonants	3	1	ʃ ɑ̃ t . m ɛ ʁ l . l e . b l e	ʃ ɑ̃ t . m ɛ ʁ . l l e . b l e	ʃ ɑ̃ t . m ɛ ʁ l . l e . b l e	ʃ ɑ̃ t . m ɛ ʁ . l l e . b l e	ʃ ɑ̃ . t m ɛ . ʁ l l e . b l e
+fr147	dippendal	ordinary word	single consonant	3	0	d i . p ɑ̃ . d a l	d i . p ɑ̃ . d a l	d i . p ɑ̃ . d a l	d i . p ɑ̃ . d a l	d i . p ɑ̃ . d a l
+fr148	encouragements	other two consonants	other two consonants; schwa deletion; single consonant	2	0	ɑ̃ . k u . ʁ a ʒ . m ɑ̃	ɑ̃ . k u . ʁ a ʒ . m ɑ̃	ɑ̃ . k u . ʁ a ʒ . m ɑ̃	ɑ̃ . k u . ʁ a ʒ . m ɑ̃	ɑ̃ . k u . ʁ a . ʒ m ɑ̃
+fr149	couvre-chefs	schwa deletion	compound or clitic; schwa deletion; three or more consonants	4	1	k u v ʁ . ʃ ɛ f	k u v . ʁ ʃ ɛ f	k u v ʁ . ʃ ɛ f	k u . v ʁ ʃ ɛ f	k u v ʁ . ʃ ɛ f
+fr150	parlez-en	other two consonants	compound or clitic; hiatus; other two consonants	8	0	p a ʁ . l e . ɑ̃	p a ʁ . l e . ɑ̃	p a ʁ . l e . ɑ̃	p a ʁ . l e . ɑ̃	p a . ʁ l e . ɑ̃
+fr151	saint-jean-de-la-croix	obstruent + liquid + glide	compound or clitic; obstruent + liquid + glide; single consonant	4	1	s ɛ̃ . ʒ ɑ̃ . d ə . l a . k ʁ w a	s ɛ̃ . ʒ ɑ̃ . d ə . l a k . ʁ w a	s ɛ̃ . ʒ ɑ̃ . d ə . l a . k ʁ w a	s ɛ̃ . ʒ ɑ̃ . d ə . l a k . ʁ w a	s ɛ̃ . ʒ ɑ̃ . d ə . l a . k ʁ w a
+fr152	extérieur	three or more consonants	consonant + glide; three or more consonants	23	1	ɛ k s . t ɛ . ʁ j œ ʁ	ɛ k . s t ɛ . ʁ j œ ʁ	ɛ k . s t ɛ . ʁ j œ ʁ	ɛ k . s t ɛ . ʁ j œ ʁ	ɛ k s . t ɛ . ʁ j œ ʁ
+fr153	fesches-le-chatel	compound or clitic	compound or clitic; other two consonants; single consonant	4	1	f ɛ ʃ . l ə . ʃ a . t ɛ l	f ɛ . ʃ l ə . ʃ a . t ɛ l	f ɛ ʃ . l ə . ʃ a . t ɛ l	f ɛ . ʃ l ə . ʃ a . t ɛ l	f ɛ . ʃ l ə . ʃ a . t ɛ l
+fr154	roche-la-molière	consonant + glide	compound or clitic; consonant + glide; other two consonants; single consonant	4	1	ʁ ɔ ʃ . l a . m o . l j ɛ ʁ	ʁ ɔ . ʃ l a . m o . l j ɛ ʁ	ʁ ɔ ʃ . l a . m o . l j ɛ ʁ	ʁ ɔ . ʃ l a . m o . l j ɛ ʁ	ʁ ɔ . ʃ l a . m o . l j ɛ ʁ
+fr155	endroits	obstruent + liquid + glide	obstruent + liquid + glide	28	0	ɑ̃ . d ʁ w a	ɑ̃ . d ʁ w a	ɑ̃ . d ʁ w a	ɑ̃ . d ʁ w a	ɑ̃ . d ʁ w a
+fr156	couvre-feu	compound or clitic	compound or clitic; schwa deletion; three or more consonants	4	1	k u v ʁ . f ø	k u v . ʁ f ø	k u v ʁ . f ø	k u v ʁ . f ø	k u v ʁ . f ø
+fr157	substituer	hiatus	hiatus; single consonant; three or more consonants	18	1	s y b s . t i . t y . e	s y b . s t i . t y . e	s y b . s t i . t y . e	s y b . s t i . t y . e	s y b s . t i . t y . e
+fr158	bief	hiatus	hiatus	4	0	b i . ɛ f	b i . ɛ f	b i . ɛ f	b i . ɛ f	b i . ɛ f
+fr159	déploya	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	3	1	d e . p l w a . j a	d e p . l w a . j a	d e . p l w a . j a	d e p . l w a . j a	d e . p l w a . j a
+fr160	mille-neuf-cents-quatre-vingt-dix-neuf	compound or clitic	compound or clitic; other two consonants; s + consonant; single consonant; three or more consonants	3	1	m i l . n ø f . s ɑ̃ . k a t ʁ . v ɛ̃ . d i s . n ø f	m i l . n ø f . s ɑ̃ . k a t . ʁ v ɛ̃ . d i s . n ø f	m i l . n ø f . s ɑ̃ . k a t ʁ . v ɛ̃ . d i s . n ø f	m i l . n ø f . s ɑ̃ . k a . t ʁ v ɛ̃ . d i s . n ø f	m i l . n ø . f s ɑ̃ . k a t ʁ . v ɛ̃ . d i . s n ø f
+fr161	carrosserie	schwa deletion	s + consonant; schwa deletion; single consonant	7	1	k a . ʁ o s . ʁ i	k a . ʁ o . s ʁ i	k a . ʁ o s . ʁ i	k a . ʁ o . s ʁ i	k a . ʁ o . s ʁ i
+fr162	quatre-vingt-trois	obstruent + liquid + glide	compound or clitic; obstruent + liquid + glide; schwa deletion; three or more consonants	207	1	k a t ʁ . v ɛ̃ . t ʁ w a	k a t . ʁ v ɛ̃ . t ʁ w a	k a t ʁ . v ɛ̃ . t ʁ w a	k a . t ʁ v ɛ̃ t . ʁ w a	k a t ʁ . v ɛ̃ . t ʁ w a
+fr163	lustrés	s + consonant	s + consonant	4	1	l y s . t ʁ e	l y s . t ʁ e	l y . s t ʁ e	l y s . t ʁ e	l y s . t ʁ e
+fr164	contre-vérité	three or more consonants	compound or clitic; schwa deletion; single consonant; three or more consonants	6	1	k ɔ̃ t ʁ . v e . ʁ i . t e	k ɔ̃ t . ʁ v e . ʁ i . t e	k ɔ̃ t ʁ . v e . ʁ i . t e	k ɔ̃ . t ʁ v e . ʁ i . t e	k ɔ̃ t ʁ . v e . ʁ i . t e
+fr165	écouteraient	ordinary word	single consonant	3	0	e . k u . t ə . ʁ ɛ	e . k u . t ə . ʁ ɛ	e . k u . t ə . ʁ ɛ	e . k u . t ə . ʁ ɛ	e . k u . t ə . ʁ ɛ
+fr166	faverges-de-la-tour	hiatus	compound or clitic; hiatus; single consonant; three or more consonants	6	1	f a . i . ɛ ʁ ʒ . d ə . l a . t u ʁ	f a . i . ɛ ʁ . ʒ d ə . l a . t u ʁ	f a . i . ɛ ʁ ʒ . d ə . l a . t u ʁ	f a . i . ɛ ʁ . ʒ d ə . l a . t u ʁ	f a . i . ɛ ʁ ʒ . d ə . l a . t u ʁ
+fr167	adjurations	s + consonant	other two consonants; s + consonant; single consonant	4	1	a d . ʒ y . ʁ a . s j ɔ̃	a d . ʒ y . ʁ a . s j ɔ̃	a . d ʒ y . ʁ a . s j ɔ̃	a d . ʒ y . ʁ a . s j ɔ̃	a . d ʒ y . ʁ a . s j ɔ̃
+fr168	parçay-meslay	s + consonant	compound or clitic; hiatus; other two consonants; s + consonant; single consonant	6	1	p a ʁ . s ɛ . ɛ . m ə s . l ɛ	p a ʁ . s ɛ . ɛ . m ə . s l ɛ	p a ʁ . s ɛ . ɛ . m ə s . l ɛ	p a ʁ . s ɛ . ɛ . m ə . s l ɛ	p a ʁ . s ɛ . ɛ . m ə . s l ɛ
+fr169	outre-mer	schwa deletion	compound or clitic; schwa deletion; three or more consonants	21	1	u t ʁ . m ɛ ʁ	u t . ʁ m ɛ ʁ	u t ʁ . m ɛ ʁ	u . t ʁ m ɛ ʁ	u . t ʁ m ɛ ʁ
+fr170	expiation	hiatus	hiatus; s + consonant; three or more consonants	3	1	ɛ k s . p i . a . s j ɔ̃	ɛ k . s p i . a . s j ɔ̃	ɛ k . s p i . a . s j ɔ̃	ɛ k . s p i . a . s j ɔ̃	ɛ k s . p i . a . s j ɔ̃
+fr171	isle-sur-la-sorgue	other two consonants	compound or clitic; other two consonants; s + consonant; single consonant	12	1	i s l . s y ʁ . l a . s ɔ ʁ ɡ	i s . l s y ʁ . l a . s ɔ ʁ ɡ	i s l . s y ʁ . l a . s ɔ ʁ ɡ	i . s l s y ʁ . l a . s ɔ ʁ ɡ	i s l . s y . ʁ l a . s ɔ ʁ ɡ
+fr172	saint-sulpice-les-champs	other two consonants	compound or clitic; other two consonants; s + consonant; single consonant	4	1	s ɛ̃ . s y l . p i s . l e . ʃ ɑ̃	s ɛ̃ . s y l . p i . s l e . ʃ ɑ̃	s ɛ̃ . s y l . p i s . l e . ʃ ɑ̃	s ɛ̃ . s y l . p i . s l e . ʃ ɑ̃	s ɛ̃ . s y l . p i . s l e . ʃ ɑ̃
+fr173	opéra	ordinary word	single consonant	8	0	o . p e . ʁ a	o . p e . ʁ a	o . p e . ʁ a	o . p e . ʁ a	o . p e . ʁ a
+fr174	espéré	s + consonant	s + consonant; single consonant	3	0	ɛ s . p e . ʁ e	ɛ s . p e . ʁ e	ɛ s . p e . ʁ e	ɛ s . p e . ʁ e	ɛ s . p e . ʁ e
+fr175	quatre-vingt-cinq	schwa deletion	compound or clitic; schwa deletion; single consonant; three or more consonants	191	1	k a t ʁ . v ɛ̃ . s ɛ̃ k	k a t . ʁ v ɛ̃ . s ɛ̃ k	k a t ʁ . v ɛ̃ . s ɛ̃ k	k a . t ʁ v ɛ̃ . s ɛ̃ k	k a t ʁ . v ɛ̃ . s ɛ̃ k
+fr176	mille-quatre-cents-quatre-vingt-douze	compound or clitic	compound or clitic; other two consonants; single consonant; three or more consonants	6	1	m i l . k a t ʁ . s ɑ̃ . k a t ʁ . v ɛ̃ . d u z	m i l . k a t . ʁ s ɑ̃ . k a t . ʁ v ɛ̃ . d u z	m i l . k a t ʁ . s ɑ̃ . k a t ʁ . v ɛ̃ . d u z	m i l . k a . t ʁ s ɑ̃ . k a . t ʁ v ɛ̃ . d u z	m i l . k a t ʁ . s ɑ̃ . k a t ʁ . v ɛ̃ . d u z
+fr177	elle-même	compound or clitic	compound or clitic; other two consonants	60	0	ɛ l . m ɛ m	ɛ l . m ɛ m	ɛ l . m ɛ m	ɛ l . m ɛ m	ɛ l . m ɛ m
+fr178	repondit	ordinary word	single consonant	3	0	ʁ ə . p ɔ̃ . d i	ʁ ə . p ɔ̃ . d i	ʁ ə . p ɔ̃ . d i	ʁ ə . p ɔ̃ . d i	ʁ ə . p ɔ̃ . d i
+fr179	domèvre-sur-avière	consonant + glide	compound or clitic; consonant + glide; single consonant; three or more consonants	3	1	d o . m ɛ v ʁ . s y . ʁ a . v j ɛ ʁ	d o . m ɛ v . ʁ s y . ʁ a . v j ɛ ʁ	d o . m ɛ v ʁ . s y . ʁ a . v j ɛ ʁ	d o . m ɛ v . ʁ s y . ʁ a . v j ɛ ʁ	d o . m ɛ v ʁ . s y . ʁ a . v j ɛ ʁ
+fr180	encourageait	ordinary word	single consonant	3	0	ɑ̃ . k u . ʁ a . ʒ ɛ	ɑ̃ . k u . ʁ a . ʒ ɛ	ɑ̃ . k u . ʁ a . ʒ ɛ	ɑ̃ . k u . ʁ a . ʒ ɛ	ɑ̃ . k u . ʁ a . ʒ ɛ
+fr181	entre-deux	schwa deletion	compound or clitic; schwa deletion; three or more consonants	3	1	ɑ̃ t ʁ . d ø	ɑ̃ t . ʁ d ø	ɑ̃ t ʁ . d ø	ɑ̃ . t ʁ d ø	ɑ̃ t ʁ . d ø
+fr182	implantation	s + consonant	obstruent + liquid; s + consonant; single consonant	5	0	ɛ̃ . p l ɑ̃ . t a . s j ɔ̃	ɛ̃ . p l ɑ̃ . t a . s j ɔ̃	ɛ̃ . p l ɑ̃ . t a . s j ɔ̃	ɛ̃ . p l ɑ̃ . t a . s j ɔ̃	ɛ̃ . p l ɑ̃ . t a . s j ɔ̃
+fr183	perplexe	three or more consonants	three or more consonants	3	0	p ɛ ʁ . p l ɛ k s	p ɛ ʁ . p l ɛ k s	p ɛ ʁ . p l ɛ k s	p ɛ ʁ . p l ɛ k s	p ɛ ʁ . p l ɛ k s
+fr184	prendrait-il	compound or clitic	compound or clitic; hiatus; obstruent + liquid	3	0	p ʁ ɑ̃ . d ʁ ɛ . i l	p ʁ ɑ̃ . d ʁ ɛ . i l	p ʁ ɑ̃ . d ʁ ɛ . i l	p ʁ ɑ̃ . d ʁ ɛ . i l	p ʁ ɑ̃ . d ʁ ɛ . i l
+fr185	bassigney	consonant + glide	consonant + glide; single consonant	2	1	b a . s i . ɲ ɥ ɛ	b a . s i . ɲ ɥ ɛ	b a . s i ɲ . ɥ ɛ	b a . s i . ɲ ɥ ɛ	b a . s i . ɲ ɥ ɛ
+fr186	excusez-moi	consonant + glide	compound or clitic; consonant + glide; single consonant; three or more consonants	63	1	ɛ k s . k y . z e . m w a	ɛ k . s k y . z e . m w a	ɛ k s . k y . z e . m w a	ɛ k . s k y . z e . m w a	ɛ k s . k y . z e . m w a
+fr187	entraient	ordinary word	obstruent + liquid	3	0	ɑ̃ . t ʁ ɛ	ɑ̃ . t ʁ ɛ	ɑ̃ . t ʁ ɛ	ɑ̃ . t ʁ ɛ	ɑ̃ . t ʁ ɛ
+fr188	bilan	ordinary word	single consonant	36	0	b i . l ɑ̃	b i . l ɑ̃	b i . l ɑ̃	b i . l ɑ̃	b i . l ɑ̃
+fr189	saint-maurice-la-souterraine	s + consonant	compound or clitic; s + consonant; single consonant	4	1	s ɛ̃ . m o . ʁ i s . l a . s u . t ɛ . ʁ ɛ n	s ɛ̃ . m o . ʁ i . s l a . s u . t ɛ . ʁ ɛ n	s ɛ̃ . m o . ʁ i s . l a . s u . t ɛ . ʁ ɛ n	s ɛ̃ . m o . ʁ i . s l a . s u . t ɛ . ʁ ɛ n	s ɛ̃ . m o . ʁ i . s l a . s u . t ɛ . ʁ ɛ n
+fr190	bougrière	obstruent + liquid + glide	obstruent + liquid + glide	2	1	b u . ɡ ʁ j ɛ ʁ	b u ɡ . ʁ j ɛ ʁ	b u ɡ . ʁ j ɛ ʁ	b u ɡ . ʁ j ɛ ʁ	b u . ɡ ʁ j ɛ ʁ
+fr191	expérimenté	three or more consonants	single consonant; three or more consonants	11	1	ɛ k s . p e . ʁ i . m ɑ̃ . t e	ɛ k . s p e . ʁ i . m ɑ̃ . t e	ɛ k . s p e . ʁ i . m ɑ̃ . t e	ɛ k . s p e . ʁ i . m ɑ̃ . t e	ɛ k s . p e . ʁ i . m ɑ̃ . t e
+fr192	conception	three or more consonants	single consonant; three or more consonants	14	0	k ɔ̃ . s ɛ p . s j ɔ̃	k ɔ̃ . s ɛ p . s j ɔ̃	k ɔ̃ . s ɛ p . s j ɔ̃	k ɔ̃ . s ɛ p . s j ɔ̃	k ɔ̃ . s ɛ . p s j ɔ̃
+fr193	rosières-près-troyes	obstruent + liquid + glide	compound or clitic; hiatus; obstruent + liquid + glide; single consonant; three or more consonants	4	1	ʁ ɔ . z i . ɛ ʁ . p ʁ ɛ . t ʁ w a	ʁ ɔ . z i . ɛ ʁ . p ʁ ɛ . t ʁ w a	ʁ ɔ . z i . ɛ ʁ . p ʁ ɛ . t ʁ w a	ʁ ɔ . z i . ɛ ʁ . p ʁ ɛ t . ʁ w a	ʁ ɔ . z i . ɛ ʁ . p ʁ ɛ . t ʁ w a
+fr194	quatre-vingt-un	three or more consonants	compound or clitic; hiatus; schwa deletion; three or more consonants	194	1	k a t ʁ . v ɛ̃ . œ̃	k a t . ʁ v ɛ̃ . œ̃	k a t ʁ . v ɛ̃ . œ̃	k a t ʁ . v ɛ̃ . œ̃	k a t ʁ . v ɛ̃ . œ̃
+fr195	laisseras	s + consonant	s + consonant; schwa deletion	3	1	l ɛ s . ʁ a	l ɛ . s ʁ a	l ɛ s . ʁ a	l ɛ . s ʁ a	l ɛ . s ʁ a
+fr196	républicaine	obstruent + liquid	obstruent + liquid; single consonant	18	0	ʁ e . p y . b l i . k ɛ n	ʁ e . p y . b l i . k ɛ n	ʁ e . p y . b l i . k ɛ n	ʁ e . p y . b l i . k ɛ n	ʁ e . p y . b l i . k ɛ n
+fr197	estropié	consonant + glide	consonant + glide; s + consonant	3	1	ɛ s . t ʁ o . p j e	ɛ s . t ʁ o . p j e	ɛ . s t ʁ o . p j e	ɛ s . t ʁ o . p j e	ɛ s . t ʁ o . p j e
+fr198	huisserie	schwa deletion	s + consonant; schwa deletion	3	1	ɥ i s . ʁ i	ɥ i . s ʁ i	ɥ i s . ʁ i	ɥ i . s ʁ i	ɥ i . s ʁ i
+fr199	marbraient	three or more consonants	three or more consonants	3	0	m a ʁ . b ʁ ɛ	m a ʁ . b ʁ ɛ	m a ʁ . b ʁ ɛ	m a ʁ . b ʁ ɛ	m a ʁ . b ʁ ɛ
+fr200	législatives	s + consonant	s + consonant; single consonant	3	1	l e . ʒ i s . l a . t i v	l e . ʒ i . s l a . t i v	l e . ʒ i s . l a . t i v	l e . ʒ i . s l a . t i v	l e . ʒ i . s l a . t i v
+fr201	sorde-l'abbaye	three or more consonants	compound or clitic; consonant + glide; three or more consonants	2	1	s ɔ ʁ d . l a . b w ɛ j	s ɔ ʁ . d l a . b w ɛ j	s ɔ ʁ d . l a . b w ɛ j	s ɔ ʁ . d l a . b w ɛ j	s ɔ ʁ . d l a . b w ɛ j
+fr202	extraordinairement	hiatus	hiatus; other two consonants; schwa deletion; single consonant; three or more consonants	3	1	ɛ k s . t ʁ a . ɔ ʁ . d i . n ɛ ʁ . m ɑ̃	ɛ k . s t ʁ a . ɔ ʁ . d i . n ɛ ʁ . m ɑ̃	ɛ k . s t ʁ a . ɔ ʁ . d i . n ɛ ʁ . m ɑ̃	ɛ k . s t ʁ a . ɔ ʁ . d i . n ɛ ʁ . m ɑ̃	ɛ k s . t ʁ a . ɔ ʁ . d i . n ɛ . ʁ m ɑ̃
+fr203	rurange-lès-thionville	consonant + glide	compound or clitic; consonant + glide; other two consonants; single consonant	3	1	ʁ y . ʁ ɑ̃ ʒ . l ɛ . t j ɔ̃ . v i l	ʁ y . ʁ ɑ̃ . ʒ l ɛ . t j ɔ̃ . v i l	ʁ y . ʁ ɑ̃ ʒ . l ɛ . t j ɔ̃ . v i l	ʁ y . ʁ ɑ̃ . ʒ l ɛ . t j ɔ̃ . v i l	ʁ y . ʁ ɑ̃ . ʒ l ɛ . t j ɔ̃ . v i l
+fr204	casserole	s + consonant	s + consonant; schwa deletion	2	1	k a s . ʁ ɔ l	k a . s ʁ ɔ l	k a s . ʁ ɔ l	k a . s ʁ ɔ l	k a . s ʁ ɔ l
+fr205	sculpture	three or more consonants	three or more consonants	3	1	s k y l p . t y ʁ	s k y l . p t y ʁ	s k y l p . t y ʁ	s k y l . p t y ʁ	s k y l p . t y ʁ
+fr206	espérant	s + consonant	s + consonant; single consonant	14	0	ɛ s . p e . ʁ ɑ̃	ɛ s . p e . ʁ ɑ̃	ɛ s . p e . ʁ ɑ̃	ɛ s . p e . ʁ ɑ̃	ɛ s . p e . ʁ ɑ̃
+fr207	reconnais	ordinary word	single consonant	48	0	ʁ ə . k o . n ɛ	ʁ ə . k o . n ɛ	ʁ ə . k o . n ɛ	ʁ ə . k o . n ɛ	ʁ ə . k o . n ɛ
+fr208	brandir	ordinary word	single consonant	3	0	b ʁ ɑ̃ . d i ʁ	b ʁ ɑ̃ . d i ʁ	b ʁ ɑ̃ . d i ʁ	b ʁ ɑ̃ . d i ʁ	b ʁ ɑ̃ . d i ʁ
+fr209	parapluie	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	22	1	p a . ʁ a . p l ɥ i	p a . ʁ a p . l ɥ i	p a . ʁ a . p l ɥ i	p a . ʁ a p . l ɥ i	p a . ʁ a . p l ɥ i
+fr210	sonnera	schwa deletion	other two consonants; schwa deletion	2	1	s o n . ʁ a	s o n . ʁ a	s o n . ʁ a	s o . n ʁ a	s o . n ʁ a
+fr211	expertise	other two consonants	other two consonants; three or more consonants	6	1	ɛ k s . p ɛ ʁ . t i z	ɛ k . s p ɛ ʁ . t i z	ɛ k . s p ɛ ʁ . t i z	ɛ k . s p ɛ ʁ . t i z	ɛ k s . p ɛ ʁ . t i z
+fr212	rayonnera	schwa deletion	other two consonants; schwa deletion; single consonant	3	1	ʁ ɛ . j o n . ʁ a	ʁ ɛ . j o n . ʁ a	ʁ ɛ . j o n . ʁ a	ʁ ɛ . j o . n ʁ a	ʁ ɛ . j o . n ʁ a
+fr213	sonné	ordinary word	single consonant	11	0	s o . n e	s o . n e	s o . n e	s o . n e	s o . n e
+fr214	développés	schwa deletion	obstruent + liquid; schwa deletion; single consonant	10	1	d e v . l o . p e	d e . v l o . p e	d e v . l o . p e	d e . v l o . p e	d e . v l o . p e
+fr215	nesploy	hiatus	hiatus; s + consonant	3	1	n ɛ s . p l o . i	n ɛ s . p l o . i	n ɛ . s p l o . i	n ɛ s . p l o . i	n ɛ s . p l o . i
+fr216	aixe-sur-vienne	hiatus	compound or clitic; hiatus; other two consonants; three or more consonants	3	1	ɛ k s . s y ʁ . v i . ɛ n	ɛ k . s s y ʁ . v i . ɛ n	ɛ k s . s y ʁ . v i . ɛ n	ɛ k . s s y ʁ . v i . ɛ n	ɛ . k s s y ʁ . v i . ɛ n
+fr217	schwartzenegger	other two consonants	other two consonants; single consonant; three or more consonants	2	1	ʃ w a ʁ t . s ə . n ɛ ŋ . ʒ e	ʃ w a ʁ . t s ə . n ɛ ŋ . ʒ e	ʃ w a ʁ t . s ə . n ɛ ŋ . ʒ e	ʃ w a ʁ . t s ə . n ɛ ŋ . ʒ e	ʃ w a ʁ . t s ə . n ɛ ŋ . ʒ e
+fr218	excusez-nous	compound or clitic	compound or clitic; single consonant; three or more consonants	21	1	ɛ k s . k y . z e . n u	ɛ k . s k y . z e . n u	ɛ k s . k y . z e . n u	ɛ k . s k y . z e . n u	ɛ k s . k y . z e . n u
+fr219	conneries	schwa deletion	other two consonants; schwa deletion	5	1	k o n . ʁ i	k o n . ʁ i	k o n . ʁ i	k o . n ʁ i	k o . n ʁ i
+fr220	expression	s + consonant	s + consonant; three or more consonants	49	1	ɛ k s . p ʁ ɛ . s j ɔ̃	ɛ k . s p ʁ ɛ . s j ɔ̃	ɛ k . s p ʁ ɛ . s j ɔ̃	ɛ k . s p ʁ ɛ . s j ɔ̃	ɛ k s . p ʁ ɛ . s j ɔ̃
+fr221	enveloppes	obstruent + liquid	obstruent + liquid; schwa deletion	8	1	ɑ̃ v . l ɔ p	ɑ̃ . v l ɔ p	ɑ̃ v . l ɔ p	ɑ̃ . v l ɔ p	ɑ̃ . v l ɔ p
+fr222	refroidit	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	40	1	ʁ ə . f ʁ w a . d i	ʁ ə f . ʁ w a . d i	ʁ ə . f ʁ w a . d i	ʁ ə f . ʁ w a . d i	ʁ ə . f ʁ w a . d i
+fr223	pernes-les-fontaines	compound or clitic	compound or clitic; single consonant; three or more consonants	3	1	p ɛ ʁ n . l e . f ɔ̃ . t ɛ n	p ɛ ʁ . n l e . f ɔ̃ . t ɛ n	p ɛ ʁ n . l e . f ɔ̃ . t ɛ n	p ɛ ʁ . n l e . f ɔ̃ . t ɛ n	p ɛ . ʁ n l e . f ɔ̃ . t ɛ n
+fr224	fonctionnent	three or more consonants	three or more consonants	8	0	f ɔ̃ k . s j ɔ n	f ɔ̃ k . s j ɔ n	f ɔ̃ k . s j ɔ n	f ɔ̃ k . s j ɔ n	f ɔ̃ . k s j ɔ n
+fr225	traduction	three or more consonants	single consonant; three or more consonants	15	0	t ʁ a . d y k . s j ɔ̃	t ʁ a . d y k . s j ɔ̃	t ʁ a . d y k . s j ɔ̃	t ʁ a . d y k . s j ɔ̃	t ʁ a . d y . k s j ɔ̃
+fr226	obstruaient	three or more consonants	hiatus; three or more consonants	4	1	ɔ b s . t ʁ y . ɛ	ɔ b . s t ʁ y . ɛ	ɔ b . s t ʁ y . ɛ	ɔ b . s t ʁ y . ɛ	ɔ b s . t ʁ y . ɛ
+fr227	inauguration	s + consonant	s + consonant; single consonant	2	0	i . n o . ɡ y . ʁ a . s j ɔ̃	i . n o . ɡ y . ʁ a . s j ɔ̃	i . n o . ɡ y . ʁ a . s j ɔ̃	i . n o . ɡ y . ʁ a . s j ɔ̃	i . n o . ɡ y . ʁ a . s j ɔ̃
+fr228	majestueux	s + consonant	hiatus; s + consonant; single consonant	2	0	m a . ʒ ɛ s . t y . ø	m a . ʒ ɛ s . t y . ø	m a . ʒ ɛ s . t y . ø	m a . ʒ ɛ s . t y . ø	m a . ʒ ɛ s . t y . ø
+fr229	explication	s + consonant	s + consonant; single consonant; three or more consonants	41	1	ɛ k s . p l i . k a . s j ɔ̃	ɛ k . s p l i . k a . s j ɔ̃	ɛ k . s p l i . k a . s j ɔ̃	ɛ k . s p l i . k a . s j ɔ̃	ɛ k s . p l i . k a . s j ɔ̃
+fr230	vignoux-sur-barangeon	three or more consonants	compound or clitic; other two consonants; single consonant; three or more consonants	3	1	v i ɲ ɡ . s y ʁ . b a . ʁ ɑ̃ . ʒ ɔ̃	v i ɲ . ɡ s y ʁ . b a . ʁ ɑ̃ . ʒ ɔ̃	v i ɲ ɡ . s y ʁ . b a . ʁ ɑ̃ . ʒ ɔ̃	v i ɲ . ɡ s y ʁ . b a . ʁ ɑ̃ . ʒ ɔ̃	v i ɲ . ɡ s y ʁ . b a . ʁ ɑ̃ . ʒ ɔ̃
+fr231	obscurcie	other two consonants	other two consonants; three or more consonants	2	1	ɔ b s . k y ʁ . s i	ɔ b . s k y ʁ . s i	ɔ b . s k y ʁ . s i	ɔ b . s k y ʁ . s i	ɔ b s . k y ʁ . s i
+fr232	totale	ordinary word	single consonant	31	0	t o . t a l	t o . t a l	t o . t a l	t o . t a l	t o . t a l
+fr233	kufstein	three or more consonants	three or more consonants	3	1	k y f ʃ . t ɛ̃	k y f . ʃ t ɛ̃	k y f ʃ . t ɛ̃	k y f . ʃ t ɛ̃	k y f ʃ . t ɛ̃
+fr234	entre-temps	three or more consonants	compound or clitic; schwa deletion; three or more consonants	4	1	ɑ̃ t ʁ . t ɑ̃	ɑ̃ t . ʁ t ɑ̃	ɑ̃ t ʁ . t ɑ̃	ɑ̃ . t ʁ t ɑ̃	ɑ̃ t ʁ . t ɑ̃
+fr235	sixième	consonant + glide	consonant + glide	15	0	s i . z j ɛ m	s i . z j ɛ m	s i . z j ɛ m	s i . z j ɛ m	s i . z j ɛ m
+fr236	maçonnerie	schwa deletion	other two consonants; schwa deletion; single consonant	3	1	m a . s o n . ʁ i	m a . s o n . ʁ i	m a . s o n . ʁ i	m a . s o . n ʁ i	m a . s o . n ʁ i
+fr237	cabriolet	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	6	1	k a . b ʁ j o . l ɛ	k a b . ʁ j o . l ɛ	k a b . ʁ j o . l ɛ	k a b . ʁ j o . l ɛ	k a . b ʁ j o . l ɛ
+fr238	endroit	obstruent + liquid + glide	obstruent + liquid + glide	52	0	ɑ̃ . d ʁ w a	ɑ̃ . d ʁ w a	ɑ̃ . d ʁ w a	ɑ̃ . d ʁ w a	ɑ̃ . d ʁ w a
+fr239	tournesols	other two consonants	other two consonants; single consonant	3	0	t u ʁ . n ə . s ɔ l	t u ʁ . n ə . s ɔ l	t u ʁ . n ə . s ɔ l	t u ʁ . n ə . s ɔ l	t u . ʁ n ə . s ɔ l
+fr240	noisy-le-roi	consonant + glide	compound or clitic; consonant + glide; other two consonants	6	1	n w a z . l ə . ʁ w a	n w a . z l ə . ʁ w a	n w a z . l ə . ʁ w a	n w a . z l ə . ʁ w a	n w a . z l ə . ʁ w a
+fr241	cindy	ordinary word	single consonant	3	0	s ɛ̃ . d i	s ɛ̃ . d i	s ɛ̃ . d i	s ɛ̃ . d i	s ɛ̃ . d i
+fr242	mègemont	other two consonants	other two consonants	3	0	m ɛ ʒ . m ɔ̃	m ɛ ʒ . m ɔ̃	m ɛ ʒ . m ɔ̃	m ɛ ʒ . m ɔ̃	m ɛ . ʒ m ɔ̃
+fr243	accroche-la	obstruent + liquid	compound or clitic; obstruent + liquid; other two consonants	3	1	a . k ʁ ɔ ʃ . l a	a . k ʁ ɔ . ʃ l a	a . k ʁ ɔ ʃ . l a	a . k ʁ ɔ . ʃ l a	a . k ʁ ɔ . ʃ l a
+fr244	valentigney	consonant + glide	consonant + glide; single consonant	10	1	v a . l ɑ̃ . t i . ɲ ɥ ɛ	v a . l ɑ̃ . t i . ɲ ɥ ɛ	v a . l ɑ̃ . t i ɲ . ɥ ɛ	v a . l ɑ̃ . t i . ɲ ɥ ɛ	v a . l ɑ̃ . t i . ɲ ɥ ɛ
+fr245	personnage	other two consonants	other two consonants; single consonant	32	0	p ɛ ʁ . s o . n a ʒ	p ɛ ʁ . s o . n a ʒ	p ɛ ʁ . s o . n a ʒ	p ɛ ʁ . s o . n a ʒ	p ɛ ʁ . s o . n a ʒ
+fr246	administratives	other two consonants	other two consonants; s + consonant; single consonant	16	1	a d . m i . n i s . t ʁ a . t i v	a d . m i . n i s . t ʁ a . t i v	a d . m i . n i . s t ʁ a . t i v	a d . m i . n i s . t ʁ a . t i v	a . d m i . n i s . t ʁ a . t i v
+fr247	aulx-lès-cromary	obstruent + liquid	compound or clitic; obstruent + liquid; single consonant; three or more consonants	4	1	o l k s . l ɛ . k ʁ o . m a . ʁ i	o l . k s l ɛ . k ʁ o . m a . ʁ i	o l k s . l ɛ . k ʁ o . m a . ʁ i	o l . k s l ɛ . k ʁ o . m a . ʁ i	o l . k s l ɛ . k ʁ o . m a . ʁ i
+fr248	douloureusement	schwa deletion	other two consonants; schwa deletion; single consonant	4	0	d u . l u . ʁ ø z . m ɑ̃	d u . l u . ʁ ø z . m ɑ̃	d u . l u . ʁ ø z . m ɑ̃	d u . l u . ʁ ø z . m ɑ̃	d u . l u . ʁ ø . z m ɑ̃
+fr249	cherche-t-on	compound or clitic	compound or clitic; three or more consonants	2	1	ʃ ɛ ʁ ʃ . t ɔ̃	ʃ ɛ ʁ . ʃ t ɔ̃	ʃ ɛ ʁ ʃ . t ɔ̃	ʃ ɛ ʁ . ʃ t ɔ̃	ʃ ɛ ʁ ʃ . t ɔ̃
+fr250	s’améliorent	compound or clitic	compound or clitic; hiatus; single consonant	3	0	a . m e . l i . ɔ ʁ	a . m e . l i . ɔ ʁ	a . m e . l i . ɔ ʁ	a . m e . l i . ɔ ʁ	a . m e . l i . ɔ ʁ
+fr251	esclaousoles	s + consonant	hiatus; s + consonant; single consonant	2	1	ɛ s . k l a . u . z ɔ l	ɛ s . k l a . u . z ɔ l	ɛ . s k l a . u . z ɔ l	ɛ s . k l a . u . z ɔ l	ɛ s . k l a . u . z ɔ l
+fr252	voltaire-sellières	compound or clitic	compound or clitic; hiatus; other two consonants; single consonant	2	0	v o l . t ɛ ʁ . s ɛ . l i . ɛ ʁ	v o l . t ɛ ʁ . s ɛ . l i . ɛ ʁ	v o l . t ɛ ʁ . s ɛ . l i . ɛ ʁ	v o l . t ɛ ʁ . s ɛ . l i . ɛ ʁ	v o l . t ɛ ʁ . s ɛ . l i . ɛ ʁ
+fr253	garde-côtes	schwa deletion	compound or clitic; schwa deletion; three or more consonants	2	1	ɡ a ʁ d . k o t	ɡ a ʁ . d k o t	ɡ a ʁ d . k o t	ɡ a ʁ . d k o t	ɡ a ʁ d . k o t
+fr254	boulangerie	other two consonants	other two consonants; schwa deletion; single consonant	11	1	b u . l ɑ̃ ʒ . ʁ i	b u . l ɑ̃ . ʒ ʁ i	b u . l ɑ̃ ʒ . ʁ i	b u . l ɑ̃ . ʒ ʁ i	b u . l ɑ̃ . ʒ ʁ i
+fr255	quatre-vingt-seize	schwa deletion	compound or clitic; schwa deletion; single consonant; three or more consonants	67	1	k a t ʁ . v ɛ̃ . s ɛ z	k a t . ʁ v ɛ̃ . s ɛ z	k a t ʁ . v ɛ̃ . s ɛ z	k a . t ʁ v ɛ̃ . s ɛ z	k a t ʁ . v ɛ̃ . s ɛ z
+fr256	saint-andré	obstruent + liquid	compound or clitic; hiatus; obstruent + liquid	31	0	s ɛ̃ . ɑ̃ . d ʁ e	s ɛ̃ . ɑ̃ . d ʁ e	s ɛ̃ . ɑ̃ . d ʁ e	s ɛ̃ . ɑ̃ . d ʁ e	s ɛ̃ . ɑ̃ . d ʁ e
+fr257	moisson	ordinary word	single consonant	3	0	m w a . s ɔ̃	m w a . s ɔ̃	m w a . s ɔ̃	m w a . s ɔ̃	m w a . s ɔ̃
+fr258	faucogney	consonant + glide	consonant + glide; single consonant	4	1	f o . k o . ɲ ɥ ɛ	f o . k o . ɲ ɥ ɛ	f o . k o ɲ . ɥ ɛ	f o . k o . ɲ ɥ ɛ	f o . k o . ɲ ɥ ɛ
+fr259	sang-froid	obstruent + liquid + glide	compound or clitic; obstruent + liquid + glide	2	1	s ɑ̃ . f ʁ w a	s ɑ̃ f . ʁ w a	s ɑ̃ . f ʁ w a	s ɑ̃ f . ʁ w a	s ɑ̃ . f ʁ w a
+fr260	tapisseries	s + consonant	s + consonant; schwa deletion; single consonant	7	1	t a . p i s . ʁ i	t a . p i . s ʁ i	t a . p i s . ʁ i	t a . p i . s ʁ i	t a . p i . s ʁ i
+fr261	distribuaient	s + consonant	hiatus; s + consonant; single consonant	7	1	d i s . t ʁ i . b y . ɛ	d i s . t ʁ i . b y . ɛ	d i . s t ʁ i . b y . ɛ	d i s . t ʁ i . b y . ɛ	d i s . t ʁ i . b y . ɛ
+fr262	fouasserie	s + consonant	hiatus; s + consonant	3	1	f u . a s . ʁ i	f u . a . s ʁ i	f u . a s . ʁ i	f u . a . s ʁ i	f u . a . s ʁ i
+fr263	distraitement	other two consonants	other two consonants; s + consonant; schwa deletion	6	1	d i s . t ʁ ɛ t . m ɑ̃	d i s . t ʁ ɛ t . m ɑ̃	d i . s t ʁ ɛ t . m ɑ̃	d i s . t ʁ ɛ t . m ɑ̃	d i s . t ʁ ɛ . t m ɑ̃
+fr264	fonctionnaire	three or more consonants	single consonant; three or more consonants	9	0	f ɔ̃ k . s j o . n ɛ ʁ	f ɔ̃ k . s j o . n ɛ ʁ	f ɔ̃ k . s j o . n ɛ ʁ	f ɔ̃ k . s j o . n ɛ ʁ	f ɔ̃ . k s j o . n ɛ ʁ
+fr265	s'obstinant	three or more consonants	compound or clitic; single consonant; three or more consonants	3	1	s ɔ b s . t i . n ɑ̃	s ɔ b . s t i . n ɑ̃	s ɔ b . s t i . n ɑ̃	s ɔ b . s t i . n ɑ̃	s ɔ b s . t i . n ɑ̃
+fr266	brive-la-gaillarde	obstruent + liquid	compound or clitic; obstruent + liquid; single consonant	83	1	b ʁ i v . l a . ɡ a . j a ʁ d	b ʁ i . v l a . ɡ a . j a ʁ d	b ʁ i v . l a . ɡ a . j a ʁ d	b ʁ i . v l a . ɡ a . j a ʁ d	b ʁ i . v l a . ɡ a . j a ʁ d
+fr267	calibre-là	three or more consonants	compound or clitic; single consonant; three or more consonants	4	1	k a . l i b ʁ . l a	k a . l i b . ʁ l a	k a . l i b ʁ . l a	k a . l i b . ʁ l a	k a . l i . b ʁ l a
+fr268	margny-lès-compiègne	consonant + glide	compound or clitic; consonant + glide; single consonant; three or more consonants	3	1	m a ʁ ɲ . l ɛ . k ɔ̃ . p j ɛ ɲ	m a ʁ . ɲ l ɛ . k ɔ̃ . p j ɛ ɲ	m a ʁ ɲ . l ɛ . k ɔ̃ . p j ɛ ɲ	m a ʁ . ɲ l ɛ . k ɔ̃ . p j ɛ ɲ	m a . ʁ ɲ l ɛ . k ɔ̃ . p j ɛ ɲ
+fr269	emporte-moi	three or more consonants	compound or clitic; single consonant; three or more consonants	3	1	ɑ̃ . p ɔ ʁ t . m w a	ɑ̃ . p ɔ ʁ . t m w a	ɑ̃ . p ɔ ʁ t . m w a	ɑ̃ . p ɔ ʁ . t m w a	ɑ̃ . p ɔ ʁ . t m w a
+fr270	laissera	schwa deletion	s + consonant; schwa deletion	6	1	l ɛ s . ʁ a	l ɛ . s ʁ a	l ɛ s . ʁ a	l ɛ . s ʁ a	l ɛ . s ʁ a
+fr271	vanneret	other two consonants	other two consonants	3	1	v a n . ʁ ɛ	v a n . ʁ ɛ	v a n . ʁ ɛ	v a . n ʁ ɛ	v a . n ʁ ɛ
+fr272	maestricht	s + consonant	hiatus; s + consonant	3	1	m a . e s . t ʁ i ʃ t	m a . e s . t ʁ i ʃ t	m a . e . s t ʁ i ʃ t	m a . e s . t ʁ i ʃ t	m a . e s . t ʁ i ʃ t
+fr273	extravagants	three or more consonants	single consonant; three or more consonants	3	1	ɛ k s . t ʁ a . v a . ɡ ɑ̃	ɛ k . s t ʁ a . v a . ɡ ɑ̃	ɛ k . s t ʁ a . v a . ɡ ɑ̃	ɛ k . s t ʁ a . v a . ɡ ɑ̃	ɛ k s . t ʁ a . v a . ɡ ɑ̃
+fr274	grand’chose	compound or clitic	compound or clitic; three or more consonants	4	1	ɡ ʁ ɑ̃ d k . ʃ o z	ɡ ʁ ɑ̃ d . k ʃ o z	ɡ ʁ ɑ̃ d . k ʃ o z	ɡ ʁ ɑ̃ d . k ʃ o z	ɡ ʁ ɑ̃ d . k ʃ o z
+fr275	collectivement	schwa deletion	other two consonants; schwa deletion; single consonant	8	0	k o . l ɛ k . t i v . m ɑ̃	k o . l ɛ k . t i v . m ɑ̃	k o . l ɛ k . t i v . m ɑ̃	k o . l ɛ k . t i v . m ɑ̃	k o . l ɛ k . t i . v m ɑ̃
+fr276	lorsqu'en	three or more consonants	compound or clitic; three or more consonants	2	1	l ɔ ʁ s . k ɛ n	l ɔ ʁ . s k ɛ n	l ɔ ʁ . s k ɛ n	l ɔ ʁ . s k ɛ n	l ɔ ʁ s . k ɛ n
+fr277	n’oublions	obstruent + liquid + glide	compound or clitic; hiatus; obstruent + liquid + glide	3	1	o . u . b l j ɔ̃	o . u b . l j ɔ̃	o . u b l . j ɔ̃	o . u . b l j ɔ̃	o . u . b l j ɔ̃
+fr278	illustrée	other two consonants	other two consonants; s + consonant	3	1	i l . l y s . t ʁ e	i l . l y s . t ʁ e	i l . l y . s t ʁ e	i l . l y s . t ʁ e	i . l l y s . t ʁ e
+fr279	dorangerie	other two consonants	other two consonants; single consonant	3	1	d o . ʁ ɑ̃ ʒ . ʁ i	d o . ʁ ɑ̃ . ʒ ʁ i	d o . ʁ ɑ̃ ʒ . ʁ i	d o . ʁ ɑ̃ . ʒ ʁ i	d o . ʁ ɑ̃ . ʒ ʁ i
+fr280	effroyable	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	9	1	e . f ʁ w a . j a b l	e f . ʁ w a . j a b l	e . f ʁ w a . j a b l	e f . ʁ w a . j a b l	e . f ʁ w a . j a b l
+fr281	desbordes-valmore	three or more consonants	compound or clitic; other two consonants; three or more consonants	3	1	d ɛ z . b ɔ ʁ d . v a l . m ɔ ʁ	d ɛ z . b ɔ ʁ . d v a l . m ɔ ʁ	d ɛ z . b ɔ ʁ d . v a l . m ɔ ʁ	d ɛ z . b ɔ ʁ . d v a l . m ɔ ʁ	d ɛ z . b ɔ ʁ . d v a l . m ɔ ʁ
+fr282	godefroid	obstruent + liquid + glide	obstruent + liquid + glide; single consonant	4	1	ɡ o . d ə . f ʁ w a	ɡ o . d ə f . ʁ w a	ɡ o . d ə . f ʁ w a	ɡ o . d ə f . ʁ w a	ɡ o . d ə . f ʁ w a
+fr283	charles-françois-bienvenu	three or more consonants	compound or clitic; hiatus; s + consonant; single consonant; three or more consonants	8	1	ʃ a ʁ l . f ʁ ɑ̃ . s w a . b i . ɛ̃ . v ə . n y	ʃ a ʁ . l f ʁ ɑ̃ . s w a . b i . ɛ̃ . v ə . n y	ʃ a ʁ l . f ʁ ɑ̃ . s w a . b i . ɛ̃ . v ə . n y	ʃ a ʁ . l f ʁ ɑ̃ . s w a . b i . ɛ̃ . v ə . n y	ʃ a ʁ l . f ʁ ɑ̃ . s w a . b i . ɛ̃ . v ə . n y
+fr284	devinez	ordinary word	single consonant	2	0	d ə . v i . n e	d ə . v i . n e	d ə . v i . n e	d ə . v i . n e	d ə . v i . n e
+fr285	jelenc	ordinary word	single consonant	4	0	ʒ ə . l ɛ k	ʒ ə . l ɛ k	ʒ ə . l ɛ k	ʒ ə . l ɛ k	ʒ ə . l ɛ k
+fr286	rassemblements	ordinary word	obstruent + liquid; single consonant	3	0	ʁ a . s ɑ̃ . b l ə . m ɑ̃	ʁ a . s ɑ̃ . b l ə . m ɑ̃	ʁ a . s ɑ̃ . b l ə . m ɑ̃	ʁ a . s ɑ̃ . b l ə . m ɑ̃	ʁ a . s ɑ̃ . b l ə . m ɑ̃
+fr287	détruire	obstruent + liquid + glide	obstruent + liquid + glide	15	0	d e . t ʁ ɥ i ʁ	d e . t ʁ ɥ i ʁ	d e . t ʁ ɥ i ʁ	d e . t ʁ ɥ i ʁ	d e . t ʁ ɥ i ʁ
+fr288	saint-cast-le-guildo	s + consonant	compound or clitic; other two consonants; s + consonant; single consonant	2	1	s ɛ̃ . k a s t . l ə . ɡ i l . d o	s ɛ̃ . k a s . t l ə . ɡ i l . d o	s ɛ̃ . k a s t . l ə . ɡ i l . d o	s ɛ̃ . k a s . t l ə . ɡ i l . d o	s ɛ̃ . k a s . t l ə . ɡ i l . d o
+fr289	explicitement	other two consonants	other two consonants; schwa deletion; single consonant; three or more consonants	2	1	ɛ k s . p l i . s i t . m ɑ̃	ɛ k . s p l i . s i t . m ɑ̃	ɛ k . s p l i . s i t . m ɑ̃	ɛ k . s p l i . s i t . m ɑ̃	ɛ k s . p l i . s i . t m ɑ̃
+fr290	n'aspire	compound or clitic	compound or clitic; s + consonant	4	0	n a s . p i ʁ	n a s . p i ʁ	n a s . p i ʁ	n a s . p i ʁ	n a s . p i ʁ
+fr291	saint-sulpice-le-guérétois	compound or clitic	compound or clitic; consonant + glide; other two consonants; s + consonant; single consonant	10	1	s ɛ̃ . s y l . p i s . l ə . ɡ e . ʁ e . t w a	s ɛ̃ . s y l . p i . s l ə . ɡ e . ʁ e . t w a	s ɛ̃ . s y l . p i s . l ə . ɡ e . ʁ e . t w a	s ɛ̃ . s y l . p i . s l ə . ɡ e . ʁ e . t w a	s ɛ̃ . s y l . p i . s l ə . ɡ e . ʁ e . t w a
+fr292	alsace-lorraine	s + consonant	compound or clitic; other two consonants; s + consonant; single consonant	3	1	a l . s a s . l o . ʁ ɛ n	a l . s a . s l o . ʁ ɛ n	a l . s a s . l o . ʁ ɛ n	a l . s a . s l o . ʁ ɛ n	a l . s a . s l o . ʁ ɛ n
+fr293	naïvement	three or more consonants	schwa deletion; three or more consonants	6	1	n a j v . m ɑ̃	n a j . v m ɑ̃	n a j v . m ɑ̃	n a j . v m ɑ̃	n a j . v m ɑ̃
+fr294	déboîtés	three or more consonants	three or more consonants	4	1	d e b w . t e	d e b . w t e	d e b w . t e	d e . b w t e	d e b w . t e
+fr295	tenais	ordinary word	single consonant	38	0	t ə . n ɛ	t ə . n ɛ	t ə . n ɛ	t ə . n ɛ	t ə . n ɛ
+fr296	cabriès	obstruent + liquid + glide	obstruent + liquid + glide	8	1	k a . b ʁ j ɛ s	k a b . ʁ j ɛ s	k a b . ʁ j ɛ s	k a b . ʁ j ɛ s	k a . b ʁ j ɛ s
+fr297	cent-quatre-vingt-cinq	compound or clitic	compound or clitic; single consonant; three or more consonants	3	1	s ɑ̃ . k a t ʁ . v ɛ̃ . s ɛ̃ k	s ɑ̃ . k a t . ʁ v ɛ̃ . s ɛ̃ k	s ɑ̃ . k a t ʁ . v ɛ̃ . s ɛ̃ k	s ɑ̃ . k a . t ʁ v ɛ̃ . s ɛ̃ k	s ɑ̃ . k a t ʁ . v ɛ̃ . s ɛ̃ k
+fr298	ruisselaient	s + consonant	s + consonant; schwa deletion	3	1	ʁ ɥ i s . l ɛ	ʁ ɥ i . s l ɛ	ʁ ɥ i s . l ɛ	ʁ ɥ i . s l ɛ	ʁ ɥ i . s l ɛ
+fr299	accroissement	schwa deletion	obstruent + liquid + glide; s + consonant; schwa deletion	6	1	a . k ʁ w a s . m ɑ̃	a k . ʁ w a s . m ɑ̃	a . k ʁ w a s . m ɑ̃	a k . ʁ w a s . m ɑ̃	a . k ʁ w a . s m ɑ̃
+fr300	liechtenstein	other two consonants	other two consonants; three or more consonants	2	1	l i ʃ . t ɛ n ʃ . t a j n	l i ʃ . t ɛ n . ʃ t a j n	l i ʃ . t ɛ n ʃ . t a j n	l i ʃ . t ɛ n . ʃ t a j n	l i ʃ . t ɛ n ʃ . t a j n

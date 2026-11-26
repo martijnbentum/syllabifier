@@ -129,7 +129,11 @@ strictly disjoint in pronunciation.
 Training unit: one example per distinct pronunciation (as for CELEX),
 not per row.
 
-## Open items for the adapter (step 3)
+## Follow-up
+
+Adapter, methods and evaluation: [french_methods.md](french_methods.md).
+
+## Open items at audit time
 
 1. Read `phon`/`syll` through `phone_mapper.lexique` (no local patches).
 2. Rebuild `fr.json` onsets/legal_onsets from Lexique; extend codas.
