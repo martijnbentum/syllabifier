@@ -6,7 +6,6 @@
     "e",
     "ɛ",
     "a",
-    "ɑ",
     "ɔ",
     "o",
     "u",
@@ -40,11 +39,13 @@
     "ʁ",
     "j",
     "w",
-    "ɥ"
+    "ɥ",
+    "x"
   ],
   "aliases": {
     "g": "ɡ",
-    "r": "ʁ"
+    "r": "ʁ",
+    "ɑ": "a"
   },
   "onsets": [
     [
@@ -438,6 +439,9 @@
       "w"
     ],
     [
+      "x"
+    ],
+    [
       "z"
     ],
     [
@@ -639,6 +643,9 @@
       "w"
     ],
     [
+      "x"
+    ],
+    [
       "z"
     ],
     [
@@ -714,7 +721,8 @@
       "Nasal vowels are single tokens; j, w, and ɥ are consonantal glides.",
       "A context-free maximal-onset whitelist, not a reproduction of Lexique syll labels. In particular sC and longer clusters can differ.",
       "All single consonants are accepted as draft onsets/codas; some marginal loanword phones and edge restrictions remain unaudited.",
-      "No liaison, schwa insertion/deletion, or stress inference."
+      "No liaison, schwa insertion/deletion, or stress inference.",
+      "ɑ is an alias of a (Lexique does not distinguish them); x occurs only in Spanish loans (Lexique 3.83)."
     ],
     "sources": [
       "https://pallier.org/extra/syllabif/syllabation.html",
