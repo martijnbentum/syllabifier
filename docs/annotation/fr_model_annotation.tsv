@@ -1,0 +1,301 @@
+item	word	phones	syllabification	alternatives	confidence	transcription_flag	reason
+fr001	capbreton	k a p b ʁ ə t ɔ̃	k a p . b ʁ ə . t ɔ̃		high		
+fr002	chef-lieu	ʃ ɛ f l j ø	ʃ ɛ f . l j ø		high		
+fr003	administrations	a d m i n i s t ʁ a s j ɔ̃	a d . m i . n i s . t ʁ a . s j ɔ̃		high		
+fr004	sibonnerie	s i b o n ʁ i	s i . b o n . ʁ i		high		
+fr005	geignaient	ʒ i ɲ ɛ	ʒ i . ɲ ɛ		high	i where ɛ expected (ʒɛɲɛ)	
+fr006	développa	d e v l o p a	d e v . l o . p a	d e . v l o . p a	medium		vl after schwa loss: coda v or onset vl
+fr007	industriels	ɛ̃ d y s t ʁ i ɛ l	ɛ̃ . d y s . t ʁ i . ɛ l		high		
+fr008	frôlement	f ʁ ɔ l m ɑ̃	f ʁ ɔ l . m ɑ̃		high		
+fr009	expédie	ɛ k s p e d i	ɛ k s . p e . d i		high		
+fr010	n’aurez	a n ʁ e	a n . ʁ e		medium	should be nɔʁe/noʁe; vowel/n order wrong	odd string
+fr011	s'engageait	s ə ŋ ɡ ʒ ɛ	s ə ŋ ɡ . ʒ ɛ	s ə ŋ . ɡ ʒ ɛ	low	garbled: expected sɑ̃ɡaʒɛ (missing a, ə ŋ for ɑ̃)	no vowel between ɡ and ʒ
+fr012	suivrons	s ɥ i v ʁ ɔ̃	s ɥ i . v ʁ ɔ̃		high		
+fr013	développe	d e v l ɔ p	d e v . l ɔ p	d e . v l ɔ p	medium		vl after schwa loss
+fr014	monstrueuse	m ɔ̃ s t ʁ y ø z	m ɔ̃ s . t ʁ y . ø z		high		
+fr015	obstiné	ɔ b s t i n e	ɔ b s . t i . n e	ɔ b . s t i . n e	medium		bst cluster split point
+fr016	ventiseri	v ɑ̃ t i z ə ʁ i	v ɑ̃ . t i . z ə . ʁ i		high		
+fr017	s'effaçait	s e f a s ɛ	s e . f a . s ɛ		high		
+fr018	m’exprimer	m ɛ k s p ʁ i m e	m ɛ k s . p ʁ i . m e		high		
+fr019	directions	d i ʁ ɛ k s j ɔ̃	d i . ʁ ɛ k . s j ɔ̃		high		
+fr020	avoine	a v w a n	a . v w a n		high		
+fr021	poissonnerie	p w a s o n ʁ i	p w a . s o n . ʁ i		high		
+fr022	exploitations	ɛ k s p l w a t a s j ɔ̃	ɛ k s . p l w a . t a . s j ɔ̃		high		
+fr023	qu'obstacles	k ɔ b s t a k l	k ɔ b s . t a k l	k ɔ b . s t a k l	medium		bst cluster split point
+fr024	administratif	a d m i n i s t ʁ a t i f	a d . m i . n i s . t ʁ a . t i f		high		
+fr025	châtres-la-forêt	ʃ ɑ t ʁ l a f o ʁ ɛ	ʃ ɑ t ʁ . l a . f o . ʁ ɛ		high		
+fr026	maître-nageur	m a i t ʁ n a ʒ œ ʁ	m a . i t ʁ . n a . ʒ œ ʁ		medium	a i for ɛ (spelling-based)	forced hiatus a.i
+fr027	rassat	ʁ a s a	ʁ a . s a		high		
+fr028	wolfgang	w o l f ɡ ɑ̃ ɡ	w o l f . ɡ ɑ̃ ɡ		high		
+fr029	abstiendrons	a b s t i ɛ̃ d ʁ ɔ̃	a b s . t i . ɛ̃ . d ʁ ɔ̃	a b . s t i . ɛ̃ . d ʁ ɔ̃	medium	i where glide j expected (tjɛ̃)	bst split; i.ɛ̃ hiatus forced
+fr030	faiblit	f ɛ b l i	f ɛ . b l i		high		
+fr031	vingt-quatre-trente-quatre	v ɛ̃ k a t ʁ t ʁ ɑ̃ t k a t ʁ	v ɛ̃ . k a t ʁ . t ʁ ɑ̃ t . k a t ʁ		high		
+fr032	contre-révolution	k ɔ̃ t ʁ ʁ e v o l y s j ɔ̃	k ɔ̃ t ʁ . ʁ e . v o . l y . s j ɔ̃		high		
+fr033	nogent-le-rotrou	n ɔ ʒ l ə ʁ o t ʁ u	n ɔ ʒ . l ə . ʁ o . t ʁ u		medium	missing ɑ̃ in nogent (nɔʒɑ̃)	ʒl coda/onset forced by missing vowel
+fr034	porte-voix	p ɔ ʁ t v w a	p ɔ ʁ t . v w a		high		
+fr035	koudjouni	k u d ʒ u n i	k u . d ʒ u . n i	k u d . ʒ u . n i	medium		dʒ as affricate onset vs split
+fr036	contre-pouvoir	k ɔ̃ t ʁ p u v w a ʁ	k ɔ̃ t ʁ . p u . v w a ʁ		high		
+fr037	cinquante-trois	s ɛ̃ k ɑ̃ t t ʁ w a	s ɛ̃ . k ɑ̃ t . t ʁ w a		high		
+fr038	drôlement	d ʁ ɔ l m ɑ̃	d ʁ ɔ l . m ɑ̃		high		
+fr039	impasse	ɛ̃ p a s	ɛ̃ . p a s		high		
+fr040	fresne-lès-reims	f ʁ ɛ s n l ɛ ʁ ɛ m	f ʁ ɛ s n . l ɛ . ʁ ɛ m	f ʁ ɛ s . n l ɛ . ʁ ɛ m	low	s in fresne usually silent; reims normally ʁɛ̃s	sn cluster unnatural
+fr041	zieselsberg	z i ə z ɛ l s b ɛ ʁ ɡ	z i . ə . z ɛ l s . b ɛ ʁ ɡ	z i . ə . z ɛ l . s b ɛ ʁ ɡ	low	spurious ə after i (German name)	odd hiatus; lsb split
+fr042	passerait	p a s ʁ ɛ	p a s . ʁ ɛ		high		
+fr043	traitements	t ʁ ɛ t m ɑ̃	t ʁ ɛ t . m ɑ̃		high		
+fr044	oili	w a l i	w a . l i		high		
+fr045	législateur	l e ʒ i s l a t œ ʁ	l e . ʒ i s . l a . t œ ʁ		high		
+fr046	châtillon-en-bazois	ʃ a t i j ɔ̃ ɑ̃ b a z w a	ʃ a . t i . j ɔ̃ . ɑ̃ . b a . z w a		high		
+fr047	chapuis	ʃ a p ɥ i	ʃ a . p ɥ i		high		
+fr048	stiring-wendel	s t i ʁ i ŋ w ɑ̃ d ɛ l	s t i . ʁ i ŋ . w ɑ̃ . d ɛ l		high		
+fr049	décongélation	d e k ɔ̃ ʒ e l a s j ɔ̃	d e . k ɔ̃ . ʒ e . l a . s j ɔ̃		high		
+fr050	assommera	a s o m ʁ a	a . s o m . ʁ a		high		
+fr051	expliquez-moi	ɛ k s p l i k e m w a	ɛ k s . p l i . k e . m w a		high		
+fr052	cordes-sur-ciel	k ɔ ʁ d s y ʁ s i ɛ l	k ɔ ʁ d . s y ʁ . s i . ɛ l		high		
+fr053	patry	p a t ʁ i	p a . t ʁ i		high		
+fr054	notre-dame-d'allençon	n o t ʁ d a m d a l ɑ̃ s ɔ̃	n o t ʁ . d a m . d a . l ɑ̃ . s ɔ̃		high		
+fr055	refroidir	ʁ ə f ʁ w a d i ʁ	ʁ ə . f ʁ w a . d i ʁ		high		
+fr056	déployèrent	d e p l w a j ɛ ʁ	d e . p l w a . j ɛ ʁ		high		
+fr057	s'obscurcir	s ɔ b s k y ʁ s i ʁ	s ɔ b s . k y ʁ . s i ʁ	s ɔ b . s k y ʁ . s i ʁ	medium		bsk split point
+fr058	tâtèrent	t a t ɛ ʁ	t a . t ɛ ʁ		high		
+fr059	coucherai	k u ʃ ə ʁ e	k u . ʃ ə . ʁ e		high		
+fr060	extérieurement	ɛ k s t e ʁ i œ ʁ m ɑ̃	ɛ k s . t e . ʁ i . œ ʁ . m ɑ̃		high		
+fr061	cheverny	ʃ ə v ɛ ʁ n i	ʃ ə . v ɛ ʁ . n i		high		
+fr062	ille-sur-têt	i l l s y ʁ t ɛ	i l l . s y ʁ . t ɛ	i l . l s y ʁ . t ɛ	low	doubled l (ille = il)	geminate l before s
+fr063	dispose	d i s p o z	d i s . p o z		high		
+fr064	s’accroître	a k ʁ w i t ʁ	a . k ʁ w i t ʁ		medium	missing s' and i for a (sakʁwatʁ)	
+fr065	réception	ʁ e s ɛ p s j ɔ̃	ʁ e . s ɛ p . s j ɔ̃		high		
+fr066	textuellement	t ɛ k s t y ɛ l m ɑ̃	t ɛ k s . t y . ɛ l . m ɑ̃	t ɛ k . s t y . ɛ l . m ɑ̃	high		
+fr067	notre-dame-de-lorette	n o t ʁ d a m d ə l o ʁ ɛ t	n o t ʁ . d a m . d ə . l o . ʁ ɛ t		high		
+fr068	exprimèrent-ils	ɛ k s p ʁ i m ɛ ʁ i l	ɛ k s . p ʁ i . m ɛ . ʁ i l	ɛ k s . p ʁ i . m ɛ ʁ . i l	medium	missing liaison t (…mɛʁtil)	resyllabification across hyphen
+fr069	constructeurs	k ɔ̃ s t ʁ y k t œ ʁ	k ɔ̃ s . t ʁ y k . t œ ʁ		high		
+fr070	dites-lui	d i t l ɥ i	d i t . l ɥ i		high		
+fr071	vignoux-sous-les-aix	v i ɲ ɡ s u l e ɛ	v i ɲ ɡ . s u . l e . ɛ	v i ɲ . ɡ s u . l e . ɛ	low	missing u in vignoux (viɲu); ɲɡ odd	cluster forced by missing vowel
+fr072	saint-antonin-noble-val	s ɛ̃ ɑ̃ t o n ɛ̃ n ɔ b l v a l	s ɛ̃ . ɑ̃ . t o . n ɛ̃ . n ɔ b l . v a l		high		
+fr073	extravagant	ɛ k s t ʁ a v a ɡ ɑ̃	ɛ k s . t ʁ a . v a . ɡ ɑ̃		high		
+fr074	washington	w a ʃ ɛ̃ t ɔ̃	w a . ʃ ɛ̃ . t ɔ̃		high		
+fr075	expliquerait-il	ɛ k s p l i k ə ʁ ɛ i l	ɛ k s . p l i . k ə . ʁ ɛ . i l		medium	missing liaison t (…ʁɛtil)	forced hiatus
+fr076	vésuvienne	v e z y v i ɛ n	v e . z y . v i . ɛ n		high	i where glide j expected (vjɛn)	
+fr077	praxi-blassans	p ʁ a k s b l a s ɑ̃	p ʁ a k s . b l a . s ɑ̃		medium	missing i of praxi	ksb cluster from missing vowel
+fr078	expédié	ɛ k s p e d i e	ɛ k s . p e . d i . e		high		
+fr079	ultras	y l t ʁ a ɛ s	y l . t ʁ a . ɛ s		low	spurious ɛ before final s	odd final ɛs
+fr080	distribua	d i s t ʁ i b y a	d i s . t ʁ i . b y . a		high		
+fr081	emploi-retraite	ɑ̃ p l w a ʁ ə t ʁ ɛ t	ɑ̃ . p l w a . ʁ ə . t ʁ ɛ t		high		
+fr082	vendeuvre-du-poitou	v ɑ̃ d ø v ʁ d y p w a t u	v ɑ̃ . d ø v ʁ . d y . p w a . t u		high		
+fr083	distribution	d i s t ʁ i b y s j ɔ̃	d i s . t ʁ i . b y . s j ɔ̃		high		
+fr084	tenré	t ə ʁ e	t ə . ʁ e		medium	possibly missing nasal/n (tenré)	
+fr085	nogent-le-roi	n ɔ ʒ l ə ʁ w a	n ɔ ʒ . l ə . ʁ w a		medium	missing ɑ̃ in nogent	
+fr086	rayonnement	ʁ ɛ j o n m ɑ̃	ʁ ɛ . j o n . m ɑ̃		high		
+fr087	explosions	ɛ k s p l o z j ɔ̃	ɛ k s . p l o . z j ɔ̃		high		
+fr088	saint-sulpice-la-pointe	s ɛ̃ s y l p i s l a p w ɛ̃ t	s ɛ̃ . s y l . p i s . l a . p w ɛ̃ t		high		
+fr089	pavloviens	p a v l o v i ɛ̃	p a v . l o . v i . ɛ̃	p a . v l o . v i . ɛ̃	medium	i where glide j expected (vjɛ̃)	vl split vs onset
+fr090	installés	ɛ̃ s t a l e	ɛ̃ s . t a . l e	ɛ̃ . s t a . l e	high		
+fr091	notre-dame-de-bliquetuit	n o t ʁ d a m d ə b l i k ə t ɥ i	n o t ʁ . d a m . d ə . b l i . k ə . t ɥ i		high		
+fr092	sextuple	s ɛ k s t y p l	s ɛ k s . t y p l		high		
+fr093	apostrophes	a p o s t ʁ ɔ f	a . p o s . t ʁ ɔ f		high		
+fr094	effroi	e f ʁ w a	e . f ʁ w a		high		
+fr095	entre-bâillée	ɑ̃ t ʁ b a j e	ɑ̃ t ʁ . b a . j e		high		
+fr096	vingt-trois-un	v ɛ̃ t ʁ w a œ̃	v ɛ̃ . t ʁ w a . œ̃		high		
+fr097	semble-t-il	s ɑ̃ b l t i l	s ɑ̃ b l . t i l		high		
+fr098	lamarque	l a m a ʁ k	l a . m a ʁ k		high		
+fr099	pâtisserie	p a t i s ʁ i	p a . t i s . ʁ i		high		
+fr100	adjudant-général	a d ʒ y d ɑ̃ ʒ e n e ʁ a l	a d . ʒ y . d ɑ̃ . ʒ e . n e . ʁ a l	a . d ʒ y . d ɑ̃ . ʒ e . n e . ʁ a l	medium		dʒ split vs affricate onset
+fr101	infrastructure	ɛ̃ f ʁ a s t ʁ y k t y ʁ	ɛ̃ . f ʁ a s . t ʁ y k . t y ʁ		high		
+fr102	maintenait	m ɛ̃ t ə n ɛ	m ɛ̃ . t ə . n ɛ		high		
+fr103	lave-linge	l a v l ɛ̃ ʒ	l a v . l ɛ̃ ʒ		high		
+fr104	foudroyer	f u d ʁ w a j e	f u . d ʁ w a . j e		high		
+fr105	enveloppant	ɑ̃ v l o p ɑ̃	ɑ̃ v . l o . p ɑ̃	ɑ̃ . v l o . p ɑ̃	medium		vl after schwa loss
+fr106	sigean	s i ʒ ɑ̃	s i . ʒ ɑ̃		high		
+fr107	s’approche	a p ʁ ɔ ʃ	a . p ʁ ɔ ʃ		high	missing s'	
+fr108	fumets	f y m ɛ	f y . m ɛ		high		
+fr109	quatre-vingt-douze	k a t ʁ v ɛ̃ d u z	k a t ʁ . v ɛ̃ . d u z		high		
+fr110	s'expriment	s ɛ k s p ʁ i m ɑ̃	s ɛ k s . p ʁ i . m ɑ̃		high	final ɑ̃ for silent -ent	
+fr111	femme-là	f a m l a	f a m . l a		high		
+fr112	exploser	ɛ k s p l ɔ z e	ɛ k s . p l ɔ . z e		high		
+fr113	donnera	d o n ʁ a	d o n . ʁ a		high		
+fr114	orbieu	ɔ ʁ b j ø	ɔ ʁ . b j ø		high		
+fr115	concevoir	k ɔ̃ s ə v w a ʁ	k ɔ̃ . s ə . v w a ʁ		high		
+fr116	schwartzenberg	ʃ w a ʁ t s ɑ̃ b ɛ ʁ ɡ	ʃ w a ʁ t . s ɑ̃ . b ɛ ʁ ɡ	ʃ w a ʁ . t s ɑ̃ . b ɛ ʁ ɡ	medium		ts as affricate vs split
+fr117	quatre-vingt-dix-sept	k a t ʁ v ɛ̃ d i s s ɛ t	k a t ʁ . v ɛ̃ . d i s . s ɛ t		high		
+fr118	contexture	k ɔ̃ t ɛ k s t y ʁ	k ɔ̃ . t ɛ k s . t y ʁ		high		
+fr119	n’aurions	a n ʁ i ɔ̃	a n . ʁ i . ɔ̃		medium	should be noʁjɔ̃; vowel/n order wrong	odd string
+fr120	westminster	w ɛ s t m ɛ̃ s t e	w ɛ s t . m ɛ̃ s . t e		medium	English name; ɛ̃ for min, final ʁ missing	stm cluster split
+fr121	obstination	ɔ b s t i n a s j ɔ̃	ɔ b s . t i . n a . s j ɔ̃	ɔ b . s t i . n a . s j ɔ̃	medium		bst split point
+fr122	coueslan	k u ə s l ɑ̃	k u . ə s . l ɑ̃	k u . ə . s l ɑ̃	low	spurious ə after u (name)	odd hiatus; sl split
+fr123	tresser	t ʁ ɛ s e	t ʁ ɛ . s e		high		
+fr124	substance	s y b s t ɑ̃ s	s y b s . t ɑ̃ s	s y b . s t ɑ̃ s	medium		bst split point
+fr125	balme-de-sillingy	b a l m d ə s i j i n i ʒ	b a l m . d ə . s i . j i . n i ʒ		medium	garbled (sillingy expected ~sijɛ̃ʒi)	
+fr126	cesny-aux-vignes	s ɛ s n i o v i ɲ	s ɛ s . n i . o . v i ɲ		medium	s in cesny probably silent	
+fr127	milan	m i l ɑ̃	m i . l ɑ̃		high		
+fr128	passeroux	p a s ʁ u	p a s . ʁ u		high		
+fr129	correspondra	k o ʁ ɛ s p ɔ̃ d ʁ a	k o . ʁ ɛ s . p ɔ̃ . d ʁ a		high		
+fr130	adjuvants	a d ʒ y v ɑ̃	a d . ʒ y . v ɑ̃	a . d ʒ y . v ɑ̃	medium		dʒ split vs affricate onset
+fr131	m'enfermer	m ɑ̃ f ɛ ʁ m e	m ɑ̃ . f ɛ ʁ . m e		high		
+fr132	lorsqu’un	l ɔ ʁ s k y y œ̃	l ɔ ʁ s . k y . y . œ̃	l ɔ ʁ . s k y . y . œ̃	low	spurious y y (lorsqu'un = lɔʁskœ̃)	garbled
+fr133	aujourd’hui	o ʒ u ʁ d ʃ ɥ i	o . ʒ u ʁ d . ʃ ɥ i		low	spurious ʃ (expected oʒuʁdɥi)	dʃɥ not an onset
+fr134	laisse-la	l ɛ s l a	l ɛ s . l a		high		
+fr135	développées	d e v l o p e	d e v . l o . p e	d e . v l o . p e	medium		vl after schwa loss
+fr136	transformée	t ʁ ɑ̃ s f ɔ ʁ m e	t ʁ ɑ̃ s . f ɔ ʁ . m e		high		
+fr137	confort	k ɔ̃ f ɔ ʁ	k ɔ̃ . f ɔ ʁ		high		
+fr138	expédient	ɛ k s p e d j ɑ̃	ɛ k s . p e . d j ɑ̃		high		
+fr139	pépinois	p e p i n w a	p e . p i . n w a		high		
+fr140	loiselet	l w a z ə l ɛ	l w a . z ə . l ɛ		high		
+fr141	landerneau	l ɑ̃ d ɛ ʁ n o	l ɑ̃ . d ɛ ʁ . n o		high		
+fr142	progressivement	p ʁ o ɡ ʁ ɛ s i v m ɑ̃	p ʁ o . ɡ ʁ ɛ . s i v . m ɑ̃		high		
+fr143	effroyables	e f ʁ w a j a b l	e . f ʁ w a . j a b l		high		
+fr144	voulte-sur-rhône	v u l t s y ʁ ʁ o n	v u l t . s y ʁ . ʁ o n		high		
+fr145	saint-aignan-grandlieu	s ɛ̃ ɛ ɲ ɑ̃ ɡ ʁ ɑ̃ d l j ø	s ɛ̃ . ɛ . ɲ ɑ̃ . ɡ ʁ ɑ̃ d . l j ø		high		
+fr146	chantemerle-les-blés	ʃ ɑ̃ t m ɛ ʁ l l e b l e	ʃ ɑ̃ t . m ɛ ʁ l . l e . b l e		high		
+fr147	dippendal	d i p ɑ̃ d a l	d i . p ɑ̃ . d a l		high		
+fr148	encouragements	ɑ̃ k u ʁ a ʒ m ɑ̃	ɑ̃ . k u . ʁ a ʒ . m ɑ̃		high		
+fr149	couvre-chefs	k u v ʁ ʃ ɛ f	k u v ʁ . ʃ ɛ f		high		
+fr150	parlez-en	p a ʁ l e ɑ̃	p a ʁ . l e . ɑ̃		high		
+fr151	saint-jean-de-la-croix	s ɛ̃ ʒ ɑ̃ d ə l a k ʁ w a	s ɛ̃ . ʒ ɑ̃ . d ə . l a . k ʁ w a		high		
+fr152	extérieur	ɛ k s t ɛ ʁ j œ ʁ	ɛ k s . t ɛ . ʁ j œ ʁ		high		
+fr153	fesches-le-chatel	f ɛ ʃ l ə ʃ a t ɛ l	f ɛ ʃ . l ə . ʃ a . t ɛ l		high		
+fr154	roche-la-molière	ʁ ɔ ʃ l a m o l j ɛ ʁ	ʁ ɔ ʃ . l a . m o . l j ɛ ʁ		high		
+fr155	endroits	ɑ̃ d ʁ w a	ɑ̃ . d ʁ w a		high		
+fr156	couvre-feu	k u v ʁ f ø	k u v ʁ . f ø		high		
+fr157	substituer	s y b s t i t y e	s y b s . t i . t y . e	s y b . s t i . t y . e	medium		bst split point
+fr158	bief	b i ɛ f	b i . ɛ f		medium	i where glide j expected (monosyllabic bjɛf)	forced 2 syllables
+fr159	déploya	d e p l w a j a	d e . p l w a . j a		high		
+fr160	mille-neuf-cents-quatre-vingt-dix-neuf	m i l n ø f s ɑ̃ k a t ʁ v ɛ̃ d i s n ø f	m i l . n ø f . s ɑ̃ . k a t ʁ . v ɛ̃ . d i s . n ø f		high		
+fr161	carrosserie	k a ʁ o s ʁ i	k a . ʁ o s . ʁ i		high		
+fr162	quatre-vingt-trois	k a t ʁ v ɛ̃ t ʁ w a	k a t ʁ . v ɛ̃ . t ʁ w a		high		
+fr163	lustrés	l y s t ʁ e	l y s . t ʁ e		high		
+fr164	contre-vérité	k ɔ̃ t ʁ v e ʁ i t e	k ɔ̃ t ʁ . v e . ʁ i . t e		high		
+fr165	écouteraient	e k u t ə ʁ ɛ	e . k u . t ə . ʁ ɛ		high		
+fr166	faverges-de-la-tour	f a i ɛ ʁ ʒ d ə l a t u ʁ	f a . i . ɛ ʁ ʒ . d ə . l a . t u ʁ		low	a i for a v (faverges = favɛʁʒ)	forced hiatus from wrong phone
+fr167	adjurations	a d ʒ y ʁ a s j ɔ̃	a d . ʒ y . ʁ a . s j ɔ̃	a . d ʒ y . ʁ a . s j ɔ̃	medium		dʒ split vs affricate onset
+fr168	parçay-meslay	p a ʁ s ɛ ɛ m ə s l ɛ	p a ʁ . s ɛ . ɛ . m ə s . l ɛ	p a ʁ . s ɛ . ɛ . m ə . s l ɛ	low	meslay usually mɛlɛ; ə s spurious, doubled ɛ	garbled
+fr169	outre-mer	u t ʁ m ɛ ʁ	u t ʁ . m ɛ ʁ		high		
+fr170	expiation	ɛ k s p i a s j ɔ̃	ɛ k s . p i . a . s j ɔ̃		high		
+fr171	isle-sur-la-sorgue	i s l s y ʁ l a s ɔ ʁ ɡ	i s l . s y ʁ . l a . s ɔ ʁ ɡ		medium	s in isle silent (il)	sl coda forced
+fr172	saint-sulpice-les-champs	s ɛ̃ s y l p i s l e ʃ ɑ̃	s ɛ̃ . s y l . p i s . l e . ʃ ɑ̃		high		
+fr173	opéra	o p e ʁ a	o . p e . ʁ a		high		
+fr174	espéré	ɛ s p e ʁ e	ɛ s . p e . ʁ e		high		
+fr175	quatre-vingt-cinq	k a t ʁ v ɛ̃ s ɛ̃ k	k a t ʁ . v ɛ̃ . s ɛ̃ k		high		
+fr176	mille-quatre-cents-quatre-vingt-douze	m i l k a t ʁ s ɑ̃ k a t ʁ v ɛ̃ d u z	m i l . k a t ʁ . s ɑ̃ . k a t ʁ . v ɛ̃ . d u z		high		
+fr177	elle-même	ɛ l m ɛ m	ɛ l . m ɛ m		high		
+fr178	repondit	ʁ ə p ɔ̃ d i	ʁ ə . p ɔ̃ . d i		high		
+fr179	domèvre-sur-avière	d o m ɛ v ʁ s y ʁ a v j ɛ ʁ	d o . m ɛ v ʁ . s y . ʁ a . v j ɛ ʁ	d o . m ɛ v ʁ . s y ʁ . a . v j ɛ ʁ	medium		enchaînement across sur-avière
+fr180	encourageait	ɑ̃ k u ʁ a ʒ ɛ	ɑ̃ . k u . ʁ a . ʒ ɛ		high		
+fr181	entre-deux	ɑ̃ t ʁ d ø	ɑ̃ t ʁ . d ø		high		
+fr182	implantation	ɛ̃ p l ɑ̃ t a s j ɔ̃	ɛ̃ . p l ɑ̃ . t a . s j ɔ̃		high		
+fr183	perplexe	p ɛ ʁ p l ɛ k s	p ɛ ʁ . p l ɛ k s		high		
+fr184	prendrait-il	p ʁ ɑ̃ d ʁ ɛ i l	p ʁ ɑ̃ . d ʁ ɛ . i l		medium	missing liaison t (…dʁɛtil)	forced hiatus
+fr185	bassigney	b a s i ɲ ɥ ɛ	b a . s i . ɲ ɥ ɛ	b a . s i ɲ . ɥ ɛ	low	spurious ɥ (bassigney ~ basiɲɛ)	ɲɥ cluster odd
+fr186	excusez-moi	ɛ k s k y z e m w a	ɛ k s . k y . z e . m w a		high		
+fr187	entraient	ɑ̃ t ʁ ɛ	ɑ̃ . t ʁ ɛ		high		
+fr188	bilan	b i l ɑ̃	b i . l ɑ̃		high		
+fr189	saint-maurice-la-souterraine	s ɛ̃ m o ʁ i s l a s u t ɛ ʁ ɛ n	s ɛ̃ . m o . ʁ i s . l a . s u . t ɛ . ʁ ɛ n		high		
+fr190	bougrière	b u ɡ ʁ j ɛ ʁ	b u . ɡ ʁ j ɛ ʁ		medium	gʁj usually gʁij (diaeresis)	
+fr191	expérimenté	ɛ k s p e ʁ i m ɑ̃ t e	ɛ k s . p e . ʁ i . m ɑ̃ . t e		high		
+fr192	conception	k ɔ̃ s ɛ p s j ɔ̃	k ɔ̃ . s ɛ p . s j ɔ̃		high		
+fr193	rosières-près-troyes	ʁ ɔ z i ɛ ʁ p ʁ ɛ t ʁ w a	ʁ ɔ . z i . ɛ ʁ . p ʁ ɛ . t ʁ w a		high	i where glide j expected (zjɛʁ)	
+fr194	quatre-vingt-un	k a t ʁ v ɛ̃ œ̃	k a t ʁ . v ɛ̃ . œ̃		high	missing liaison t (vɛ̃tœ̃)	
+fr195	laisseras	l ɛ s ʁ a	l ɛ s . ʁ a		high		
+fr196	républicaine	ʁ e p y b l i k ɛ n	ʁ e . p y . b l i . k ɛ n		high		
+fr197	estropié	ɛ s t ʁ o p j e	ɛ s . t ʁ o . p j e		high		
+fr198	huisserie	ɥ i s ʁ i	ɥ i s . ʁ i		high		
+fr199	marbraient	m a ʁ b ʁ ɛ	m a ʁ . b ʁ ɛ		high		
+fr200	législatives	l e ʒ i s l a t i v	l e . ʒ i s . l a . t i v		high		
+fr201	sorde-l'abbaye	s ɔ ʁ d l a b w ɛ j	s ɔ ʁ d . l a . b w ɛ j		medium	abbaye expected abei; bwɛj odd	
+fr202	extraordinairement	ɛ k s t ʁ a ɔ ʁ d i n ɛ ʁ m ɑ̃	ɛ k s . t ʁ a . ɔ ʁ . d i . n ɛ ʁ . m ɑ̃		high		
+fr203	rurange-lès-thionville	ʁ y ʁ ɑ̃ ʒ l ɛ t j ɔ̃ v i l	ʁ y . ʁ ɑ̃ ʒ . l ɛ . t j ɔ̃ . v i l		high		
+fr204	casserole	k a s ʁ ɔ l	k a s . ʁ ɔ l		high		
+fr205	sculpture	s k y l p t y ʁ	s k y l p . t y ʁ		high		
+fr206	espérant	ɛ s p e ʁ ɑ̃	ɛ s . p e . ʁ ɑ̃		high		
+fr207	reconnais	ʁ ə k o n ɛ	ʁ ə . k o . n ɛ		high		
+fr208	brandir	b ʁ ɑ̃ d i ʁ	b ʁ ɑ̃ . d i ʁ		high		
+fr209	parapluie	p a ʁ a p l ɥ i	p a . ʁ a . p l ɥ i		high		
+fr210	sonnera	s o n ʁ a	s o n . ʁ a		high		
+fr211	expertise	ɛ k s p ɛ ʁ t i z	ɛ k s . p ɛ ʁ . t i z		high		
+fr212	rayonnera	ʁ ɛ j o n ʁ a	ʁ ɛ . j o n . ʁ a		high		
+fr213	sonné	s o n e	s o . n e		high		
+fr214	développés	d e v l o p e	d e v . l o . p e	d e . v l o . p e	medium		vl after schwa loss
+fr215	nesploy	n ɛ s p l o i	n ɛ s . p l o . i		medium	oi read as o i (likely plwa)	forced hiatus
+fr216	aixe-sur-vienne	ɛ k s s y ʁ v i ɛ n	ɛ k s . s y ʁ . v i . ɛ n		high	i where glide j expected (vjɛn)	
+fr217	schwartzenegger	ʃ w a ʁ t s ə n ɛ ŋ ʒ e	ʃ w a ʁ t . s ə . n ɛ ŋ . ʒ e	ʃ w a ʁ . t s ə . n ɛ ŋ . ʒ e	low	ŋ ʒ for gg (expected ɡ); foreign name	ts split and odd ŋʒ
+fr218	excusez-nous	ɛ k s k y z e n u	ɛ k s . k y . z e . n u		high		
+fr219	conneries	k o n ʁ i	k o n . ʁ i		high		
+fr220	expression	ɛ k s p ʁ ɛ s j ɔ̃	ɛ k s . p ʁ ɛ . s j ɔ̃		high		
+fr221	enveloppes	ɑ̃ v l ɔ p	ɑ̃ v . l ɔ p	ɑ̃ . v l ɔ p	medium		vl after schwa loss
+fr222	refroidit	ʁ ə f ʁ w a d i	ʁ ə . f ʁ w a . d i		high		
+fr223	pernes-les-fontaines	p ɛ ʁ n l e f ɔ̃ t ɛ n	p ɛ ʁ n . l e . f ɔ̃ . t ɛ n		high		
+fr224	fonctionnent	f ɔ̃ k s j ɔ n	f ɔ̃ k . s j ɔ n		high		
+fr225	traduction	t ʁ a d y k s j ɔ̃	t ʁ a . d y k . s j ɔ̃		high		
+fr226	obstruaient	ɔ b s t ʁ y ɛ	ɔ b s . t ʁ y . ɛ	ɔ b . s t ʁ y . ɛ	medium		bstʁ split point
+fr227	inauguration	i n o ɡ y ʁ a s j ɔ̃	i . n o . ɡ y . ʁ a . s j ɔ̃		high		
+fr228	majestueux	m a ʒ ɛ s t y ø	m a . ʒ ɛ s . t y . ø		high		
+fr229	explication	ɛ k s p l i k a s j ɔ̃	ɛ k s . p l i . k a . s j ɔ̃		high		
+fr230	vignoux-sur-barangeon	v i ɲ ɡ s y ʁ b a ʁ ɑ̃ ʒ ɔ̃	v i ɲ ɡ . s y ʁ . b a . ʁ ɑ̃ . ʒ ɔ̃	v i ɲ . ɡ s y ʁ . b a . ʁ ɑ̃ . ʒ ɔ̃	low	missing u in vignoux (viɲu)	cluster forced by missing vowel
+fr231	obscurcie	ɔ b s k y ʁ s i	ɔ b s . k y ʁ . s i	ɔ b . s k y ʁ . s i	medium		bsk split point
+fr232	totale	t o t a l	t o . t a l		high		
+fr233	kufstein	k y f ʃ t ɛ̃	k y f ʃ . t ɛ̃	k y f . ʃ t ɛ̃	low	German name, ɛ̃ for ein	fʃt split unclear
+fr234	entre-temps	ɑ̃ t ʁ t ɑ̃	ɑ̃ t ʁ . t ɑ̃		high		
+fr235	sixième	s i z j ɛ m	s i . z j ɛ m		high		
+fr236	maçonnerie	m a s o n ʁ i	m a . s o n . ʁ i		high		
+fr237	cabriolet	k a b ʁ j o l ɛ	k a . b ʁ j o . l ɛ		medium	bʁj usually bʁij (diaeresis)	
+fr238	endroit	ɑ̃ d ʁ w a	ɑ̃ . d ʁ w a		high		
+fr239	tournesols	t u ʁ n ə s ɔ l	t u ʁ . n ə . s ɔ l		high		
+fr240	noisy-le-roi	n w a z l ə ʁ w a	n w a z . l ə . ʁ w a		medium	missing i in noisy (nwazi)	zl coda forced by missing vowel
+fr241	cindy	s ɛ̃ d i	s ɛ̃ . d i		high		
+fr242	mègemont	m ɛ ʒ m ɔ̃	m ɛ ʒ . m ɔ̃		high		
+fr243	accroche-la	a k ʁ ɔ ʃ l a	a . k ʁ ɔ ʃ . l a		high		
+fr244	valentigney	v a l ɑ̃ t i ɲ ɥ ɛ	v a . l ɑ̃ . t i . ɲ ɥ ɛ	v a . l ɑ̃ . t i ɲ . ɥ ɛ	low	spurious ɥ (expected valɑ̃tiɲɛ)	ɲɥ cluster odd
+fr245	personnage	p ɛ ʁ s o n a ʒ	p ɛ ʁ . s o . n a ʒ		high		
+fr246	administratives	a d m i n i s t ʁ a t i v	a d . m i . n i s . t ʁ a . t i v		high		
+fr247	aulx-lès-cromary	o l k s l ɛ k ʁ o m a ʁ i	o l k s . l ɛ . k ʁ o . m a . ʁ i		medium	Aulx usually o; l k s spurious	
+fr248	douloureusement	d u l u ʁ ø z m ɑ̃	d u . l u . ʁ ø z . m ɑ̃		high		
+fr249	cherche-t-on	ʃ ɛ ʁ ʃ t ɔ̃	ʃ ɛ ʁ ʃ . t ɔ̃		high		
+fr250	s’améliorent	a m e l i ɔ ʁ	a . m e . l i . ɔ ʁ		high	missing s'	
+fr251	esclaousoles	ɛ s k l a u z ɔ l	ɛ s . k l a . u . z ɔ l		medium		a.u hiatus vs diphthong (Occitan name)
+fr252	voltaire-sellières	v o l t ɛ ʁ s ɛ l i ɛ ʁ	v o l . t ɛ ʁ . s ɛ . l i . ɛ ʁ		high	i where glide j expected (ljɛʁ)	
+fr253	garde-côtes	ɡ a ʁ d k o t	ɡ a ʁ d . k o t		high		
+fr254	boulangerie	b u l ɑ̃ ʒ ʁ i	b u . l ɑ̃ ʒ . ʁ i		high		
+fr255	quatre-vingt-seize	k a t ʁ v ɛ̃ s ɛ z	k a t ʁ . v ɛ̃ . s ɛ z		high		
+fr256	saint-andré	s ɛ̃ ɑ̃ d ʁ e	s ɛ̃ . ɑ̃ . d ʁ e		high		
+fr257	moisson	m w a s ɔ̃	m w a . s ɔ̃		high		
+fr258	faucogney	f o k o ɲ ɥ ɛ	f o . k o . ɲ ɥ ɛ	f o . k o ɲ . ɥ ɛ	low	spurious ɥ (expected fokoɲɛ)	ɲɥ cluster odd
+fr259	sang-froid	s ɑ̃ f ʁ w a	s ɑ̃ . f ʁ w a		high		
+fr260	tapisseries	t a p i s ʁ i	t a . p i s . ʁ i		high		
+fr261	distribuaient	d i s t ʁ i b y ɛ	d i s . t ʁ i . b y . ɛ		high		
+fr262	fouasserie	f u a s ʁ i	f u . a s . ʁ i		medium	u a where glide w expected (fwas)	forced hiatus
+fr263	distraitement	d i s t ʁ ɛ t m ɑ̃	d i s . t ʁ ɛ t . m ɑ̃		high		
+fr264	fonctionnaire	f ɔ̃ k s j o n ɛ ʁ	f ɔ̃ k . s j o . n ɛ ʁ		high		
+fr265	s'obstinant	s ɔ b s t i n ɑ̃	s ɔ b s . t i . n ɑ̃	s ɔ b . s t i . n ɑ̃	medium		bst split point
+fr266	brive-la-gaillarde	b ʁ i v l a ɡ a j a ʁ d	b ʁ i v . l a . ɡ a . j a ʁ d		high		
+fr267	calibre-là	k a l i b ʁ l a	k a . l i b ʁ . l a		high		
+fr268	margny-lès-compiègne	m a ʁ ɲ l ɛ k ɔ̃ p j ɛ ɲ	m a ʁ ɲ . l ɛ . k ɔ̃ . p j ɛ ɲ		medium	missing i in margny (maʁɲi)	ʁɲl cluster forced
+fr269	emporte-moi	ɑ̃ p ɔ ʁ t m w a	ɑ̃ . p ɔ ʁ t . m w a		high		
+fr270	laissera	l ɛ s ʁ a	l ɛ s . ʁ a		high		
+fr271	vanneret	v a n ʁ ɛ	v a n . ʁ ɛ		high		
+fr272	maestricht	m a e s t ʁ i ʃ t	m a . e s . t ʁ i ʃ t	m a . e . s t ʁ i ʃ t	medium	a e hiatus odd for Maastricht (mastʁiʃt)	
+fr273	extravagants	ɛ k s t ʁ a v a ɡ ɑ̃	ɛ k s . t ʁ a . v a . ɡ ɑ̃		high		
+fr274	grand’chose	ɡ ʁ ɑ̃ d k ʃ o z	ɡ ʁ ɑ̃ d k . ʃ o z	ɡ ʁ ɑ̃ d . k ʃ o z	low	spurious d k (grand'chose = ɡʁɑ̃ʃoz)	garbled cluster
+fr275	collectivement	k o l ɛ k t i v m ɑ̃	k o . l ɛ k . t i v . m ɑ̃		high		
+fr276	lorsqu'en	l ɔ ʁ s k ɛ n	l ɔ ʁ s . k ɛ n	l ɔ ʁ . s k ɛ n	medium	ɛn for en (expected ɑ̃)	ʁsk split point
+fr277	n’oublions	o u b l j ɔ̃	o . u . b l j ɔ̃		medium	missing n; o u for ou (expected nubliɔ̃)	forced hiatus; blj cluster
+fr278	illustrée	i l l y s t ʁ e	i l . l y s . t ʁ e		high	geminate l (possible careful speech)	
+fr279	dorangerie	d o ʁ ɑ̃ ʒ ʁ i	d o . ʁ ɑ̃ ʒ . ʁ i		high		
+fr280	effroyable	e f ʁ w a j a b l	e . f ʁ w a . j a b l		high		
+fr281	desbordes-valmore	d ɛ z b ɔ ʁ d v a l m ɔ ʁ	d ɛ z . b ɔ ʁ d . v a l . m ɔ ʁ		medium	s in Desbordes normally silent (debɔʁd)	
+fr282	godefroid	ɡ o d ə f ʁ w a	ɡ o . d ə . f ʁ w a		high		
+fr283	charles-françois-bienvenu	ʃ a ʁ l f ʁ ɑ̃ s w a b i ɛ̃ v ə n y	ʃ a ʁ l . f ʁ ɑ̃ . s w a . b i . ɛ̃ . v ə . n y		high	i where glide j expected (bjɛ̃)	
+fr284	devinez	d ə v i n e	d ə . v i . n e		high		
+fr285	jelenc	ʒ ə l ɛ k	ʒ ə . l ɛ k		high		
+fr286	rassemblements	ʁ a s ɑ̃ b l ə m ɑ̃	ʁ a . s ɑ̃ . b l ə . m ɑ̃		high		
+fr287	détruire	d e t ʁ ɥ i ʁ	d e . t ʁ ɥ i ʁ		high		
+fr288	saint-cast-le-guildo	s ɛ̃ k a s t l ə ɡ i l d o	s ɛ̃ . k a s t . l ə . ɡ i l . d o		high		
+fr289	explicitement	ɛ k s p l i s i t m ɑ̃	ɛ k s . p l i . s i t . m ɑ̃		high		
+fr290	n'aspire	n a s p i ʁ	n a s . p i ʁ		high		
+fr291	saint-sulpice-le-guérétois	s ɛ̃ s y l p i s l ə ɡ e ʁ e t w a	s ɛ̃ . s y l . p i s . l ə . ɡ e . ʁ e . t w a		high		
+fr292	alsace-lorraine	a l s a s l o ʁ ɛ n	a l . s a s . l o . ʁ ɛ n		high		
+fr293	naïvement	n a j v m ɑ̃	n a j v . m ɑ̃		medium	na.iv expected; j and missing i	jv coda forced
+fr294	déboîtés	d e b w t e	d e b w . t e	d e . b w t e	low	missing a after w (debwate)	no vowel for bw
+fr295	tenais	t ə n ɛ	t ə . n ɛ		high		
+fr296	cabriès	k a b ʁ j ɛ s	k a . b ʁ j ɛ s		medium	bʁj usually bʁij (diaeresis)	
+fr297	cent-quatre-vingt-cinq	s ɑ̃ k a t ʁ v ɛ̃ s ɛ̃ k	s ɑ̃ . k a t ʁ . v ɛ̃ . s ɛ̃ k		high		
+fr298	ruisselaient	ʁ ɥ i s l ɛ	ʁ ɥ i s . l ɛ		high		
+fr299	accroissement	a k ʁ w a s m ɑ̃	a . k ʁ w a s . m ɑ̃		high		
+fr300	liechtenstein	l i ʃ t ɛ n ʃ t a j n	l i ʃ . t ɛ n ʃ . t a j n	l i ʃ . t ɛ n . ʃ t a j n	low	German-style pronunciation (ajn, ʃt)	nʃt split unclear

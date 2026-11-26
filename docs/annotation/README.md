@@ -9,6 +9,9 @@ plus 35 ordinary words.
 Files:
 
 - `fr_blind.tsv`: what annotators get. Word, phones, and empty columns.
+- `fr_model_annotation.tsv`, `fr_triage.tsv`: a blind model (Claude) pass
+  used for triage only (transcription / ambiguous / clear); not for
+  annotators and not a substitute for them. See docs/french_methods.md.
 - `fr_key.tsv`: not for annotators. Why each item was sampled, its
   cluster categories, Common Voice token count, and the output of each
   method (rules = maximal_onset with the explicit French rule, pallier,

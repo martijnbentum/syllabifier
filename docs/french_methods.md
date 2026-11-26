@@ -61,3 +61,33 @@ measures distance from the rule, not correctness: the rule method scores
   and inserted `ʔ`. Realized, utterance-level syllabification is a later
   step.
 - `ʔ`, `θ`, `ð` (MAUS French only) are not in the French profile.
+
+## Model triage of the annotation sheet (not human annotation)
+
+One blind agent (Claude) annotated `docs/annotation/fr_blind.tsv` without
+seeing the key, the methods, or this file:
+`docs/annotation/fr_model_annotation.tsv`, grouped in
+`docs/annotation/fr_triage.tsv`. It does not replace native annotators:
+it shares the training data and likely the preferences of the model that
+wrote the explicit rule, so agreement with the rule is partly circular.
+
+| group | items | use |
+| --- | ---: | --- |
+| transcription | 63 | phone string looks wrong; fix or drop before human annotation |
+| ambiguous | 24 | medium/low confidence or alternatives; the set for native speakers |
+| clear | 213 | one acceptable answer |
+
+Transcription problems are mostly MAUS G2P errors on place and foreign
+names (`i` for glide `j` in bief/vienne, spurious `ɥ` after `ɲ` in -igney,
+missing vowels, silent letters pronounced), missing `-t-` liaison and
+elided `s'`/`n'`. The disagreement sample over-selects such words.
+
+Ambiguous items: `b s` + consonant (obstiné, substance), `v l` after
+schwa loss (développe, enveloppe), `d ʒ` / `t s` as affricate or split
+(adjudant, schwartzenberg), enchaînement across a hyphen.
+
+On the 213 clear items (sampled mostly where methods disagree), share
+matching the agent's answer: rules 0.991, counts 0.836, MAUS 0.624,
+pallier 0.531, classifier 0.484. The rules' two misses are compound
+boundaries (`ʃɛf.ljø` chef-lieu, `ʁiŋ.wɑ̃` stiring-wendel): morphology the
+phone-only rule cannot see.
