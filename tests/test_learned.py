@@ -20,7 +20,7 @@ PHONES = ['æ', 'p', 'r', 'ɪ']
 def count_artifact(language='en'):
     return {'language': language, 'profile_version': 1,
         'onsets': {'ɹ': 1000, 'p ɹ': 1, '': 1},
-        'codas': {'p': 1000, 'p ɹ': 1, '': 1}}
+        'codas': {'p': 1000, 'p ɹ': 1, '': 1}, 'onsetless_after_coda': 1}
 
 
 def classifier_artifact(language='en'):
@@ -121,9 +121,10 @@ def test_packaged_models_support_explicit_syllabic_nuclei(
 
 @pytest.mark.parametrize('artifact', [
     {'language': 'en', 'profile_version': 1,
-        'onsets': {'p': -1}, 'codas': {}},
+        'onsets': {'p': -1}, 'codas': {}, 'onsetless_after_coda': 0},
     {'language': 'en', 'profile_version': 1,
-        'onsets': {'p': float('inf')}, 'codas': {}},
+        'onsets': {'p': float('inf')}, 'codas': {},
+        'onsetless_after_coda': 0},
 ])
 def test_invalid_count_weights_are_rejected(artifact):
     with pytest.raises(ConfigurationError):

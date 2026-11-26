@@ -48,7 +48,8 @@ def test_supplied_profile_drives_legality_in_checks():
 
 def test_count_model_avoids_onsets_unseen_in_training():
     counts = {'language': 'en', 'profile_version': 1,
-        'onsets': {'': 1, 'ɹ': 1}, 'codas': {'': 1000, 'p': 1, 'p ɹ': 1}}
+        'onsets': {'': 1, 'ɹ': 1}, 'codas': {'': 1000, 'p': 1, 'p ɹ': 1},
+        'onsetless_after_coda': 1}
     model = CountSyllabifier('en', counts)
     labels = ['æ', 'p', 'ɹ', 'ɪ']
     assert model.score(labels, 1) > model.score(labels, 2)
@@ -59,7 +60,8 @@ def test_count_model_avoids_onsets_unseen_in_training():
     (CountSyllabifier, {'language': 'en', 'profile_version': 1,
         'onsets': {'': 1}}, 'missing codas'),
     (CountSyllabifier, {'language': 'en', 'profile_version': 1,
-        'onsets': {}, 'codas': {'': 1}}, 'non-empty'),
+        'onsets': {}, 'codas': {'': 1}, 'onsetless_after_coda': 0},
+        'non-empty'),
     (ClassifierSyllabifier, {'language': 'en', 'profile_version': 1,
         'weights': {'l1=p': 1.0}}, 'missing intercept'),
     (ClassifierSyllabifier, {'language': 'en', 'profile_version': 1,

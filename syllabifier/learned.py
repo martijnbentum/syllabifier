@@ -145,7 +145,9 @@ class CountSyllabifier(_Syllabifier):
     '''Score boundaries with smoothed onset and coda counts.
 
     Only boundaries whose onset occurs in the count table are considered;
-    unseen onsets are used only when no seen onset is possible.
+    unseen onsets are used only when no seen onset is possible. When no
+    training syllable after a coda lacked an onset (onsetless_after_coda
+    is 0), a consonant cluster is never placed entirely in the coda.
     language                explicit language code
     counts                  artifact dict; omit to load packaged counts
     profile                 LanguageProfile; omit to load the packaged one
@@ -155,14 +157,20 @@ class CountSyllabifier(_Syllabifier):
         self._configure(language, profile)
         if counts is None:
             counts = load_artifact(language, 'counts')
-        _require(counts, ('onsets', 'codas'), 'counts')
+        _require(counts, ('onsets', 'codas', 'onsetless_after_coda'),
+            'counts')
         self._check_artifact(counts)
+        self.onsetless_after_coda = counts['onsetless_after_coda']
         self.onsets = _cluster_table(counts, 'onsets', 'counts')
         self.codas = _cluster_table(counts, 'codas', 'counts')
         if any(not isinstance(n, (int, float)) or not math.isfinite(n)
                 or n < 0 for n in (*self.onsets.values(),
                 *self.codas.values())):
             raise ConfigurationError('counts must be finite and non-negative')
+        if (not isinstance(self.onsetless_after_coda, int)
+                or self.onsetless_after_coda < 0):
+            raise ConfigurationError(
+                'onsetless_after_coda must be a non-negative integer')
         self._onset_total = sum(self.onsets.values())
         self._coda_total = sum(self.codas.values())
 
@@ -179,7 +187,10 @@ class CountSyllabifier(_Syllabifier):
         return ' '.join(labels[start + 1:boundary])
 
     def _boundary(self, labels, left, right):
-        candidates = range(left + 1, right + 1)
+        last = right + 1
+        if right > left + 1 and not self.onsetless_after_coda:
+            last = right
+        candidates = range(left + 1, last)
         seen = [b for b in candidates
             if self.onsets.get(self._onset(labels, b), 0) > 0]
         return max(seen or candidates, key=lambda b: self.score(labels, b))

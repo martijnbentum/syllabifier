@@ -9,20 +9,21 @@
       "dev": 31585,
       "test": 32044
     },
-    "split_method": "md5(primary lemma key) modulo 10; test 0, dev 1",
-    "alternate_pronunciations": "included under primary lemma key",
+    "split_method": "md5(grouping key) modulo 10; test 0, dev 1",
+    "grouping": "primary lemma id; word id when lemma id is missing",
     "normalization": "NFC; DISC g -> ɡ; DISC w -> w; English r/R -> ɹ; German R -> r",
-    "linking_r_policy": "retain DISC R as rhotic phone; optional linking semantics are not generated at inference",
     "deduplication": "identical phones and labels within lemma",
     "classifier": {
       "min_count": 3,
       "c": 1.0,
       "random_state": 0
     },
-    "artifact_policy": "aggregate data; licensed source not included",
+    "artifact_policy": "aggregate data; source records not included",
+    "linking_r_policy": "retain DISC R as rhotic phone; optional linking semantics are not generated at inference",
+    "alternate_pronunciations": "included under primary lemma key",
     "tools": {
       "celex": "0.0.41",
-      "phone-mapper": "0.1.19",
+      "phone-mapper": "0.1.36",
       "scikit-learn": "1.9.1"
     }
   },
@@ -365,5 +366,6 @@
     "ʃ t": 508,
     "ʃ ts t": 2,
     "ʒ": 1
-  }
+  },
+  "onsetless_after_coda": 12459
 }
