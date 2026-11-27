@@ -92,3 +92,51 @@ matching the agent's answer: rules 0.991, counts 0.836, MAUS 0.624,
 pallier 0.531, classifier 0.484. The rules' two misses are compound
 boundaries (`ʃɛf.ljø` chef-lieu, `ʁiŋ.wɑ̃` stiring-wendel): morphology the
 phone-only rule cannot see.
+
+## French Wiktionary (first pass)
+
+Source: kaikki.org wiktextract dump of fr.wiktionary
+(`data/wiktionary/fr-raw-wiktextract-data.jsonl.gz`, 737 MB, sha256
+`33c7b73b…`, CC BY-SA), extracted by `scripts/extract_wiktionary_fr.py`
+to `data/wiktionary/fr_wiktionary.tsv` (word, lemma, pos, ipa; 1,851,369
+rows). Loader: `syllabifier/training/wiktionary.py`; training:
+`python -m syllabifier.training --language fr --source wiktionary`
+(base-word entries only).
+
+Cleaning (first pass; the symbol mapping moves to phone_mapper once its
+French tables are final): phonemic `\…\` only; multiword entries,
+optional sounds `(ə)`, syllables without exactly one vowel and unknown
+symbols (`ʎ`, `h`, nasal `ã ẽ õ`, `ɪ ʊ`, …) excluded; stress and length
+removed; `g r ʀ ɑ` → `ɡ ʁ ʁ a`; tie-bar affricates split.
+
+| | all | base words | inflected forms |
+| --- | ---: | ---: | ---: |
+| accepted rows | 1,662,875 | 266,801 | 1,396,074 |
+| distinct pronunciations | 750,748 | 209,673 | 696,214 |
+| conflicting syllabifications | 1,961 | 446 | 1,002 |
+
+79% of rows are inflected forms, probably generated from the base word;
+they can follow another convention than the base word (développés
+`de.vlɔ.pe`, développer `dɛv.lɔ.pe`). Results below use base words.
+
+Wiktionary's convention is close to Dell (1995): one coda consonant in
+longer clusters (`ɛk.spʁɛ`, `ɔp.sti.ne`), obstruent + liquid + glide kept
+(`ɑ̃.plwa`), `s` + consonant split (`ɛs.pʁi`), sibilant + liquid split;
+but `a.tlɛt` and `dɛv.lɔ.pe`.
+
+Agreement with Wiktionary on held-out base words (21,017, word accuracy):
+
+| method | word | other 2 C | s + C | 3+ C | obstr. + liquid + glide |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `rules` | 0.954 | 0.961 | 0.861 | 0.825 | 0.906 |
+| `pallier` | 0.948 | 0.958 | 0.841 | 0.793 | 0.340 |
+| `maximal_onset` | 0.900 | 0.867 | 0.559 | 0.863 | 0.906 |
+| counts, trained on Wiktionary | 0.931 | 0.951 | 0.663 | 0.882 | 0.774 |
+| classifier, trained on Wiktionary | 0.965 | 0.969 | 0.888 | 0.890 | 0.906 |
+
+Of the hand-written methods, `rules` agrees best; Wiktionary and the rules
+differ mainly on longer clusters (Wiktionary follows Dell's one-consonant
+coda, the speakers in Goslin & Frauenfelder 2001 did not). The
+Wiktionary-trained classifier learns that convention. About 4% of
+obstruent + liquid and 0.4% of single-consonant boundaries disagree with
+every method; not yet inspected (editor variation, compounds).

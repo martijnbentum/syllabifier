@@ -142,3 +142,36 @@ def test_french_default_method_is_rules():
     phones = ['ɑ̃', 'p', 'l', 'w', 'a']
     assert resyllabify_phones(phones, language='fr') == resyllabify_phones(
         phones, language='fr', method='rules')
+
+
+WIKTIONARY_ROWS = [
+    ('word', 'lemma', 'pos', 'ipa'),
+    ('emploi', 'emploi', 'noun', '\\ɑ̃.plwa\\'),
+    ('emplois', 'emploi', 'noun', '\\ɑ̃.plwa\\'),
+    ('exprès', 'exprès', 'adj', '\\ɛk.spʁɛ\\'),
+    ('budget', 'budget', 'noun', '\\byd.ʒɛ\\'),
+    ('pas mal', 'pas mal', 'adv', '\\pɑ mal\\'),
+    ('fenêtre', 'fenêtre', 'noun', '\\f(ə).nɛtʁ\\'),
+    ('grand', 'grand', 'adj', '[ɡʁɑ̃]'),
+    ('athlète', 'athlète', 'noun', '\\a.tlɛt\\'),
+]
+
+
+def test_wiktionary_loader(tmp_path):
+    pytest.importorskip('phone_mapper.lexique')
+    from syllabifier.training.wiktionary import clean, load_examples
+
+    assert clean('\\f(ə).nɛtʁ\\') == (None, 'optional sound')
+    assert clean('[ɡʁɑ̃]') == (None, 'not phonemic (\\...\\)')
+    path = tmp_path / 'fr_wiktionary.tsv'
+    path.write_text('\n'.join('\t'.join(r) for r in WIKTIONARY_ROWS) + '\n',
+        encoding='utf-8')
+    examples, _, audit = load_examples(path)
+    by_phones = {phones: labels for phones, labels, _ in examples}
+    assert by_phones[('ɛ', 'k', 's', 'p', 'ʁ', 'ɛ')] == (0, 1, 0, 0, 0)
+    assert by_phones[('a', 't', 'l', 'ɛ', 't')] == (1, 0, 0, 0)
+    assert audit['excluded'] == {'multiword entry': 1, 'optional sound': 1,
+        'not phonemic (\\...\\)': 1}
+    assert audit['accepted_examples'] == 4
+    lemmas = load_examples(path, subset='lemmas')[2]
+    assert lemmas['accepted_rows'] == 4

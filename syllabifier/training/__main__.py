@@ -13,6 +13,7 @@ from .counts import count_onsets_codas
 from .dataset import (SYLLABIC_COPY_RULE, load_examples, overlap_audit,
     split_examples, syllabic_copies)
 from .lexique import load_examples as load_lexique
+from .wiktionary import load_examples as load_wiktionary
 
 SOURCE_ALIASES = {'en': {'r': 'ɹ'}, 'de': {}, 'fr': {'r': 'ʁ', 'ɑ': 'a'}}
 from .evaluate import evaluate
@@ -90,22 +91,30 @@ def _scores(models, examples):
         for name, model in models.items()}
 
 
-def _load(language, celex_data, lexique_data):
-    '''Load examples from the language's source lexicon.'''
+def _load(language, celex_data, lexique_data, source=None):
+    '''Load examples from the language's source lexicon.
+    source                  fr only: lexique (default) or wiktionary
+                            (base-word entries of the French Wiktionary)
+    '''
+    if language == 'fr' and source == 'wiktionary':
+        return load_wiktionary(subset='lemmas')
     if language == 'fr':
         return load_lexique(lexique_data)
     return load_examples(language, celex_data)
 
 
-def train(language, output, celex_data=None, lexique_data=None):
+def train(language, output, celex_data=None, lexique_data=None,
+        source=None):
     '''Audit, split, train, and evaluate one source language.
     language                en, de, or fr
     output                  explicit output folder for JSON artifacts
     celex_data              optional licensed CELEX root
     lexique_data            optional Lexique383.tsv path
+    source                  fr only: lexique (default) or wiktionary
     '''
     print(f'loading {language} pronunciations', flush=True)
-    examples, inventory, audit = _load(language, celex_data, lexique_data)
+    examples, inventory, audit = _load(language, celex_data, lexique_data,
+        source)
     parts = split_examples(examples)
     train_set, dev, test = parts
     if not all(parts):
@@ -183,8 +192,10 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--celex-data', type=Path)
     parser.add_argument('--lexique-data', type=Path)
+    parser.add_argument('--source', choices=('lexique', 'wiktionary'))
     args = parser.parse_args()
-    train(args.language, args.output, args.celex_data, args.lexique_data)
+    train(args.language, args.output, args.celex_data, args.lexique_data,
+        args.source)
 
 
 if __name__ == '__main__':
