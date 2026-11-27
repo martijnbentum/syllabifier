@@ -1,0 +1,102 @@
+item	word	type	pattern	cv_tokens	expected	rules	pallier	counts	classifier	maus	model_annotation	model_alternatives
+N001	budgétaire	test	affricate or split	49		b y d . ʒ e . t ɛ ʁ	b y d . ʒ e . t ɛ ʁ	b y . d ʒ e . t ɛ ʁ	b y d . ʒ e . t ɛ ʁ	b y . d ʒ e . t ɛ ʁ	b y d . ʒ e . t ɛ ʁ	b y . d ʒ e . t ɛ ʁ
+N002	dernière	control	3 consonants	207	d ɛ ʁ . n j ɛ ʁ	d ɛ ʁ . n j ɛ ʁ	d ɛ ʁ . n j ɛ ʁ	d ɛ ʁ . n j ɛ ʁ	d ɛ ʁ . n j ɛ ʁ	d ɛ . ʁ n j ɛ ʁ	d ɛ ʁ . n j ɛ ʁ	
+N003	substituer	test	bs + consonant (coda size)	18		s y b s . t i . t y . e	s y b . s t i . t y . e	s y b . s t i . t y . e	s y b . s t i . t y . e	s y b s . t i . t y . e	s y b s . t i . t y . e	s y b . s t i . t y . e
+N004	février	control	obstruent + liquid	49	f e . v ʁ i . e	f e . v ʁ i . e	f e . v ʁ i . e	f e . v ʁ i . e	f e . v ʁ i . e	f e . v ʁ i . e	f e . v ʁ i . e	
+N005	bautzen	repeat	affricate or split	3		b o t . s ɛ n	b o t . s ɛ n	b o t . s ɛ n	b o t . s ɛ n	b o . t s ɛ n	b o t . s ɛ n	b o . t s ɛ n
+N006	construisons	test	other	7		k ɔ̃ s . t ʁ ɥ i . z ɔ̃	k ɔ̃ s . t ʁ ɥ i . z ɔ̃	k ɔ̃ s . t ʁ ɥ i . z ɔ̃	k ɔ̃ s . t ʁ ɥ i . z ɔ̃	k ɔ̃ s . t ʁ ɥ i . z ɔ̃	k ɔ̃ s . t ʁ ɥ i . z ɔ̃	k ɔ̃ . s t ʁ ɥ i . z ɔ̃
+N007	exposer	test	ks + consonant (coda size)	6		ɛ k s . p ɔ . z e	ɛ k . s p ɔ . z e	ɛ k . s p ɔ . z e	ɛ k . s p ɔ . z e	ɛ k s . p ɔ . z e	ɛ k s . p ɔ . z e	ɛ k . s p ɔ . z e
+N008	conditions	control	consonant + glide	109	k ɔ̃ . d i . s j ɔ̃	k ɔ̃ . d i . s j ɔ̃	k ɔ̃ . d i . s j ɔ̃	k ɔ̃ . d i . s j ɔ̃	k ɔ̃ . d i . s j ɔ̃	k ɔ̃ . d i . s j ɔ̃	k ɔ̃ . d i . s j ɔ̃	
+N009	budget	test	affricate or split	241		b y d . ʒ ɛ	b y d . ʒ ɛ	b y . d ʒ ɛ	b y d . ʒ ɛ	b y . d ʒ ɛ	b y d . ʒ ɛ	b y . d ʒ ɛ
+N010	certaines	control	other two consonants	133	s ɛ ʁ . t ɛ n	s ɛ ʁ . t ɛ n	s ɛ ʁ . t ɛ n	s ɛ ʁ . t ɛ n	s ɛ ʁ . t ɛ n	s ɛ ʁ . t ɛ n	s ɛ ʁ . t ɛ n	
+N011	sculpteur	test	other	2		s k y l p . t œ ʁ	s k y l . p t œ ʁ	s k y l p . t œ ʁ	s k y l . p t œ ʁ	s k y l p . t œ ʁ	s k y l p . t œ ʁ	s k y l . p t œ ʁ
+N012	exprimer	test	ks + consonant (coda size)	29		ɛ k s . p ʁ i . m e	ɛ k . s p ʁ i . m e	ɛ k . s p ʁ i . m e	ɛ k . s p ʁ i . m e	ɛ k s . p ʁ i . m e	ɛ k s . p ʁ i . m e	ɛ k . s p ʁ i . m e
+N013	bellerive-sur-allier	test	linking across a hyphen	37		b ɛ l . ʁ i v . s y . ʁ a . l i . e	b ɛ l . ʁ i v . s y . ʁ a . l i . e	b ɛ l . ʁ i v . s y . ʁ a . l i . e	b ɛ l . ʁ i v . s y . ʁ a . l i . e	b ɛ l . ʁ i . v s y . ʁ a . l i . e	b ɛ l . ʁ i v . s y . ʁ a . l i . e	b ɛ l . ʁ i v . s y ʁ . a . l i . e
+N014	supérieure	test	ʁ + glide	7		s y . p ɛ . ʁ j œ ʁ	s y . p ɛ . ʁ j œ ʁ	s y . p ɛ . ʁ j œ ʁ	s y . p ɛ . ʁ j œ ʁ	s y . p ɛ . ʁ j œ ʁ	s y . p ɛ . ʁ j œ ʁ	s y . p ɛ ʁ . j œ ʁ
+N015	violents	control	hiatus	14	v i . o . l ɑ̃	v i . o . l ɑ̃	v i . o . l ɑ̃	v i . o . l ɑ̃	v i . o . l ɑ̃	v i . o . l ɑ̃	v i . o . l ɑ̃	
+N016	état	control	single consonant	495	e . t a	e . t a	e . t a	e . t a	e . t a	e . t a	e . t a	
+N017	étoufferais	test	t ʁ / f ʁ after schwa loss	3		e . t u . f ʁ ɛ	e . t u . f ʁ ɛ	e . t u . f ʁ ɛ	e . t u . f ʁ ɛ	e . t u . f ʁ ɛ	e . t u . f ʁ ɛ	e . t u f . ʁ ɛ
+N018	abdeslam	test	sibilant + liquid	3		a b . d ə s . l a m	a b . d ə . s l a m	a b . d ə s . l a m	a b . d ə . s l a m	a b . d ə . s l a m	a b . d ə s . l a m	a b . d ə . s l a m
+N019	sortir	control	other two consonants	143	s ɔ ʁ . t i ʁ	s ɔ ʁ . t i ʁ	s ɔ ʁ . t i ʁ	s ɔ ʁ . t i ʁ	s ɔ ʁ . t i ʁ	s ɔ ʁ . t i ʁ	s ɔ ʁ . t i ʁ	
+N020	expressions	test	ks + consonant (coda size)	14		ɛ k s . p ʁ ɛ . s j ɔ̃	ɛ k . s p ʁ ɛ . s j ɔ̃	ɛ k . s p ʁ ɛ . s j ɔ̃	ɛ k . s p ʁ ɛ . s j ɔ̃	ɛ k s . p ʁ ɛ . s j ɔ̃	ɛ k s . p ʁ ɛ . s j ɔ̃	ɛ k . s p ʁ ɛ . s j ɔ̃
+N021	bouffera	test	t ʁ / f ʁ after schwa loss	4		b u . f ʁ a	b u . f ʁ a	b u . f ʁ a	b u . f ʁ a	b u . f ʁ a	b u f . ʁ a	b u . f ʁ a
+N022	préexistante	test	k t, g z	4		p ʁ e . ɛ ɡ . z i s . t ɑ̃ t	p ʁ e . ɛ ɡ . z i s . t ɑ̃ t	p ʁ e . ɛ ɡ . z i s . t ɑ̃ t	p ʁ e . ɛ ɡ . z i s . t ɑ̃ t	p ʁ e . ɛ . ɡ z i s . t ɑ̃ t	p ʁ e . ɛ ɡ . z i s . t ɑ̃ t	p ʁ e . ɛ . ɡ z i s . t ɑ̃ t
+N023	guerrière	test	ʁ + glide	3		ɡ ɛ . ʁ j ɛ ʁ	ɡ ɛ . ʁ j ɛ ʁ	ɡ ɛ . ʁ j ɛ ʁ	ɡ ɛ . ʁ j ɛ ʁ	ɡ ɛ . ʁ j ɛ ʁ	ɡ ɛ . ʁ j ɛ ʁ	ɡ ɛ ʁ . j ɛ ʁ
+N024	capesterre-belle-eau	test	linking across a hyphen	28		k a . p ɛ s . t ɛ ʁ . b ɛ . l o	k a . p ɛ s . t ɛ ʁ . b ɛ . l o	k a . p ɛ s . t ɛ ʁ . b ɛ . l o	k a . p ɛ s . t ɛ ʁ . b ɛ . l o	k a . p ɛ s . t ɛ ʁ . b ɛ . l o	k a . p ɛ s . t ɛ ʁ . b ɛ . l o	k a . p ɛ s . t ɛ ʁ . b ɛ l . o
+N025	agréable	control	obstruent + liquid	74	a . ɡ ʁ e . a b l	a . ɡ ʁ e . a b l	a . ɡ ʁ e . a b l	a . ɡ ʁ e . a b l	a . ɡ ʁ e . a b l	a . ɡ ʁ e . a b l	a . ɡ ʁ e . a b l	
+N026	batterie	test	t ʁ / f ʁ after schwa loss	13		b a . t ʁ i	b a . t ʁ i	b a . t ʁ i	b a . t ʁ i	b a . t ʁ i	b a . t ʁ i	b a t . ʁ i
+N027	première	control	consonant + glide	322	p ʁ ə . m j ɛ ʁ	p ʁ ə . m j ɛ ʁ	p ʁ ə . m j ɛ ʁ	p ʁ ə . m j ɛ ʁ	p ʁ ə . m j ɛ ʁ	p ʁ ə . m j ɛ ʁ	p ʁ ə . m j ɛ ʁ	
+N028	chouans	test	other	20		ʃ u . ɑ̃	ʃ u . ɑ̃	ʃ u . ɑ̃	ʃ u . ɑ̃	ʃ u . ɑ̃	ʃ u . ɑ̃	
+N029	exploitation	test	ks + consonant (coda size)	28		ɛ k s . p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃	ɛ k s . p l w a . t a . s j ɔ̃	ɛ k s . p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃
+N030	appelait	test	p l after schwa loss	27		a . p l ɛ	a . p l ɛ	a . p l ɛ	a . p l ɛ	a . p l ɛ	a . p l ɛ	a p . l ɛ
+N031	secrétaire	control	obstruent + liquid	174	s ə . k ʁ e . t ɛ ʁ	s ə . k ʁ e . t ɛ ʁ	s ə . k ʁ e . t ɛ ʁ	s ə . k ʁ e . t ɛ ʁ	s ə . k ʁ e . t ɛ ʁ	s ə . k ʁ e . t ɛ ʁ	s ə . k ʁ e . t ɛ ʁ	
+N032	corbeil-essonnes	test	linking across a hyphen	11		k ɔ ʁ . b ɛ . j e . s ɔ n	k ɔ ʁ . b ɛ . j e . s ɔ n	k ɔ ʁ . b ɛ . j e . s ɔ n	k ɔ ʁ . b ɛ . j e . s ɔ n	k ɔ ʁ . b ɛ . j e . s ɔ n	k ɔ ʁ . b ɛ . j e . s ɔ n	k ɔ ʁ . b ɛ j . e . s ɔ n
+N033	enveloppes	test	v l after schwa loss	8		ɑ̃ . v l ɔ p	ɑ̃ . v l ɔ p	ɑ̃ v . l ɔ p	ɑ̃ . v l ɔ p	ɑ̃ . v l ɔ p	ɑ̃ v . l ɔ p	ɑ̃ . v l ɔ p
+N034	installés	test	other	9		ɛ̃ s . t a . l e	ɛ̃ s . t a . l e	ɛ̃ s . t a . l e	ɛ̃ s . t a . l e	ɛ̃ s . t a . l e	ɛ̃ s . t a . l e	ɛ̃ . s t a . l e
+N035	obstruction	test	bs + consonant (coda size)	1		ɔ b s . t ʁ y k . s j ɔ̃	ɔ b . s t ʁ y k . s j ɔ̃	ɔ b . s t ʁ y k . s j ɔ̃	ɔ b . s t ʁ y k . s j ɔ̃	ɔ b s . t ʁ y . k s j ɔ̃	ɔ b s . t ʁ y k . s j ɔ̃	ɔ b . s t ʁ y k . s j ɔ̃
+N036	athlète	test	t l	4		a t . l ɛ t	a t . l ɛ t	a t . l ɛ t	a t . l ɛ t	a . t l ɛ t	a t . l ɛ t	a . t l ɛ t
+N037	expérience	test	ks + consonant (coda size)	52		ɛ k s . p e . ʁ i . ɑ̃ s	ɛ k . s p e . ʁ i . ɑ̃ s	ɛ k . s p e . ʁ i . ɑ̃ s	ɛ k . s p e . ʁ i . ɑ̃ s	ɛ k s . p e . ʁ i . ɑ̃ s	ɛ k s . p e . ʁ i . ɑ̃ s	ɛ k . s p e . ʁ i . ɑ̃ s
+N038	intérieure	test	ʁ + glide	6		ɛ̃ . t ɛ . ʁ j œ ʁ	ɛ̃ . t ɛ . ʁ j œ ʁ	ɛ̃ . t ɛ . ʁ j œ ʁ	ɛ̃ . t ɛ . ʁ j œ ʁ	ɛ̃ . t ɛ . ʁ j œ ʁ	ɛ̃ . t ɛ . ʁ j œ ʁ	ɛ̃ . t ɛ ʁ . j œ ʁ
+N039	exilée	test	k t, g z	3		ɛ ɡ . z i . l e	ɛ ɡ . z i . l e	ɛ ɡ . z i . l e	ɛ ɡ . z i . l e	ɛ . ɡ z i . l e	ɛ ɡ . z i . l e	ɛ . ɡ z i . l e
+N040	extrême	test	ks + consonant (coda size)	44		ɛ k s . t ʁ ɛ m	ɛ k . s t ʁ ɛ m	ɛ k . s t ʁ ɛ m	ɛ k . s t ʁ ɛ m	ɛ k s . t ʁ ɛ m	ɛ k s . t ʁ ɛ m	ɛ k . s t ʁ ɛ m
+N041	contre-vérités	test	cluster across a compound boundary	3		k ɔ̃ t ʁ . v e . ʁ i . t e	k ɔ̃ t . ʁ v e . ʁ i . t e	k ɔ̃ t ʁ . v e . ʁ i . t e	k ɔ̃ . t ʁ v e . ʁ i . t e	k ɔ̃ t ʁ . v e . ʁ i . t e	k ɔ̃ t ʁ . v e . ʁ i . t e	
+N042	excursion	test	ks + consonant (coda size)	6		ɛ k s . k y ʁ . s j ɔ̃	ɛ k . s k y ʁ . s j ɔ̃	ɛ k s . k y ʁ . s j ɔ̃	ɛ k . s k y ʁ . s j ɔ̃	ɛ k s . k y ʁ . s j ɔ̃	ɛ k s . k y ʁ . s j ɔ̃	ɛ k . s k y ʁ . s j ɔ̃
+N043	supprimer	control	obstruent + liquid	158	s y . p ʁ i . m e	s y . p ʁ i . m e	s y . p ʁ i . m e	s y . p ʁ i . m e	s y . p ʁ i . m e	s y . p ʁ i . m e	s y . p ʁ i . m e	
+N044	ouvrir	test	v ʁ	123		u . v ʁ i ʁ	u . v ʁ i ʁ	u . v ʁ i ʁ	u . v ʁ i ʁ	u . v ʁ i ʁ	u . v ʁ i ʁ	
+N045	quelques	control	other two consonants	666	k ɛ l . k ə	k ɛ l . k ə	k ɛ l . k ə	k ɛ l . k ə	k ɛ l . k ə	k ɛ l . k ə	k ɛ l . k ə	
+N046	expliquer	test	ks + consonant (coda size)	40		ɛ k s . p l i . k e	ɛ k . s p l i . k e	ɛ k . s p l i . k e	ɛ k . s p l i . k e	ɛ k s . p l i . k e	ɛ k s . p l i . k e	ɛ k . s p l i . k e
+N047	mamoudzou	test	affricate or split	20		m a . m u d . z u	m a . m u d . z u	m a . m u d . z u	m a . m u d . z u	m a . m u . d z u	m a . m u d . z u	m a . m u . d z u
+N048	messieurs	control	consonant + glide	105	m e . s j ø	m e . s j ø	m e . s j ø	m e . s j ø	m e . s j ø	m e . s j ø	m e . s j ø	
+N049	électrique	control	3 consonants	33	e . l ɛ k . t ʁ i k	e . l ɛ k . t ʁ i k	e . l ɛ k . t ʁ i k	e . l ɛ k . t ʁ i k	e . l ɛ k . t ʁ i k	e . l ɛ k . t ʁ i k	e . l ɛ k . t ʁ i k	
+N050	également	control	other two consonants	476	e . ɡ a l . m ɑ̃	e . ɡ a l . m ɑ̃	e . ɡ a l . m ɑ̃	e . ɡ a l . m ɑ̃	e . ɡ a l . m ɑ̃	e . ɡ a l . m ɑ̃	e . ɡ a l . m ɑ̃	
+N051	développé	test	v l after schwa loss	11		d e . v l o . p e	d e . v l o . p e	d e v . l o . p e	d e . v l o . p e	d e . v l o . p e	d e v . l o . p e	d e . v l o . p e
+N052	ouvrage	test	v ʁ	29		u . v ʁ a ʒ	u . v ʁ a ʒ	u . v ʁ a ʒ	u . v ʁ a ʒ	u . v ʁ a ʒ	u . v ʁ a ʒ	
+N053	avril	test	v ʁ	65		a . v ʁ i l	a . v ʁ i l	a . v ʁ i l	a . v ʁ i l	a . v ʁ i l	a . v ʁ i l	
+N054	mètre-carré	test	cluster across a compound boundary	6		m ɛ t ʁ . k a . ʁ e	m ɛ t . ʁ k a . ʁ e	m ɛ t ʁ . k a . ʁ e	m ɛ t . ʁ k a . ʁ e	m ɛ t ʁ . k a . ʁ e	m ɛ t ʁ . k a . ʁ e	
+N055	adjoints	test	affricate or split	1		a d . ʒ w ɛ̃	a d . ʒ w ɛ̃	a d . ʒ w ɛ̃	a d . ʒ w ɛ̃	a . d ʒ w ɛ̃	a d . ʒ w ɛ̃	a . d ʒ w ɛ̃
+N056	triangle	control	hiatus	6	t ʁ i . ɑ̃ ɡ l	t ʁ i . ɑ̃ ɡ l	t ʁ i . ɑ̃ ɡ l	t ʁ i . ɑ̃ ɡ l	t ʁ i . ɑ̃ ɡ l	t ʁ i . ɑ̃ ɡ l	t ʁ i . ɑ̃ ɡ l	
+N057	coffre-fort	test	cluster across a compound boundary	4		k ɔ f ʁ . f ɔ ʁ	k ɔ f . ʁ f ɔ ʁ	k ɔ f ʁ . f ɔ ʁ	k ɔ f . ʁ f ɔ ʁ	k ɔ f ʁ . f ɔ ʁ	k ɔ f ʁ . f ɔ ʁ	
+N058	victorieux	test	k t, g z	20		v i k . t o . ʁ i . ø	v i k . t o . ʁ i . ø	v i k . t o . ʁ i . ø	v i k . t o . ʁ i . ø	v i k . t o . ʁ i . ø	v i k . t o . ʁ i . ø	
+N059	perrier	test	ʁ + glide	10		p ɛ . ʁ j e	p ɛ . ʁ j e	p ɛ . ʁ j e	p ɛ . ʁ j e	p ɛ . ʁ j e	p ɛ . ʁ j e	p ɛ ʁ . j e
+N060	excuses	test	ks + consonant (coda size)	7		ɛ k s . k y z	ɛ k . s k y z	ɛ k s . k y z	ɛ k . s k y z	ɛ k s . k y z	ɛ k s . k y z	ɛ k . s k y z
+N061	surprenant	control	3 consonants	16	s y ʁ . p ʁ ə . n ɑ̃	s y ʁ . p ʁ ə . n ɑ̃	s y ʁ . p ʁ ə . n ɑ̃	s y ʁ . p ʁ ə . n ɑ̃	s y ʁ . p ʁ ə . n ɑ̃	s y ʁ . p ʁ ə . n ɑ̃	s y ʁ . p ʁ ə . n ɑ̃	
+N062	amendements	control	other two consonants	935	a . m ɑ̃ d . m ɑ̃	a . m ɑ̃ d . m ɑ̃	a . m ɑ̃ d . m ɑ̃	a . m ɑ̃ d . m ɑ̃	a . m ɑ̃ d . m ɑ̃	a . m ɑ̃ . d m ɑ̃	a . m ɑ̃ d . m ɑ̃	
+N063	abstraite	test	bs + consonant (coda size)	3		a b s . t ʁ ɛ t	a b . s t ʁ ɛ t	a b . s t ʁ ɛ t	a b . s t ʁ ɛ t	a b s . t ʁ ɛ t	a b s . t ʁ ɛ t	a b . s t ʁ ɛ t
+N064	bethléem	test	t l	2		b ɛ t . l e . ɛ m	b ɛ t . l e . ɛ m	b ɛ t . l e . ɛ m	b ɛ t . l e . ɛ m	b ɛ . t l e . ɛ m	b ɛ t . l e . ɛ m	b ɛ . t l e . ɛ m
+N065	vif-argent	test	linking across a hyphen	4		v i . f a ʁ . ʒ ɑ̃	v i . f a ʁ . ʒ ɑ̃	v i . f a ʁ . ʒ ɑ̃	v i . f a ʁ . ʒ ɑ̃	v i . f a ʁ . ʒ ɑ̃	v i . f a ʁ . ʒ ɑ̃	v i f . a ʁ . ʒ ɑ̃
+N066	quatre-vingt	test	cluster across a compound boundary	78		k a t ʁ . v ɛ̃	k a t . ʁ v ɛ̃	k a t ʁ . v ɛ̃	k a . t ʁ v ɛ̃	k a t ʁ . v ɛ̃	k a t ʁ . v ɛ̃	
+N067	bautzen	test	affricate or split	3		b o t . s ɛ n	b o t . s ɛ n	b o t . s ɛ n	b o t . s ɛ n	b o . t s ɛ n	b o t . s ɛ n	b o . t s ɛ n
+N068	perspicace	test	liquid + s + consonant	10		p ɛ ʁ s . p i . k a s	p ɛ ʁ . s p i . k a s	p ɛ ʁ . s p i . k a s	p ɛ ʁ . s p i . k a s	p ɛ ʁ s . p i . k a s	p ɛ ʁ s . p i . k a s	p ɛ ʁ . s p i . k a s
+N069	soupçonneux	test	p s	20		s u p . s o . n ø	s u p . s o . n ø	s u p . s o . n ø	s u p . s o . n ø	s u . p s o . n ø		
+N070	meuble-placard	test	cluster across a compound boundary	4		m ø b l . p l a . k a ʁ	m ø b . l p l a . k a ʁ	m ø b l . p l a . k a ʁ	m ø . b l p l a . k a ʁ	m ø b l . p l a . k a ʁ	m ø b l . p l a . k a ʁ	
+N071	appela	test	p l after schwa loss	22		a . p l a	a . p l a	a . p l a	a . p l a	a . p l a	a . p l a	a p . l a
+N072	soupçons	repeat	p s	11		s u p . s ɔ̃	s u p . s ɔ̃	s u p . s ɔ̃	s u p . s ɔ̃	s u . p s ɔ̃	s u p . s ɔ̃	
+N073	laisser	control	single consonant	121	l ɛ . s e	l ɛ . s e	l ɛ . s e	l ɛ . s e	l ɛ . s e	l ɛ . s e	l ɛ . s e	
+N074	extraordinaire	test	ks + consonant (coda size)	48		ɛ k s . t ʁ a . ɔ ʁ . d i . n ɛ ʁ	ɛ k . s t ʁ a . ɔ ʁ . d i . n ɛ ʁ	ɛ k . s t ʁ a . ɔ ʁ . d i . n ɛ ʁ	ɛ k . s t ʁ a . ɔ ʁ . d i . n ɛ ʁ	ɛ k s . t ʁ a . ɔ ʁ . d i . n ɛ ʁ	ɛ k s . t ʁ a . ɔ ʁ . d i . n ɛ ʁ	ɛ k . s t ʁ a . ɔ ʁ . d i . n ɛ ʁ
+N075	spindler	test	d l	3		s p ɛ̃ d . l ə	s p ɛ̃ d . l ə	s p ɛ̃ d . l ə	s p ɛ̃ d . l ə	s p ɛ̃ . d l ə	s p ɛ̃ d . l ə	s p ɛ̃ . d l ə
+N076	exclusive	test	ks + consonant (coda size)	4		ɛ k s . k l y . z i v	ɛ k . s k l y . z i v	ɛ k . s k l y . z i v	ɛ k . s k l y . z i v	ɛ k s . k l y . z i v	ɛ k s . k l y . z i v	ɛ k . s k l y . z i v
+N077	tchécoslovaquie	test	sibilant + liquid	1		t ʃ e . k o s . l o . v a . k i	t ʃ e . k o . s l o . v a . k i	t ʃ e . k o s . l o . v a . k i	t ʃ e . k o . s l o . v a . k i	t ʃ e . k o . s l o . v a . k i	t ʃ e . k o s . l o . v a . k i	t ʃ e . k o . s l o . v a . k i
+N078	rappeler	test	p l after schwa loss	118		ʁ a . p l e	ʁ a . p l e	ʁ a . p l e	ʁ a . p l e	ʁ a . p l e	ʁ a . p l e	ʁ a p . l e
+N079	partie	control	other two consonants	248	p a ʁ . t i	p a ʁ . t i	p a ʁ . t i	p a ʁ . t i	p a ʁ . t i	p a ʁ . t i	p a ʁ . t i	
+N080	adjoints	repeat	affricate or split	1		a d . ʒ w ɛ̃	a d . ʒ w ɛ̃	a d . ʒ w ɛ̃	a d . ʒ w ɛ̃	a . d ʒ w ɛ̃	a d . ʒ w ɛ̃	a . d ʒ w ɛ̃
+N081	exclamer	test	ks + consonant (coda size)	3		ɛ k s . k l a . m e	ɛ k . s k l a . m e	ɛ k . s k l a . m e	ɛ k . s k l a . m e	ɛ k s . k l a . m e	ɛ k s . k l a . m e	ɛ k . s k l a . m e
+N082	développe	test	v l after schwa loss	4		d e . v l ɔ p	d e . v l ɔ p	d e v . l ɔ p	d e . v l ɔ p	d e . v l ɔ p	d e v . l ɔ p	d e . v l ɔ p
+N083	souhaiterais	control	hiatus	27	s u . ɛ . t ə . ʁ ɛ	s u . ɛ . t ə . ʁ ɛ	s u . ɛ . t ə . ʁ ɛ	s u . ɛ . t ə . ʁ ɛ	s u . ɛ . t ə . ʁ ɛ	s u . ɛ . t ə . ʁ ɛ	s u . ɛ . t ə . ʁ ɛ	
+N084	tamagotchi	test	affricate or split	3		t a . m a . ɡ o t . ʃ i	t a . m a . ɡ o t . ʃ i	t a . m a . ɡ o t . ʃ i	t a . m a . ɡ o t . ʃ i	t a . m a . ɡ o . t ʃ i	t a . m a . ɡ o . t ʃ i	t a . m a . ɡ o t . ʃ i
+N085	mixture	repeat	ks + consonant (coda size)	4		m i k s . t y ʁ	m i k . s t y ʁ	m i k . s t y ʁ	m i k . s t y ʁ	m i k s . t y ʁ	m i k s . t y ʁ	m i k . s t y ʁ
+N086	obstination	test	bs + consonant (coda size)	9		ɔ b s . t i . n a . s j ɔ̃	ɔ b . s t i . n a . s j ɔ̃	ɔ b . s t i . n a . s j ɔ̃	ɔ b . s t i . n a . s j ɔ̃	ɔ b s . t i . n a . s j ɔ̃	ɔ b s . t i . n a . s j ɔ̃	ɔ b . s t i . n a . s j ɔ̃
+N087	soupçons	test	p s	11		s u p . s ɔ̃	s u p . s ɔ̃	s u p . s ɔ̃	s u p . s ɔ̃	s u . p s ɔ̃	s u p . s ɔ̃	
+N088	obscur	test	bs + consonant (coda size)	10		ɔ b s . k y ʁ	ɔ b . s k y ʁ	ɔ b . s k y ʁ	ɔ b . s k y ʁ	ɔ b s . k y ʁ	ɔ b s . k y ʁ	ɔ b . s k y ʁ
+N089	superstitieux	test	liquid + s + consonant	6		s y . p ɛ ʁ s . t i . s i . ø	s y . p ɛ ʁ . s t i . s i . ø	s y . p ɛ ʁ . s t i . s i . ø	s y . p ɛ ʁ . s t i . s i . ø	s y . p ɛ ʁ s . t i . s i . ø	s y . p ɛ ʁ s . t i . s i . ø	s y . p ɛ ʁ . s t i . s i . ø
+N090	pizza	test	affricate or split	10		p i d . z a	p i d . z a	p i d . z a	p i d . z a	p i . d z a	p i d . z a	p i . d z a
+N091	obscurité	test	bs + consonant (coda size)	22		ɔ b s . k y . ʁ i . t e	ɔ b . s k y . ʁ i . t e	ɔ b . s k y . ʁ i . t e	ɔ b . s k y . ʁ i . t e	ɔ b s . k y . ʁ i . t e	ɔ b s . k y . ʁ i . t e	ɔ b . s k y . ʁ i . t e
+N092	combat	control	single consonant	63	k ɔ̃ . b a	k ɔ̃ . b a	k ɔ̃ . b a	k ɔ̃ . b a	k ɔ̃ . b a	k ɔ̃ . b a	k ɔ̃ . b a	
+N093	explicite	test	ks + consonant (coda size)	13		ɛ k s . p l i . s i t	ɛ k . s p l i . s i t	ɛ k . s p l i . s i t	ɛ k . s p l i . s i t	ɛ k s . p l i . s i t	ɛ k s . p l i . s i t	ɛ k . s p l i . s i t
+N094	betteraves	test	t ʁ / f ʁ after schwa loss	10		b ɛ . t ʁ a v	b ɛ . t ʁ a v	b ɛ . t ʁ a v	b ɛ . t ʁ a v	b ɛ . t ʁ a v	b ɛ t . ʁ a v	b ɛ . t ʁ a v
+N095	extérieure	test	ks + consonant (coda size)	6		ɛ k s . t ɛ . ʁ j œ ʁ	ɛ k . s t ɛ . ʁ j œ ʁ	ɛ k . s t ɛ . ʁ j œ ʁ	ɛ k . s t ɛ . ʁ j œ ʁ	ɛ k s . t ɛ . ʁ j œ ʁ	ɛ k s . t ɛ . ʁ j œ ʁ	ɛ k . s t ɛ . ʁ j œ ʁ
+N096	actualité	test	k t, g z	4		a k . t y . a . l i . t e	a k . t y . a . l i . t e	a k . t y . a . l i . t e	a k . t y . a . l i . t e	a k . t y . a . l i . t e	a k . t y . a . l i . t e	
+N097	exploitation	repeat	ks + consonant (coda size)	28		ɛ k s . p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃	ɛ k s . p l w a . t a . s j ɔ̃	ɛ k s . p l w a . t a . s j ɔ̃	ɛ k . s p l w a . t a . s j ɔ̃
+N098	durée	control	single consonant	52	d y . ʁ e	d y . ʁ e	d y . ʁ e	d y . ʁ e	d y . ʁ e	d y . ʁ e	d y . ʁ e	
+N099	mixture	test	ks + consonant (coda size)	4		m i k s . t y ʁ	m i k . s t y ʁ	m i k . s t y ʁ	m i k . s t y ʁ	m i k s . t y ʁ	m i k s . t y ʁ	m i k . s t y ʁ
+N100	allant	control	single consonant	36	a . l ɑ̃	a . l ɑ̃	a . l ɑ̃	a . l ɑ̃	a . l ɑ̃	a . l ɑ̃	a . l ɑ̃	
+N101	reprit	control	obstruent + liquid	109	ʁ ə . p ʁ i	ʁ ə . p ʁ i	ʁ ə . p ʁ i	ʁ ə . p ʁ i	ʁ ə . p ʁ i	ʁ ə . p ʁ i	ʁ ə . p ʁ i	
