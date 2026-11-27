@@ -6,9 +6,10 @@ lists**, with explicit language and method selection.
 This is a local first version. English and German have CELEX-derived profiles
 and trained count/classifier models. French has an explicit onset rule and
 Pallier's Lexique rules, both under evaluation (see
-[French methods](docs/french_methods.md)). Italian and Spanish have
-experimental maximal-onset profiles, with no corpus training or held-out
-accuracy claim yet. Dutch remains in the separate `dutch_syllabifier` package
+[French methods](docs/french_methods.md)). Italian has an explicit onset rule
+checked against PhonItalia (see [Italian references](docs/italian_rule_references.md)).
+Spanish has an experimental maximal-onset profile, with no corpus training or
+held-out accuracy claim yet. Dutch remains in the separate `dutch_syllabifier` package
 until its compatibility migration.
 
 | Language | Code | Maximal onset | Counts / classifier |

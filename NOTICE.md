@@ -29,6 +29,6 @@ rule; its legal_onsets and codas are derived from PhonItalia 1.10
 (Goslin, Galluzzi & Romani 2014, Behavior Research Methods 46, 872-886),
 as distributed in phonItaliaR (Stefano Coretta) under CC BY 4.0.
 
-The Spanish profile is an experimental authored rule table. Their
-source references and convention choices are in docs/romance_profiles.md.
-PhonItalia and EsPal datasets have not been imported in this version.
+The Spanish profile is an experimental authored rule table. Its source
+references and convention choices are in docs/romance_profiles.md. The
+EsPal dataset has not been imported in this version.
