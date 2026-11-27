@@ -31,7 +31,7 @@ used (`Result.method`).
 | English | `classifier` | 0.973 word accuracy on held-out CELEX words (counts 0.941, rules 0.904) | [CELEX audit](docs/celex_audit.md), [scores](docs/celex_evaluation.json) |
 | German | `classifier` | 0.977 (counts 0.817, rules 0.726) | as above |
 | French | `rules` | matches speaker experiments (Goslin & Frauenfelder 2001, Goslin & Floccia 2007) and the theory (Dell 1995, Laporte); best shipped method on French Wiktionary (0.954; Pallier 0.948) | [French methods](docs/french_methods.md), [references](docs/french_rule_references.md) |
-| Italian | `rules` | explicit onset rule (`pas.ta`, `in.stra.da.re`, `a.tlɛ.ta`, `pat.to`): 0.994 word accuracy on held-out PhonItalia words (previous table 0.866); `classifier` (0.996) and `counts` (0.951) are shipped as options; the default stays the transparent rule, the gap being mostly PhonItalia's prefix splits | [PhonItalia audit](docs/phonitalia_audit.md), [references](docs/italian_rule_references.md) |
+| Italian | `rules` | explicit onset rule (`pas.ta`, `in.stra.da.re`, `a.tlɛ.ta`, `pat.to`): 0.994 word accuracy on held-out PhonItalia words (previous table 0.866); `classifier` (0.996) and `counts` (0.951) are shipped as options; the default stays the transparent rule, the gap being mostly PhonItalia's prefix splits | [Italian methods](docs/italian_methods.md), [PhonItalia audit](docs/phonitalia_audit.md), [references](docs/italian_rule_references.md) |
 | Spanish | `rules` | only method available; experimental, not evaluated | [Romance profiles](docs/romance_profiles.md) |
 
 Scores are agreement with one source's syllabification conventions (CELEX,

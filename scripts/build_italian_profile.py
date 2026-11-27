@@ -43,6 +43,9 @@ GLIDES = ('j', 'w')
 NOT_ONSETS = set()
 MAX_CODA = 1
 TIED = {'tʃ': 't͡ʃ', 'dʒ': 'd͡ʒ', 'ts': 't͡s', 'dz': 'd͡z'}
+# [z] is a largely predictable variant of /s/; PhonItalia writes s for
+# both, MAUS (Common Voice) writes z. Convention.
+ALIASES = {'z': 's'}
 MIN_TYPES = 3
 
 
@@ -61,9 +64,11 @@ def inventory(data, examples):
     consonants = {TIED.get(c, c) for c in data['consonants']}
     consonants |= {p for phones, _, _ in examples for p in phones
         if p not in data['nuclei']}
+    consonants -= set(ALIASES)
     aliases = {k: v for k, v in data.get('aliases', {}).items()
         if v not in TIED and k not in TIED.values()}
     aliases.update(TIED)
+    aliases.update(ALIASES)
     return sorted(consonants), aliases
 
 
@@ -128,7 +133,15 @@ def metadata(old, audit):
             'is decided as t and marked ambisyllabic (shared by both '
             'syllables; experimental, needs review in practice)',
         'coverage': [line for line in old.get('coverage', [])
-            if 'sC' not in line and 'single tokens' not in line] + [
+            if 'sC' not in line and 'single tokens' not in line
+            and 'Both s and z' not in line and 'z is an alias' not in line
+            and 'Affricates are' not in line and 's + consonant' not in line
+            and 'Doubled consonant' not in line] + [
+            'Geminates: doubled tokens (t t) are split between them; a long '
+            'consonant (tː, as in Common Voice) is decided as t and marked '
+            'ambisyllabic (experimental, needs review).',
+            'z is an alias of s (a largely predictable variant of /s/; '
+            'PhonItalia writes s, MAUS z); caller phones are unchanged.',
             'Affricates are single tokens with tie bars (t͡ʃ); untied '
             'spellings are aliases. Explicit falling diphthong tokens carry a '
             'non-syllabic diacritic.',

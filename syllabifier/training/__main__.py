@@ -18,7 +18,7 @@ from .wiktionary import load_examples as load_wiktionary
 
 SOURCE_ALIASES = {'en': {'r': 'ɹ'}, 'de': {}, 'fr': {'r': 'ʁ', 'ɑ': 'a'},
     'it': {'tʃ': 't͡ʃ', 'dʒ': 'd͡ʒ', 'ts': 't͡s', 'dz': 'd͡z', 'i̯': 'j',
-        'u̯': 'w'}}
+        'u̯': 'w', 'z': 's'}}
 from .evaluate import evaluate
 
 

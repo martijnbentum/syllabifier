@@ -38,7 +38,6 @@
     "t͡ʃ",
     "v",
     "w",
-    "z",
     "ɡ",
     "ɲ",
     "ʃ",
@@ -51,7 +50,8 @@
     "tʃ": "t͡ʃ",
     "dʒ": "d͡ʒ",
     "ts": "t͡s",
-    "dz": "d͡z"
+    "dz": "d͡z",
+    "z": "s"
   },
   "onsets": [
     [
@@ -433,17 +433,6 @@
       "w"
     ],
     [
-      "z"
-    ],
-    [
-      "z",
-      "j"
-    ],
-    [
-      "z",
-      "w"
-    ],
-    [
       "ɡ"
     ],
     [
@@ -633,9 +622,6 @@
       "t͡s"
     ],
     [
-      "z"
-    ],
-    [
       "ɡ"
     ],
     [
@@ -665,11 +651,9 @@
     "geminates": "two phones (t t) split normally; a long phone (tː) is decided as t and marked ambisyllabic (shared by both syllables; experimental, needs review in practice)",
     "coverage": [
       "Broad standard-Italian phone inventory; coverage is descriptive, not a dialect requirement.",
-      "Doubled consonant tokens express geminates and permit a boundary between them. Length-marked consonant tokens are not collapsed.",
-      "Both s and z before voiced consonants are accepted without rewriting the caller phones or deriving allophonic voicing.",
       "No intrinsic gemination or syntactic doubling is inserted.",
-      "s + consonant splits inside a word (pas.ta), following the phonological literature and PhonItalia; speakers are divided.",
-      "s + consonant splits inside a word (pas.ta), following the phonological literature and PhonItalia; speakers are divided.",
+      "Geminates: doubled tokens (t t) are split between them; a long consonant (tː, as in Common Voice) is decided as t and marked ambisyllabic (experimental, needs review).",
+      "z is an alias of s (a largely predictable variant of /s/; PhonItalia writes s, MAUS z); caller phones are unchanged.",
       "Affricates are single tokens with tie bars (t͡ʃ); untied spellings are aliases. Explicit falling diphthong tokens carry a non-syllabic diacritic.",
       "s + consonant splits inside a word (pas.ta), following the phonological literature and PhonItalia; speakers are divided."
     ],

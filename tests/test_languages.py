@@ -148,3 +148,12 @@ def test_long_consonants_are_rejected_without_the_profile_option():
     from syllabifier import syllabify
     with pytest.raises(ValueError):
         syllabify(['p', 'a', 'tː', 'o'], language='es')
+
+
+def test_italian_z_is_an_alias_of_s_and_kept_in_output():
+    from syllabifier import get_language
+    assert get_language('it').canonical_label('z') == 's'
+    for method in ('rules', 'counts', 'classifier'):
+        groups = resyllabify_phones(['m', 'a', 'r', 'k', 'e', 'z', 'e'],
+            language='it', method=method)
+        assert groups == [['m', 'a', 'r'], ['k', 'e'], ['z', 'e']]
