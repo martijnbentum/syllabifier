@@ -24,6 +24,11 @@ syllabification rules of Christophe Pallier's syllabation.awk
 (openlexicon scripts/french-syllabation) for IPA phone lists; it is a
 re-implementation of the documented rules, not a copy of that script.
 
-Italian and Spanish profiles are experimental authored rule tables. Their
+The Italian profile (syllabifier/data/it.json) applies an authored onset
+rule; its legal_onsets and codas are derived from PhonItalia 1.10
+(Goslin, Galluzzi & Romani 2014, Behavior Research Methods 46, 872-886),
+as distributed in phonItaliaR (Stefano Coretta) under CC BY 4.0.
+
+The Spanish profile is an experimental authored rule table. Their
 source references and convention choices are in docs/romance_profiles.md.
 PhonItalia and EsPal datasets have not been imported in this version.

@@ -12,7 +12,7 @@ from syllabifier import get_language, resyllabify_phones, syllabify
     ('it', ['p', 'a', 'd', 'r', 'e'], [['p', 'a'], ['d', 'r', 'e']]),
     ('it', ['k', 'w', 'a', 'n', 't', 'o'],
         [['k', 'w', 'a', 'n'], ['t', 'o']]),
-    ('it', ['p', 'a', 's', 't', 'a'], [['p', 'a'], ['s', 't', 'a']]),
+    ('it', ['p', 'a', 's', 't', 'a'], [['p', 'a', 's'], ['t', 'a']]),
     ('es', ['k', 'a', 's', 'a'], [['k', 'a'], ['s', 'a']]),
     ('es', ['a', 'b', 'l', 'a', 'ɾ'], [['a'], ['b', 'l', 'a', 'ɾ']]),
     ('es', ['a', 't', 'l', 'e', 't', 'a'],

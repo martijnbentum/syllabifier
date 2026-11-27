@@ -29,6 +29,12 @@ No liaison, schwa changes, or unprovided phones are inferred.
 
 ## Italian
 
+Superseded: Italian now uses an explicit onset rule built by
+`scripts/build_italian_profile.py` (`pas.ta`); see
+[italian_rule_references.md](italian_rule_references.md) and
+[phonitalia_audit.md](phonitalia_audit.md). The notes below are the
+original background.
+
 [McCrary's original study](https://tls.ling.utexas.edu/2002/Kristie_McCrary.pdf)
 reviews the contrast between obstruent-liquid and geminate clusters and
 reports experimental evidence challenging some conventional syllable claims.

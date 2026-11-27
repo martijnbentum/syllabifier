@@ -20,38 +20,38 @@
     "ui̯"
   ],
   "consonants": [
-    "p",
     "b",
-    "t",
     "d",
-    "k",
-    "ɡ",
+    "d͡z",
+    "d͡ʒ",
     "f",
-    "v",
-    "s",
-    "z",
-    "ʃ",
-    "ts",
-    "dz",
-    "tʃ",
-    "dʒ",
+    "j",
+    "k",
+    "l",
     "m",
     "n",
-    "ɲ",
-    "l",
-    "ʎ",
+    "p",
     "r",
-    "j",
-    "w"
+    "s",
+    "t",
+    "t͡s",
+    "t͡ʃ",
+    "v",
+    "w",
+    "z",
+    "ɡ",
+    "ɲ",
+    "ʃ",
+    "ʎ"
   ],
   "aliases": {
     "g": "ɡ",
-    "t͡ʃ": "tʃ",
-    "d͡ʒ": "dʒ",
-    "t͡s": "ts",
-    "d͡z": "dz",
     "i̯": "j",
-    "u̯": "w"
+    "u̯": "w",
+    "tʃ": "t͡ʃ",
+    "dʒ": "d͡ʒ",
+    "ts": "t͡s",
+    "dz": "d͡z"
   },
   "onsets": [
     [
@@ -72,12 +72,22 @@
     ],
     [
       "b",
+      "l",
+      "w"
+    ],
+    [
+      "b",
       "r"
     ],
     [
       "b",
       "r",
       "j"
+    ],
+    [
+      "b",
+      "r",
+      "w"
     ],
     [
       "b",
@@ -101,13 +111,34 @@
     ],
     [
       "d",
+      "r",
       "w"
     ],
     [
-      "dz"
+      "d",
+      "w"
     ],
     [
-      "dʒ"
+      "d͡z"
+    ],
+    [
+      "d͡z",
+      "j"
+    ],
+    [
+      "d͡z",
+      "w"
+    ],
+    [
+      "d͡ʒ"
+    ],
+    [
+      "d͡ʒ",
+      "j"
+    ],
+    [
+      "d͡ʒ",
+      "w"
     ],
     [
       "f"
@@ -124,6 +155,11 @@
       "f",
       "l",
       "j"
+    ],
+    [
+      "f",
+      "l",
+      "w"
     ],
     [
       "f",
@@ -161,6 +197,11 @@
       "k",
       "l",
       "j"
+    ],
+    [
+      "k",
+      "l",
+      "w"
     ],
     [
       "k",
@@ -231,12 +272,22 @@
     ],
     [
       "p",
+      "l",
+      "w"
+    ],
+    [
+      "p",
       "r"
     ],
     [
       "p",
       "r",
       "j"
+    ],
+    [
+      "p",
+      "r",
+      "w"
     ],
     [
       "p",
@@ -258,150 +309,11 @@
     ],
     [
       "s",
-      "b"
-    ],
-    [
-      "s",
-      "b",
-      "l"
-    ],
-    [
-      "s",
-      "b",
-      "r"
-    ],
-    [
-      "s",
-      "d"
-    ],
-    [
-      "s",
-      "d",
-      "r"
-    ],
-    [
-      "s",
-      "f"
-    ],
-    [
-      "s",
-      "f",
-      "r"
-    ],
-    [
-      "s",
       "j"
-    ],
-    [
-      "s",
-      "k"
-    ],
-    [
-      "s",
-      "k",
-      "l"
-    ],
-    [
-      "s",
-      "k",
-      "r"
-    ],
-    [
-      "s",
-      "k",
-      "w"
-    ],
-    [
-      "s",
-      "l"
-    ],
-    [
-      "s",
-      "m"
-    ],
-    [
-      "s",
-      "m",
-      "j"
-    ],
-    [
-      "s",
-      "n"
-    ],
-    [
-      "s",
-      "p"
-    ],
-    [
-      "s",
-      "p",
-      "j"
-    ],
-    [
-      "s",
-      "p",
-      "l"
-    ],
-    [
-      "s",
-      "p",
-      "r"
-    ],
-    [
-      "s",
-      "r"
-    ],
-    [
-      "s",
-      "t"
-    ],
-    [
-      "s",
-      "t",
-      "j"
-    ],
-    [
-      "s",
-      "t",
-      "r"
-    ],
-    [
-      "s",
-      "t",
-      "r",
-      "j"
-    ],
-    [
-      "s",
-      "v"
-    ],
-    [
-      "s",
-      "v",
-      "r"
-    ],
-    [
-      "s",
-      "v",
-      "w"
     ],
     [
       "s",
       "w"
-    ],
-    [
-      "s",
-      "ɡ"
-    ],
-    [
-      "s",
-      "ɡ",
-      "l"
-    ],
-    [
-      "s",
-      "ɡ",
-      "r"
     ],
     [
       "t"
@@ -429,10 +341,26 @@
       "w"
     ],
     [
-      "ts"
+      "t͡s"
     ],
     [
-      "tʃ"
+      "t͡s",
+      "j"
+    ],
+    [
+      "t͡s",
+      "w"
+    ],
+    [
+      "t͡ʃ"
+    ],
+    [
+      "t͡ʃ",
+      "j"
+    ],
+    [
+      "t͡ʃ",
+      "w"
     ],
     [
       "v"
@@ -447,7 +375,27 @@
     ],
     [
       "v",
+      "l",
+      "j"
+    ],
+    [
+      "v",
+      "l",
+      "w"
+    ],
+    [
+      "v",
       "r"
+    ],
+    [
+      "v",
+      "r",
+      "j"
+    ],
+    [
+      "v",
+      "r",
+      "w"
     ],
     [
       "v",
@@ -461,79 +409,11 @@
     ],
     [
       "z",
-      "b"
-    ],
-    [
-      "z",
-      "b",
-      "l"
-    ],
-    [
-      "z",
-      "b",
-      "r"
-    ],
-    [
-      "z",
-      "d"
-    ],
-    [
-      "z",
-      "d",
-      "r"
-    ],
-    [
-      "z",
       "j"
     ],
     [
       "z",
-      "l"
-    ],
-    [
-      "z",
-      "m"
-    ],
-    [
-      "z",
-      "m",
-      "j"
-    ],
-    [
-      "z",
-      "n"
-    ],
-    [
-      "z",
-      "r"
-    ],
-    [
-      "z",
-      "v"
-    ],
-    [
-      "z",
-      "v",
-      "r"
-    ],
-    [
-      "z",
-      "v",
       "w"
-    ],
-    [
-      "z",
-      "ɡ"
-    ],
-    [
-      "z",
-      "ɡ",
-      "l"
-    ],
-    [
-      "z",
-      "ɡ",
-      "r"
     ],
     [
       "ɡ"
@@ -550,6 +430,11 @@
       "ɡ",
       "l",
       "j"
+    ],
+    [
+      "ɡ",
+      "l",
+      "w"
     ],
     [
       "ɡ",
@@ -573,10 +458,34 @@
       "ɲ"
     ],
     [
+      "ɲ",
+      "j"
+    ],
+    [
+      "ɲ",
+      "w"
+    ],
+    [
       "ʃ"
     ],
     [
+      "ʃ",
+      "j"
+    ],
+    [
+      "ʃ",
+      "w"
+    ],
+    [
       "ʎ"
+    ],
+    [
+      "ʎ",
+      "j"
+    ],
+    [
+      "ʎ",
+      "w"
     ]
   ],
   "codas": [
@@ -587,10 +496,10 @@
       "d"
     ],
     [
-      "dz"
+      "d͡z"
     ],
     [
-      "dʒ"
+      "d͡ʒ"
     ],
     [
       "f"
@@ -599,14 +508,35 @@
       "j"
     ],
     [
+      "j",
+      "d͡z"
+    ],
+    [
       "k"
+    ],
+    [
+      "k",
+      "k",
+      "w"
     ],
     [
       "k",
       "s"
     ],
     [
+      "k",
+      "w"
+    ],
+    [
       "l"
+    ],
+    [
+      "l",
+      "f"
+    ],
+    [
+      "l",
+      "m"
     ],
     [
       "l",
@@ -617,6 +547,10 @@
     ],
     [
       "m",
+      "p"
+    ],
+    [
+      "m",
       "s"
     ],
     [
@@ -624,33 +558,67 @@
     ],
     [
       "n",
+      "k"
+    ],
+    [
+      "n",
+      "k",
+      "w"
+    ],
+    [
+      "n",
+      "s"
+    ],
+    [
+      "n",
+      "t"
+    ],
+    [
+      "n",
+      "ɡ"
+    ],
+    [
+      "n",
+      "ɡ",
       "s"
     ],
     [
       "p"
     ],
     [
-      "p",
-      "s"
+      "r"
     ],
     [
-      "r"
+      "r",
+      "d"
+    ],
+    [
+      "r",
+      "k"
     ],
     [
       "r",
       "s"
     ],
     [
+      "r",
+      "t"
+    ],
+    [
       "s"
+    ],
+    [
+      "s",
+      "t"
     ],
     [
       "t"
     ],
     [
-      "ts"
+      "t͡s"
     ],
     [
-      "tʃ"
+      "t͡ʃ"
     ],
     [
       "v"
@@ -659,10 +627,22 @@
       "w"
     ],
     [
+      "w",
+      "s"
+    ],
+    [
+      "w",
+      "t͡s"
+    ],
+    [
       "z"
     ],
     [
       "ɡ"
+    ],
+    [
+      "ɡ",
+      "w"
     ],
     [
       "ɲ"
@@ -676,22 +656,193 @@
   ],
   "metadata": {
     "status": "experimental",
-    "method": "maximal_onset",
-    "training_source": null,
+    "method": "rules",
+    "rule": "explicit Italian onset rule (scripts/build_italian_profile.py): single consonant; obstruent + liquid except tl dl; either + glide. sC splits medially (pas.ta); geminates split.",
     "held_out_validation": false,
-    "coda_policy": "advisory; not corpus-vetted",
+    "agreement": "PhonItalia 1.10: 99.1% word accuracy (see docs/italian_rule_references.md)",
+    "legal_onsets": "word-initial PhonItalia onsets in >= 3 pronunciations; legality only, never used to split",
+    "coda_policy": "advisory; rule codas on PhonItalia in >= 3 pronunciations plus all single consonants",
+    "source": "PhonItalia 1.10 (Goslin, Galluzzi & Romani 2014) via phonItaliaR, CC BY 4.0",
+    "source_sha256": "22d22409c1fc3ad2844f47543f3017c50ef9d3f95f5196093ff2203d7f071b17",
+    "geminates": "two phones (t t); a single long phone (tː) is not split",
     "coverage": [
       "Broad standard-Italian phone inventory; coverage is descriptive, not a dialect requirement.",
       "Doubled consonant tokens express geminates and permit a boundary between them. Length-marked consonant tokens are not collapsed.",
-      "Affricates such as tʃ are single tokens. Explicit falling diphthong tokens carry a non-syllabic diacritic.",
-      "Common sC and sCL sequences are allowed by this maximal-onset convention. Their phonological syllabification is debated; agreement with PhonItalia labels has not been measured.",
       "Both s and z before voiced consonants are accepted without rewriting the caller phones or deriving allophonic voicing.",
-      "No intrinsic gemination or syntactic doubling is inserted."
+      "No intrinsic gemination or syntactic doubling is inserted.",
+      "Affricates are single tokens with tie bars (t͡ʃ); untied spellings are aliases. Explicit falling diphthong tokens carry a non-syllabic diacritic.",
+      "s + consonant splits inside a word (pas.ta), following the phonological literature and PhonItalia; speakers are divided."
     ],
     "sources": [
-      "https://tls.ling.utexas.edu/2002/Kristie_McCrary.pdf",
-      "https://ifl.phil-fak.uni-koeln.de/sites/linguistik/Phonetik/pdf-publications/2013/Hermes_Muecke_Grice-Gestural_coordination_of_italien_word-initial_clusters_2013.pdf",
-      "https://stefanocoretta.github.io/phonItaliaR/reference/phonitalia.html"
+      "https://doi.org/10.3758/s13428-013-0400-8",
+      "https://github.com/stefanocoretta/phonItaliaR"
     ]
-  }
+  },
+  "legal_onsets": [
+    [
+      "k",
+      "s"
+    ],
+    [
+      "k",
+      "w",
+      "j"
+    ],
+    [
+      "p",
+      "n"
+    ],
+    [
+      "p",
+      "s"
+    ],
+    [
+      "s",
+      "b"
+    ],
+    [
+      "s",
+      "b",
+      "j"
+    ],
+    [
+      "s",
+      "b",
+      "l"
+    ],
+    [
+      "s",
+      "b",
+      "r"
+    ],
+    [
+      "s",
+      "d"
+    ],
+    [
+      "s",
+      "d",
+      "r"
+    ],
+    [
+      "s",
+      "f"
+    ],
+    [
+      "s",
+      "f",
+      "j"
+    ],
+    [
+      "s",
+      "f",
+      "r"
+    ],
+    [
+      "s",
+      "k"
+    ],
+    [
+      "s",
+      "k",
+      "j"
+    ],
+    [
+      "s",
+      "k",
+      "l"
+    ],
+    [
+      "s",
+      "k",
+      "r"
+    ],
+    [
+      "s",
+      "k",
+      "w"
+    ],
+    [
+      "s",
+      "l"
+    ],
+    [
+      "s",
+      "m"
+    ],
+    [
+      "s",
+      "m",
+      "w"
+    ],
+    [
+      "s",
+      "n"
+    ],
+    [
+      "s",
+      "p"
+    ],
+    [
+      "s",
+      "p",
+      "j"
+    ],
+    [
+      "s",
+      "p",
+      "l"
+    ],
+    [
+      "s",
+      "p",
+      "r"
+    ],
+    [
+      "s",
+      "r"
+    ],
+    [
+      "s",
+      "t"
+    ],
+    [
+      "s",
+      "t",
+      "r"
+    ],
+    [
+      "s",
+      "t",
+      "w"
+    ],
+    [
+      "s",
+      "v"
+    ],
+    [
+      "s",
+      "v",
+      "j"
+    ],
+    [
+      "s",
+      "v",
+      "w"
+    ],
+    [
+      "s",
+      "ɡ"
+    ],
+    [
+      "s",
+      "ɡ",
+      "r"
+    ],
+    [
+      "s",
+      "ɡ",
+      "w"
+    ]
+  ]
 }

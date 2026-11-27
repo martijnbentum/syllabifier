@@ -16,7 +16,7 @@ until its compatibility migration.
 | English | `en` | CELEX-observed clusters | CELEX-trained |
 | German | `de` | CELEX-observed clusters | CELEX-trained |
 | French | `fr` | Explicit onset rule; `pallier` method | Trainable from Lexique, not shipped |
-| Italian | `it` | Experimental rule table | Unavailable |
+| Italian | `it` | Explicit onset rule (PhonItalia-checked) | Trainable from PhonItalia, not shipped |
 | Spanish | `es` | Experimental rule table | Unavailable |
 
 ## Default method per language
@@ -30,7 +30,8 @@ used (`Result.method`).
 | English | `classifier` | 0.973 word accuracy on held-out CELEX words (counts 0.941, rules 0.904) | [CELEX audit](docs/celex_audit.md), [scores](docs/celex_evaluation.json) |
 | German | `classifier` | 0.977 (counts 0.817, rules 0.726) | as above |
 | French | `rules` | matches speaker experiments (Goslin & Frauenfelder 2001, Goslin & Floccia 2007) and the theory (Dell 1995, Laporte); best shipped method on French Wiktionary (0.954; Pallier 0.948) | [French methods](docs/french_methods.md), [references](docs/french_rule_references.md) |
-| Italian, Spanish | `rules` | only method available; experimental, not evaluated | [Romance profiles](docs/romance_profiles.md) |
+| Italian | `rules` | explicit onset rule (`pas.ta`, `pat.to`): 0.991 word accuracy on held-out PhonItalia words (previous table 0.866; PhonItalia-trained classifier 0.996, not shipped) | [PhonItalia audit](docs/phonitalia_audit.md), [references](docs/italian_rule_references.md) |
+| Spanish | `rules` | only method available; experimental, not evaluated | [Romance profiles](docs/romance_profiles.md) |
 
 Scores are agreement with one source's syllabification conventions (CELEX,
 Wiktionary), not universal correctness. Pass `method=` to choose another
