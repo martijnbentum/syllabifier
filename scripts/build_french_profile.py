@@ -18,6 +18,8 @@ The rule (maximal onset over a closed onset set):
   pronunciations), plus every single consonant; advisory.
 
 Inventory, aliases, and nuclei are kept from the current fr.json.
+References and the points where the rule departs from them:
+docs/french_rule_references.md.
 '''
 import json
 import sys
