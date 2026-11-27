@@ -9,8 +9,8 @@ Pallier's Lexique rules, both under evaluation (see
 [French methods](docs/french_methods.md)). Italian has an explicit onset rule
 checked against PhonItalia (see [Italian references](docs/italian_rule_references.md)).
 Spanish has an explicit onset rule checked against ESPADA and Common Voice
-Spanish (see [Spanish methods](docs/spanish_methods.md)). Dutch remains in the separate `dutch_syllabifier` package
-until its compatibility migration.
+Spanish (see [Spanish methods](docs/spanish_methods.md)). Dutch is ported from `dutch_syllabifier`, with identical maximal-onset output
+(see [Dutch methods](docs/dutch_methods.md)).
 
 | Language | Code | Maximal onset | Counts / classifier |
 | --- | --- | --- | --- |
@@ -19,6 +19,7 @@ until its compatibility migration.
 | French | `fr` | Explicit onset rule; `pallier` method | Trainable from Lexique, not shipped |
 | Italian | `it` | Explicit onset rule (PhonItalia-checked) | PhonItalia-trained, shipped as options |
 | Spanish | `es` | Explicit onset rule | Unavailable |
+| Dutch | `nl` | dutch_syllabifier legal onsets (maximal onset) | CELEX-trained |
 
 ## Default method per language
 
@@ -32,6 +33,7 @@ used (`Result.method`).
 | German | `classifier` | 0.977 (counts 0.817, rules 0.726) | as above |
 | French | `rules` | matches speaker experiments (Goslin & Frauenfelder 2001, Goslin & Floccia 2007) and the theory (Dell 1995, Laporte); best shipped method on French Wiktionary (0.954; Pallier 0.948) | [French methods](docs/french_methods.md), [references](docs/french_rule_references.md) |
 | Italian | `rules` | explicit onset rule (`pas.ta`, `in.stra.da.re`, `a.tlɛ.ta`, `pat.to`): 0.994 word accuracy on held-out PhonItalia words (previous table 0.866); `classifier` (0.996) and `counts` (0.951) are shipped as options; the default stays the transparent rule, the gap being mostly PhonItalia's prefix splits | [Italian methods](docs/italian_methods.md), [PhonItalia audit](docs/phonitalia_audit.md), [references](docs/italian_rule_references.md) |
+| Dutch | `classifier` | 0.944 on held-out CELEX Dutch words (counts 0.832, maximal onset 0.785); `maximal_onset` reproduces dutch_syllabifier exactly | [Dutch methods](docs/dutch_methods.md) |
 | Spanish | `rules` | explicit onset rule (`a.tle.ta`, `tɾans.poɾ.te`): 0.999 agreement with ESPADA and on Common Voice Spanish; no trained models (no licensed syllabified source) | [Spanish methods](docs/spanish_methods.md) |
 
 Scores are agreement with one source's syllabification conventions (CELEX,
@@ -123,7 +125,11 @@ placed the boundary:
 - `long_consonants`: a length-marked consonant (Italian `tː`, as in Common
   Voice / MAUS) is decided as its short counterpart and marked shared;
 - `after_vowels`: a single consonant between vowels after one of these
-  short vowels is shared (planned for Dutch; not enabled anywhere yet).
+  short vowels is shared (Dutch: `bɑ.kər`; checked against CELEX's
+  ambisyllabic marking, precision 0.948, recall 0.958).
+
+`placement` says where the shared consonant goes in plain output: `first`
+(Italian), `second`, or `keep` (Dutch: the method's boundary is unchanged).
 
 ```python
 from syllabifier import boundaries, syllabify

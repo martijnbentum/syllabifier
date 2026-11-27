@@ -20,7 +20,8 @@ from .wiktionary import load_examples as load_wiktionary
 SOURCE_ALIASES = {'en': {'r': 'ɹ'}, 'de': {}, 'fr': {'r': 'ʁ', 'ɑ': 'a'},
     'it': {'tʃ': 't͡ʃ', 'dʒ': 'd͡ʒ', 'ts': 't͡s', 'dz': 'd͡z', 'i̯': 'j',
         'u̯': 'w', 'z': 's'},
-    'es': {'tʃ': 't͡ʃ', 'i̯': 'j', 'u̯': 'w', 'ŋ': 'n', 'ɱ': 'n', 'z': 's'}}
+    'es': {'tʃ': 't͡ʃ', 'i̯': 'j', 'u̯': 'w', 'ŋ': 'n', 'ɱ': 'n', 'z': 's'},
+    'nl': {'w': 'ʋ', 'ʉ': 'ʏ', 'ɒː': 'ɔː', 'uː': 'u'}}
 from .evaluate import evaluate
 
 
@@ -33,7 +34,7 @@ def _write(path, value):
 def _profile(language, inventory, audit):
     '''Build the inventory before deriving cluster tables.'''
     name = {'en': 'English', 'de': 'German', 'fr': 'French',
-        'it': 'Italian', 'es': 'Spanish'}[language]
+        'it': 'Italian', 'es': 'Spanish', 'nl': 'Dutch'}[language]
     aliases = dict(SOURCE_ALIASES[language])
     if 'ɡ' in inventory['consonants'] and 'g' not in inventory['consonants']:
         aliases['g'] = 'ɡ'
@@ -197,7 +198,8 @@ def train(language, output, celex_data=None, lexique_data=None,
 def main():
     '''Parse the reproducible command-line training configuration.'''
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--language', choices=('en', 'de', 'fr', 'it', 'es'),
+    parser.add_argument('--language',
+        choices=('en', 'de', 'fr', 'it', 'es', 'nl'),
         required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--celex-data', type=Path)

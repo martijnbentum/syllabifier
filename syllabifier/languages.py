@@ -16,7 +16,7 @@ LANGUAGES = ('en', 'de', 'fr', 'it', 'es', 'nl')
 # (en, de), docs/french_methods.md and docs/french_rule_references.md (fr),
 # docs/romance_profiles.md (it, es: the only method available).
 DEFAULT_METHODS = {'en': 'classifier', 'de': 'classifier', 'fr': 'rules',
-    'it': 'rules', 'es': 'rules', 'nl': 'rules'}
+    'it': 'rules', 'es': 'rules', 'nl': 'classifier'}
 
 
 class ConfigurationError(ValueError):
@@ -46,6 +46,8 @@ class LanguageProfile:
             tuple(c) for c in data.get('legal_onsets', []))
         self.codas = frozenset(tuple(c) for c in data['codas'])
         self.max_coda = data.get('max_coda')
+        self.sonority = MappingProxyType({k: tuple(v) for k, v in
+            data.get('sonority', {}).items()})
         self.ambisyllabic = MappingProxyType(dict(data.get('ambisyllabic',
             {})))
         self.metadata = MappingProxyType(dict(data.get('metadata', {})))
@@ -60,6 +62,9 @@ class LanguageProfile:
         vowels = self.ambisyllabic.get('after_vowels', [])
         if set(vowels) - self.nuclei:
             raise ConfigurationError('after_vowels must be nuclei')
+        classified = {p for v in self.sonority.values() for p in v}
+        if classified - self.consonants:
+            raise ConfigurationError('sonority classes must be consonants')
         if self.ambisyllabic.get('placement', 'first') not in (
                 'first', 'second', 'keep'):
             raise ConfigurationError(

@@ -13,9 +13,9 @@ then marks consonants that belong to both syllables:
 A shared consonant ends the first syllable and starts the next. In plain
 boundary indices and syllable groups it belongs to one of them, set by the
 profile's 'placement': 'first' (default; Italian patː.o, as MAUS),
-'second', or 'keep' (leave the method's boundary where it is and only mark
-it; Dutch, so rules output equals dutch_syllabifier: bɑ.kər, lɪŋ.ə). The
-Boundary (kind 'ambisyllabic') and Syllable.shared record that it belongs to both.
+'second', or 'keep' (leave the method's boundary where it is and only
+mark it; Dutch, so rules output equals dutch_syllabifier: bɑ.kər,
+lɪŋ.ə). The Boundary (kind 'ambisyllabic') and Syllable.shared record that it belongs to both.
 Caller phones are never rewritten or duplicated.
 '''
 

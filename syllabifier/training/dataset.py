@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 
-CELEX_NAMES = {'en': 'english', 'de': 'german'}
+CELEX_NAMES = {'en': 'english', 'de': 'german', 'nl': 'dutch'}
 
 
 def syllable_groups(phones, labels):
@@ -41,8 +41,8 @@ def _source_path(language, celex_data):
     name = CELEX_NAMES[language]
     if celex_data is None:
         return word_form_path(name)
-    folder, prefix = {'en': ('ENGLISH', 'EPW'),
-        'de': ('GERMAN', 'GPW')}[language]
+    folder, prefix = {'en': ('ENGLISH', 'EPW'), 'de': ('GERMAN', 'GPW'),
+        'nl': ('DUTCH', 'DPW')}[language]
     return Path(celex_data) / folder / prefix / f'{prefix}.CD'
 
 
@@ -54,6 +54,11 @@ def normalize_source_phone(phone, language):
     Linking R is retained as a rhotic phone, not a conditional marker.
     The source's optional-linking interpretation is documented in the audit.
     '''
+    if language == 'nl':
+        from phone_mapper import celex_disc
+
+        label = celex_disc.disc_to_ipa['nld'][phone.disc]
+        return unicodedata.normalize('NFC', label)
     overrides = {'g': 'ɡ', 'w': 'w'}
     if language == 'en':
         overrides.update({'r': 'ɹ', 'R': 'ɹ'})
@@ -106,7 +111,7 @@ def load_examples(language, celex_data=None):
     Alternate pronunciations share the primary record's grouping key.
     '''
     if language not in CELEX_NAMES:
-        raise ValueError('CELEX training currently supports en and de')
+        raise ValueError('CELEX training supports en, de and nl')
     from celex import parser
 
     name = CELEX_NAMES[language]
