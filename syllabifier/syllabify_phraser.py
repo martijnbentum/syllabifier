@@ -14,7 +14,7 @@ def _analyse(read_syllables, language, method):
         return Result(error=f'could not analyse: {error}', method=name)
 
 
-def analyse_syllable(syllable, language, method='rules'):
+def analyse_syllable(syllable, language, method=None):
     '''Analyse a syllable and preserve uncheckable input as a Result.
     syllable                object with .phones
     language                explicit language code
@@ -23,7 +23,7 @@ def analyse_syllable(syllable, language, method='rules'):
     return _analyse(lambda: [syllable], language, method)
 
 
-def analyse_word(word, language, method='rules'):
+def analyse_word(word, language, method=None):
     '''Analyse stored word boundaries.
     word                    object with .syllables
     language                explicit language code
@@ -33,7 +33,7 @@ def analyse_word(word, language, method='rules'):
 
 
 def analyse_phrase(phrase, language, cross_word_boundaries=True,
-        method='rules'):
+        method=None):
     '''Analyse a connected sequence or each word independently.
     phrase                  object with .syllables and optionally .words
     language                explicit language code
@@ -60,7 +60,7 @@ def analyse_phrase(phrase, language, cross_word_boundaries=True,
         method=name)
 
 
-def is_valid_syllable(syllable, language, method='rules'):
+def is_valid_syllable(syllable, language, method=None):
     '''Return whether a stored syllable passes analysis.
     syllable                object with .phones
     language                explicit language code
@@ -69,7 +69,7 @@ def is_valid_syllable(syllable, language, method='rules'):
     return analyse_syllable(syllable, language, method).ok
 
 
-def is_valid_word(word, language, method='rules'):
+def is_valid_word(word, language, method=None):
     '''Return whether stored word boundaries pass analysis.
     word                    object with .syllables
     language                explicit language code
@@ -79,7 +79,7 @@ def is_valid_word(word, language, method='rules'):
 
 
 def is_valid_phrase(phrase, language, cross_word_boundaries=True,
-        method='rules'):
+        method=None):
     '''Return whether phrase analysis passes under the selected policy.
     phrase                  object with .syllables and optionally .words
     language                explicit language code

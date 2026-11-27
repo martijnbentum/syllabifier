@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from .languages import ConfigurationError, get_language
+from .languages import ConfigurationError, default_method, get_language
 from .phones import phones_to_label
 from .syllables import Syllable
 from .utils import B, GR, R, RE
@@ -27,6 +27,8 @@ def _packaged_model(language, method):
 def _context(language, method):
     '''Resolve configuration before handling potentially invalid input.'''
     get_language(language)
+    if method is None:
+        method = default_method(language)
     if isinstance(method, str):
         if method not in METHODS:
             raise ConfigurationError(f'unknown method {method!r}: {METHODS}')
@@ -46,19 +48,20 @@ def _phone_list(phones):
     return list(phones)
 
 
-def boundary_indices(phones, language, method='rules'):
+def boundary_indices(phones, language, method=None):
     '''Return syllable starts, excluding the initial zero position.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
-    method                  rules (default), maximal_onset, counts,
-                            classifier, pallier
+    method                  None (the language's default_method),
+                            rules, maximal_onset, counts, classifier,
+                            pallier
                             (fr only), or a model instance
     '''
     _, model, _ = _context(language, method)
     return model.boundary_indices(phones)
 
 
-def syllabify(phones, language, method='rules'):
+def syllabify(phones, language, method=None):
     '''Suggest syllabification without rewriting or duplicating phones.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
@@ -70,7 +73,7 @@ def syllabify(phones, language, method='rules'):
         zip([0] + boundaries, boundaries + [len(phones)])]
 
 
-def resyllabify_phones(phones, language, method='rules'):
+def resyllabify_phones(phones, language, method=None):
     '''Regroup input phone objects into lists of phones.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
@@ -174,7 +177,7 @@ class Result:
     '''
 
     def __init__(self, current=None, suggested=None, input=None, error=None,
-            method='rules'):
+            method=None):
         self.current = current
         self.suggested = suggested
         self.input = input
@@ -253,7 +256,7 @@ class Result:
         return '\n'.join(lines)
 
 
-def check_syllabification(syllables, language, method='rules'):
+def check_syllabification(syllables, language, method=None):
     '''Judge legality and agreement with the selected boundary method.
     syllables               non-empty sequence of syllable objects or lists
     language                explicit language code

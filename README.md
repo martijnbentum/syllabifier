@@ -19,6 +19,23 @@ until its compatibility migration.
 | Italian | `it` | Experimental rule table | Unavailable |
 | Spanish | `es` | Experimental rule table | Unavailable |
 
+## Default method per language
+
+Without a `method` argument each language uses its best-performing shipped
+method; `default_method(language)` returns it, and results name the method
+used (`Result.method`).
+
+| Language | Default | Why | Evidence |
+| --- | --- | --- | --- |
+| English | `classifier` | 0.973 word accuracy on held-out CELEX words (counts 0.941, rules 0.904) | [CELEX audit](docs/celex_audit.md), [scores](docs/celex_evaluation.json) |
+| German | `classifier` | 0.977 (counts 0.817, rules 0.726) | as above |
+| French | `rules` | matches speaker experiments (Goslin & Frauenfelder 2001, Goslin & Floccia 2007) and the theory (Dell 1995, Laporte); best shipped method on French Wiktionary (0.954; Pallier 0.948) | [French methods](docs/french_methods.md), [references](docs/french_rule_references.md) |
+| Italian, Spanish | `rules` | only method available; experimental, not evaluated | [Romance profiles](docs/romance_profiles.md) |
+
+Scores are agreement with one source's syllabification conventions (CELEX,
+Wiktionary), not universal correctness. Pass `method=` to choose another
+method, e.g. `method='pallier'` for French Lexique compatibility.
+
 Source varieties describe coverage. Users decide whether a model suits their
 pronunciations; the API does not require a dialect match. Known-phone checks
 still apply to the selected inventory.
@@ -74,8 +91,8 @@ groups = syllabify(['k', 'æ', 't'], language='en', method='classifier')
 groups = syllabify(['k', 'æ', 't'], language='en', method=model)
 ```
 
-Methods are `rules` (default), `maximal_onset`, `counts`, `classifier`, and
-`pallier` (French only), with the classes `RuleSyllabifier`,
+Methods are `rules`, `maximal_onset`, `counts`, `classifier`, and
+`pallier` (French only); the default depends on the language (see above), with the classes `RuleSyllabifier`,
 `MaximalOnsetSyllabifier`, `CountSyllabifier`, `ClassifierSyllabifier`, and
 `PallierSyllabifier`.
 

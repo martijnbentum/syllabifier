@@ -193,3 +193,21 @@ def test_boundary_indices_agree_with_returned_syllables():
     assert boundary_indices(phones, language='es') == [2, 4]
     lengths = [len(s.phones) for s in syllabify(phones, language='es')]
     assert lengths == [2, 2, 2]
+
+
+def test_default_method_is_the_best_shipped_method_per_language():
+    from syllabifier import DEFAULT_METHODS, LANGUAGES, default_method
+    assert default_method('en') == 'classifier'
+    assert default_method('de') == 'classifier'
+    assert default_method('fr') == 'rules'
+    assert set(DEFAULT_METHODS) == set(LANGUAGES)
+    with pytest.raises(ConfigurationError):
+        default_method('nl')
+
+
+def test_results_name_the_resolved_default_method():
+    first = SimpleNamespace(phones=[Phone('k'), Phone('æ'), Phone('t')])
+    assert check_syllabification([first], language='en').method == (
+        'classifier')
+    assert check_syllabification([first], language='en',
+        method='rules').method == 'rules'

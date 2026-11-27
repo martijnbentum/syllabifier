@@ -11,6 +11,13 @@ from .utils import B, R, RE
 
 LANGUAGES = ('en', 'de', 'fr', 'it', 'es')
 
+# Default method per language: the best-performing shipped method.
+# Evidence: README "Default method per language", docs/celex_evaluation.json
+# (en, de), docs/french_methods.md and docs/french_rule_references.md (fr),
+# docs/romance_profiles.md (it, es: the only method available).
+DEFAULT_METHODS = {'en': 'classifier', 'de': 'classifier', 'fr': 'rules',
+    'it': 'rules', 'es': 'rules'}
+
 
 class ConfigurationError(ValueError):
     '''Invalid language, method, or model configuration.'''
@@ -114,6 +121,19 @@ class LanguageProfile:
 
 
 @lru_cache(maxsize=None)
+def default_method(language):
+    '''Return the method used when none is given, for one language.
+    language                explicit language code: en, de, fr, it, or es
+
+    The default is the best-performing shipped method; see the README
+    section "Default method per language" for scores and documents.
+    '''
+    if language not in LANGUAGES:
+        raise ConfigurationError(
+            f'unsupported language {language!r}; choose from {LANGUAGES}')
+    return DEFAULT_METHODS[language]
+
+
 def get_language(language):
     '''Load a language profile. Variety metadata is descriptive only.
     language                explicit language code: en, de, fr, it, or es
