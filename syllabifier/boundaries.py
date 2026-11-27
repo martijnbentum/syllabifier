@@ -8,7 +8,8 @@ then marks consonants that belong to both syllables:
 - long_consonants: a length-marked consonant (Italian tː) is shared;
   methods decide on its short counterpart (t).
 - after_vowels: a single consonant between vowels after one of these
-  (short) vowels is shared, as proposed for Dutch (bakker, zonnig).
+  (short) vowels is shared, as proposed for Dutch (bakker, zonnig); so
+  is the first consonant of a 'minimal_rhyme' shared onset (ma.tras).
 
 A shared consonant ends the first syllable and starts the next. In plain
 boundary indices and syllable groups it belongs to one of them, set by the
@@ -73,9 +74,13 @@ def _is_shared(labels, position, profile):
     vowels = profile.ambisyllabic.get('after_vowels')
     if not vowels:
         return False
-    before, after = labels[position - 1], labels[position + 1]
-    return (profile.canonical_label(before) in vowels
-        and profile.is_nucleus(after))
+    before = profile.canonical_label(labels[position - 1])
+    after = profile.canonical_label(labels[position + 1])
+    if before not in vowels:
+        return False
+    return profile.is_nucleus(after) or (
+        before in profile.minimal_rhyme_vowels
+        and (profile.canonical_label(label), after) in profile.shared_onsets)
 
 
 def mark(labels, starts, profile):

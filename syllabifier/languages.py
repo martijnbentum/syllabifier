@@ -32,6 +32,12 @@ class LanguageProfile:
     rule does not use to split words, such as rare loanword onsets.
     Optional 'max_coda' limits the consonants the rule leaves in a coda
     (Italian: 1, as Dell's one-consonant coda); see RuleSyllabifier.
+    Optional 'minimal_rhyme' (Dutch, Booij 1995) lists 'vowels' that
+    cannot end a syllable and 'shared_onsets' (two-consonant onset starts
+    kept after such a vowel, their first consonant shared). Optional
+    'split_clusters' lists onset starts whose first consonant closes an
+    open syllable, except after the nuclei in 'not_after'. Both only
+    change the rule method.
     '''
 
     def __init__(self, data):
@@ -50,6 +56,14 @@ class LanguageProfile:
             data.get('sonority', {}).items()})
         self.ambisyllabic = MappingProxyType(dict(data.get('ambisyllabic',
             {})))
+        rhyme = data.get('minimal_rhyme', {})
+        self.minimal_rhyme_vowels = frozenset(rhyme.get('vowels', []))
+        self.shared_onsets = frozenset(
+            tuple(c) for c in rhyme.get('shared_onsets', []))
+        split = data.get('split_clusters', {})
+        self.split_clusters = frozenset(
+            tuple(c) for c in split.get('clusters', []))
+        self.split_not_after = frozenset(split.get('not_after', []))
         self.metadata = MappingProxyType(dict(data.get('metadata', {})))
         self._validate()
 
@@ -73,7 +87,15 @@ class LanguageProfile:
             raise ConfigurationError('aliases shadow canonical phones')
         if set(self.aliases.values()) - self.known:
             raise ConfigurationError('aliases target unknown phones')
-        for cluster in self.legal_onsets | self.codas:
+        if (self.minimal_rhyme_vowels | self.split_not_after) - self.nuclei:
+            raise ConfigurationError('minimal_rhyme and split_clusters '
+                'vowels must be nuclei')
+        for cluster in self.shared_onsets | self.split_clusters:
+            if len(cluster) != 2:
+                raise ConfigurationError(
+                    'shared_onsets and split_clusters are consonant pairs')
+        for cluster in (self.legal_onsets | self.codas | self.shared_onsets
+                | self.split_clusters):
             if set(cluster) - self.consonants:
                 raise ConfigurationError('cluster contains a non-consonant')
 

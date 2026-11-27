@@ -1,9 +1,12 @@
-'''Dutch (nl): port of dutch_syllabifier, models, ambisyllabicity, sonority.'''
+'''Dutch (nl): rules (Booij 1995), models, ambisyllabicity, sonority.'''
+
+import json
+from importlib import resources
 
 import pytest
 
-from syllabifier import (ConfigurationError, boundaries, default_method,
-    resyllabify_phones, syllabify)
+from syllabifier import (ConfigurationError, LanguageProfile, boundaries,
+    default_method, resyllabify_phones, syllabify)
 from syllabifier.sonority import (SONORITY_SCALE, sonority_class,
     sonority_weights)
 
@@ -15,11 +18,56 @@ from syllabifier.sonority import (SONORITY_SCALE, sonority_class,
     (['h', 'ɛ', 'r', 'f', 's', 't'], [['h', 'ɛ', 'r', 'f', 's', 't']]),
     (['l', 'ɪ', 'ŋ', 'ə'], [['l', 'ɪ', 'ŋ'], ['ə']]),
 ])
-def test_rules_reproduce_dutch_syllabifier(phones, groups):
+def test_rules_and_maximal_onset_agree_on_plain_words(phones, groups):
     for method in ('rules', 'maximal_onset'):
         assert resyllabify_phones(phones, language='nl',
             method=method) == groups
 
+
+
+@pytest.mark.parametrize('phones,rules,maximal', [
+    # minimal rhyme: a short vowel cannot end a syllable (as.ter, ak.ne)
+    ('ɑ s t ə r', 'ɑ s|t ə r', 'ɑ|s t ə r'),
+    ('ɑ k n ə', 'ɑ k|n ə', 'ɑ|k n ə'),
+    ('ɪ n d ʏ s t r i', 'ɪ n|d ʏ s|t r i', 'ɪ n|d ʏ|s t r i'),
+    # obstruent + liquid stays an onset; its first consonant is shared
+    ('m ɑ t r ɑ s', 'm ɑ|t r ɑ s', 'm ɑ|t r ɑ s'),
+    # Booij's word-internal onsets pj tj kj and ʋr
+    ('aː l t j ə', 'aː l|t j ə', 'aː l|t j ə'),
+    ('b ɑ n t j ə', 'b ɑ n|t j ə', 'b ɑ n|t j ə'),
+    ('b ɑ t j ə', 'b ɑ t|j ə', 'b ɑ|t j ə'),
+    ('ɣ ə ʋ r eː v ə n', 'ɣ ə|ʋ r eː|v ə n', 'ɣ ə|ʋ r eː|v ə n'),
+    # s + stop splits after long vowels and diphthongs, not after schwa
+    ('d œy s t ə r', 'd œy s|t ə r', 'd œy|s t ə r'),
+    ('ɣ ə s t aː n', 'ɣ ə|s t aː n', 'ɣ ə|s t aː n'),
+])
+def test_rules_follow_booij(phones, rules, maximal):
+    for method, expected in (('rules', rules), ('maximal_onset', maximal)):
+        groups = resyllabify_phones(phones.split(), language='nl',
+            method=method)
+        assert '|'.join(' '.join(g) for g in groups) == expected, method
+
+
+def test_kept_onset_after_short_vowel_shares_its_first_consonant():
+    marked = boundaries(['m', 'ɑ', 't', 'r', 'ɑ', 's'], language='nl',
+        method='rules')
+    assert marked[0].ambisyllabic and marked[0].shared == 2
+    split = boundaries(['ɑ', 's', 't', 'ə', 'r'], language='nl',
+        method='rules')
+    assert not split[0].ambisyllabic
+
+
+def test_minimal_rhyme_vowels_must_be_nuclei():
+    data = _nl_data()
+    data['minimal_rhyme'] = {'vowels': ['p']}
+    with pytest.raises(ConfigurationError):
+        LanguageProfile(data)
+
+
+def _nl_data():
+    '''The packaged Dutch profile as a dict.'''
+    path = resources.files('syllabifier').joinpath('data', 'nl.json')
+    return json.loads(path.read_text(encoding='utf-8'))
 
 def test_old_spellings_are_aliases():
     assert resyllabify_phones(['n', 'iː', 'w'], language='nl') == [

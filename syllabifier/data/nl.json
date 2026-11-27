@@ -129,6 +129,10 @@
     ],
     [
       "k",
+      "j"
+    ],
+    [
+      "k",
       "l"
     ],
     [
@@ -154,6 +158,10 @@
     ],
     [
       "p"
+    ],
+    [
+      "p",
+      "j"
     ],
     [
       "p",
@@ -235,6 +243,10 @@
     ],
     [
       "t",
+      "j"
+    ],
+    [
+      "t",
       "r"
     ],
     [
@@ -304,6 +316,10 @@
     ],
     [
       "ʋ"
+    ],
+    [
+      "ʋ",
+      "r"
     ],
     [
       "ʒ"
@@ -1028,6 +1044,112 @@
     ],
     "placement": "keep"
   },
+  "minimal_rhyme": {
+    "vowels": [
+      "ɑ",
+      "ɛ",
+      "ɪ",
+      "ɔ",
+      "ʏ"
+    ],
+    "shared_onsets": [
+      [
+        "b",
+        "l"
+      ],
+      [
+        "b",
+        "r"
+      ],
+      [
+        "d",
+        "r"
+      ],
+      [
+        "f",
+        "l"
+      ],
+      [
+        "f",
+        "r"
+      ],
+      [
+        "k",
+        "l"
+      ],
+      [
+        "k",
+        "r"
+      ],
+      [
+        "p",
+        "l"
+      ],
+      [
+        "p",
+        "r"
+      ],
+      [
+        "t",
+        "r"
+      ],
+      [
+        "v",
+        "l"
+      ],
+      [
+        "v",
+        "r"
+      ],
+      [
+        "x",
+        "l"
+      ],
+      [
+        "x",
+        "r"
+      ],
+      [
+        "ɡ",
+        "l"
+      ],
+      [
+        "ɡ",
+        "r"
+      ],
+      [
+        "ɣ",
+        "l"
+      ],
+      [
+        "ɣ",
+        "r"
+      ],
+      [
+        "ʃ",
+        "r"
+      ]
+    ]
+  },
+  "split_clusters": {
+    "clusters": [
+      [
+        "s",
+        "p"
+      ],
+      [
+        "s",
+        "t"
+      ],
+      [
+        "s",
+        "k"
+      ]
+    ],
+    "not_after": [
+      "ə"
+    ]
+  },
   "sonority": {
     "stop": [
       "b",
@@ -1068,9 +1190,9 @@
     ]
   },
   "metadata": {
-    "status": "ported from dutch_syllabifier 0.1.32",
+    "status": "ported from dutch_syllabifier 0.1.32; rule after Booij (1995), checked against CELEX",
     "method": "rules",
-    "rule": "maximal onset over the dutch_syllabifier legal onset table (rules and maximal_onset are identical for Dutch)",
+    "rule": "maximal onset over the dutch_syllabifier onset table plus pj tj kj ʋr (Booij 1995); rules adds the minimal rhyme constraint and split_clusters (docs/dutch_methods.md)",
     "ambisyllabic": "single consonant after a short vowel (ɑ ɛ ɪ ɔ ʏ) before a vowel is shared; the boundary stays where the method puts it (placement keep); experimental, checked against CELEX (docs/dutch_methods.md)",
     "sonority_unclassified": [],
     "coda_policy": "advisory; dutch_syllabifier legal codas",

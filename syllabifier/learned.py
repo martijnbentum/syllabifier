@@ -176,10 +176,30 @@ class RuleSyllabifier(_Syllabifier):
                 break
         limit = self.profile.max_coda
         if limit is None or boundary - left - 1 <= limit:
-            return boundary
+            return self._close(labels, left, right, boundary)
         for candidate in range(left + 1, min(left + 2 + limit, right + 1)):
             if self.profile.is_legal_onset(labels[candidate:right]):
                 return candidate
+        return boundary
+
+    def _close(self, labels, left, right, boundary):
+        '''Move the first onset consonant into an open syllable's coda.
+
+        Dutch (Booij 1995): after a short vowel (minimal_rhyme), unless the
+        onset starts with a shared_onsets pair (ma.tras, t shared): as.ter,
+        ak.ne, bat.je; after other nuclei for split_clusters: duis.ter.
+        '''
+        profile = self.profile
+        if boundary != left + 1 or right - left - 1 < 2:
+            return boundary
+        pair, vowel = tuple(labels[left + 1:left + 3]), labels[left]
+        if vowel in profile.minimal_rhyme_vowels:
+            close = pair not in profile.shared_onsets
+        else:
+            close = (pair in profile.split_clusters
+                and vowel not in profile.split_not_after)
+        if close and self._is_onset(labels[left + 2:right]):
+            return left + 2
         return boundary
 
 
@@ -194,6 +214,9 @@ class MaximalOnsetSyllabifier(RuleSyllabifier):
 
     def _is_onset(self, labels):
         return self.profile.is_legal_onset(labels)
+
+    def _close(self, labels, left, right, boundary):
+        return boundary
 
 
 class CountSyllabifier(_Syllabifier):
