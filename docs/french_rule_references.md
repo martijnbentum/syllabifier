@@ -71,6 +71,22 @@ description of it was available.
    `syllabation.awk` — **read**. Based "essentiellement sur nos intuitions
    personnelles", follows Pulgram, at most one coda consonant; obstruent +
    liquid with C1 = `p k b ɡ f s ʃ v z ʒ`, plus `tʁ`, `dʁ`.
+7. Goslin, J., & Floccia, C. (2007). Comparing French syllabification in
+   preliterate children and adults. *Applied Psycholinguistics*, 28(2),
+   341–367. https://doi.org/10.1017/S0142716407070178 — **read** (local
+   copy). Pause insertion on 128 real words with 49 two-consonant clusters,
+   147 adults and 136 preliterate 4–5-year-olds (Appendix A).
+   - Both groups: "/VC-CV/ segmentation for non-OBLI clusters, and /V-CCV/
+     for OBLI clusters" (p. 361), so the pattern is not learned from
+     spelling. Includes `vr` as OBLI in real words (avril, couvrir,
+     ouvrir, livret), `s` + stop (espace, castor, rester), `rʒ`, `rl`.
+   - Exceptions only in adults: `gz`, `ks`, `tʃ` get many `.CC` and `CC.`
+     responses, attributed to spelling (x in taxi, exact) and the foreign
+     origin of `tʃ`; children split them (p. 351, 355).
+   - Consistency: obstruent + liquid 99.3%, liquid-first 96%, clusters
+     without a liquid 88.2% (adults, p. 361). No effect of morphological
+     boundaries or word frequency.
+   - Not tested: clusters of three or more, glides, `tl`/`dl`/`vl`.
 6. Goslin, J. (2002). *A comparison of theoretical and human
    syllabification*. PhD thesis, University of Sheffield.
    https://tecfa.unige.ch/perso/goslin/publications/thesis_goslin.html —
@@ -85,18 +101,18 @@ Not accessible: Laporte (1992) itself; Côté, "French" (CAPTCHA).
 | --- | --- | --- | --- | --- |
 | single consonant starts the next syllable | `ka.do` | 3, 4, 5 | >99% | agrees |
 | obstruent + liquid is an onset | `a.pʁi` | 3, 4, 5 | `gr br gl` ≥91% | agrees |
-| `vʁ` is an onset | `a.vʁil` | 3 (`a.vril`), 4, 5 | `.vr` 75% (reference) | agrees |
+| `vʁ` is an onset | `a.vʁil` | 3 (`a.vril`), 4, 5 | `.vr` 75% (reference); 7: OBLI in real words (avril, ouvrir) | agrees |
 | `vl` is an onset (changed after this check) | `de.vlɔ.pe` | 3, 4, 5 | not tested | agrees |
 | `tl`, `dl` are not onsets | `at.las` | 3, 5 split; 4 keeps them | not tested | agrees with 3, 5; disagrees with 4 |
 | sibilant + liquid is not an onset | `le.ʒis.la.tif` | 3 splits; 5 keeps | `zl` → `z.l` 85% | agrees with 3 and speakers |
 | other two-consonant clusters split | `aʁ.dɑ̃`, `ad.mi` | 3, 4, 5 | ≥83% for most | agrees |
-| medial `s` + consonant splits | `ɛs.pʁi` | 3, 4, 5 | `st` 86%, `sf` 92% | agrees |
-| plosive + fricative splits | `tak.se`, `ɔp.se` | 3, 4, 5 | `ks` 64%, `ps` 57%, `gz` 70% | agrees, but speakers are inconsistent |
+| medial `s` + consonant splits | `ɛs.pʁi` | 3, 4, 5 | `st` 86%, `sf` 92%; 7: `sk sp st` split | agrees |
+| plosive + fricative splits | `tak.se`, `ɔp.se` | 3, 4, 5 | `ks` 64%, `ps` 57%, `gz` 70%; 7: children split `ks gz`, adults inconsistent (spelling) | agrees |
 | three or more consonants: longest legal onset, coda may hold two | `ɛks.taz`, `ɛks.plwa` | 4; 3 and 5 allow one coda consonant (`ɛk.staz`) | `ksp` 94%, `kst` 82% two-consonant coda | agrees with 4 and speakers; disagrees with 3, 5 |
 | liquid/nasal + obstruent + liquid | `aʁ.bʁ…`, `ɑ̃.ɡl…` | 3, 4, 5 | ≥98% | agrees |
 | consonant + glide is an onset | `mu.ʃwaʁ` | 3 (via 1), 4 (glides skipped), 5 | not tested | agrees |
 | obstruent + liquid + glide: boundary before the obstruent | `ɑ̃.plwa` | 3 (OBLI never split), 4 (glides skipped); 5 splits (`ɑ̃p.lwa`) | not tested | agrees with 3, 4 |
-| affricates `tʃ dʒ ts dz` split | `byd.ʒɛ` | 3 (not OBLI); 4 implied | not tested | agrees |
+| affricates `tʃ dʒ ts dz` split | `byd.ʒɛ` | 3 (not OBLI); 4 implied | 7: children split `tʃ` (atchoum, scotcher); adults inconsistent | agrees |
 | word-initial-only clusters never split | `ɛ̃s.tɑ̃` | 3, 4; maximal onset is the worst match with speakers in 1 | | agrees |
 | compounds and prefixes ignored | `ʃɛ.fljø` | 3 treats them as separate 'words' | | **disagrees with 3** |
 
@@ -120,8 +136,9 @@ kept together, glides attached to the onset), except for `tl`, `dl` (split, with
 6. Obstruent + liquid + glide: **for the rule** (Dell's 3b, Laporte's
    glide clause); Pallier is the outlier; no speaker data.
 7. Affricates: **for the rule** (Dell); no speaker data.
-8. Plosive + fricative (`ks ps gz`): the rule agrees with the speakers'
-   majority, but consistency is low (57–70%); keep on the annotation sheet.
+8. Plosive + fricative (`ks ps gz`) and `tʃ`: the rule agrees with the
+   speakers' majority and with preliterate children (7); adult
+   inconsistency is attributed to spelling. Keep on the annotation sheet.
 9. Morphology: out of scope for a phone-only rule (Dell's 'words').
 
 Not modelled: vowel aperture (1, p. 432; 6) and ambisyllabicity.
