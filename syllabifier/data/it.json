@@ -102,6 +102,20 @@
     ],
     [
       "d",
+      "l"
+    ],
+    [
+      "d",
+      "l",
+      "j"
+    ],
+    [
+      "d",
+      "l",
+      "w"
+    ],
+    [
+      "d",
       "r"
     ],
     [
@@ -321,6 +335,20 @@
     [
       "t",
       "j"
+    ],
+    [
+      "t",
+      "l"
+    ],
+    [
+      "t",
+      "l",
+      "j"
+    ],
+    [
+      "t",
+      "l",
+      "w"
     ],
     [
       "t",
@@ -516,16 +544,7 @@
     ],
     [
       "k",
-      "k",
-      "w"
-    ],
-    [
-      "k",
       "s"
-    ],
-    [
-      "k",
-      "w"
     ],
     [
       "l"
@@ -539,10 +558,6 @@
       "m"
     ],
     [
-      "l",
-      "s"
-    ],
-    [
       "m"
     ],
     [
@@ -550,20 +565,11 @@
       "p"
     ],
     [
-      "m",
-      "s"
-    ],
-    [
       "n"
     ],
     [
       "n",
       "k"
-    ],
-    [
-      "n",
-      "k",
-      "w"
     ],
     [
       "n",
@@ -598,10 +604,6 @@
     ],
     [
       "r",
-      "s"
-    ],
-    [
-      "r",
       "t"
     ],
     [
@@ -625,10 +627,6 @@
     ],
     [
       "w"
-    ],
-    [
-      "w",
-      "s"
     ],
     [
       "w",
@@ -657,9 +655,9 @@
   "metadata": {
     "status": "experimental",
     "method": "rules",
-    "rule": "explicit Italian onset rule (scripts/build_italian_profile.py): single consonant; obstruent + liquid except tl dl; either + glide. sC splits medially (pas.ta); geminates split.",
+    "rule": "explicit Italian onset rule (scripts/build_italian_profile.py): single consonant; obstruent + liquid (tl dl included); either + glide; at most one coda consonant (max_coda 1). sC splits after a vowel (pas.ta), starts the syllable after a consonant (in.stra.da.re); geminates split.",
     "held_out_validation": false,
-    "agreement": "PhonItalia 1.10: 99.1% word accuracy (see docs/italian_rule_references.md)",
+    "agreement": "PhonItalia 1.10: 99.3% word accuracy (see docs/italian_rule_references.md)",
     "legal_onsets": "word-initial PhonItalia onsets in >= 3 pronunciations; legality only, never used to split",
     "coda_policy": "advisory; rule codas on PhonItalia in >= 3 pronunciations plus all single consonants",
     "source": "PhonItalia 1.10 (Goslin, Galluzzi & Romani 2014) via phonItaliaR, CC BY 4.0",
@@ -670,6 +668,7 @@
       "Doubled consonant tokens express geminates and permit a boundary between them. Length-marked consonant tokens are not collapsed.",
       "Both s and z before voiced consonants are accepted without rewriting the caller phones or deriving allophonic voicing.",
       "No intrinsic gemination or syntactic doubling is inserted.",
+      "s + consonant splits inside a word (pas.ta), following the phonological literature and PhonItalia; speakers are divided.",
       "Affricates are single tokens with tie bars (t͡ʃ); untied spellings are aliases. Explicit falling diphthong tokens carry a non-syllabic diacritic.",
       "s + consonant splits inside a word (pas.ta), following the phonological literature and PhonItalia; speakers are divided."
     ],
@@ -844,5 +843,6 @@
       "ɡ",
       "w"
     ]
-  ]
+  ],
+  "max_coda": 1
 }

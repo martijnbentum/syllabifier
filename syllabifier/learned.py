@@ -132,7 +132,10 @@ class RuleSyllabifier(_Syllabifier):
     French the explicit onset rule, for English and German the onsets
     observed in the CELEX training split, for Italian and Spanish the
     authored tables. Onsets that are only legal ('legal_onsets', e.g.
-    word-initial French st) never split a word.
+    word-initial French st) never split a word, except when the profile's
+    'max_coda' would otherwise be exceeded: then the longest legal onset
+    that keeps the coda within the limit is used (Italian in.stra.da.re,
+    not ins.tra.da.re).
     language                explicit language code
     profile                 LanguageProfile; omit to load the packaged one
     '''
@@ -144,10 +147,18 @@ class RuleSyllabifier(_Syllabifier):
         return self.profile.is_split_onset(labels)
 
     def _boundary(self, labels, left, right):
+        boundary = right
         for candidate in range(left + 1, right):
             if self._is_onset(labels[candidate:right]):
+                boundary = candidate
+                break
+        limit = self.profile.max_coda
+        if limit is None or boundary - left - 1 <= limit:
+            return boundary
+        for candidate in range(left + 1, min(left + 2 + limit, right + 1)):
+            if self.profile.is_legal_onset(labels[candidate:right]):
                 return candidate
-        return right
+        return boundary
 
 
 class MaximalOnsetSyllabifier(RuleSyllabifier):

@@ -8,9 +8,13 @@ The rule (longest onset from a closed set, which in effect is the shortest
 legal onset with obstruent + liquid as a unit), as for French:
 
 - onsets (used to split): one consonant; obstruent + liquid
-  (p b t d k ɡ f v + l r), except t l, d l; either of those + glide
-  (j w). s + consonant is not an onset, so it splits inside a word
-  (pas.ta); geminates split (pat.to). See docs/italian_rule_references.md.
+  (p b t d k ɡ f v + l r), t l and d l included (a.tle.ta); either of
+  those + glide (j w). s + consonant is not an onset, so it splits inside a
+  word (pas.ta); geminates split (pat.to).
+- max_coda 1 (Dell's one-consonant coda): when the rule would leave two
+  coda consonants, the longest legal onset is used instead
+  (in.stra.da.re, au.ste.ra, ak.kwjɛ.ta, ɛk.stra).
+  See docs/italian_rule_references.md.
 - legal_onsets (legal, never used to split): further word-initial onsets
   of PhonItalia in at least MIN_TYPES pronunciations (sp, st, str, ...).
 - codas: codas this rule produces on PhonItalia (MIN_TYPES or more), plus
@@ -36,7 +40,8 @@ PROFILE = ROOT / 'syllabifier' / 'data' / 'it.json'
 OBSTRUENTS = ('p', 'b', 't', 'd', 'k', 'ɡ', 'f', 'v')
 LIQUIDS = ('l', 'r')
 GLIDES = ('j', 'w')
-NOT_ONSETS = {('t', 'l'), ('d', 'l')}
+NOT_ONSETS = set()
+MAX_CODA = 1
 TIED = {'tʃ': 't͡ʃ', 'dʒ': 'd͡ʒ', 'ts': 't͡s', 'dz': 'd͡z'}
 MIN_TYPES = 3
 
@@ -87,11 +92,13 @@ def build():
     examples, _, audit = load_examples()
     data['consonants'], data['aliases'] = inventory(data, examples)
     onsets = rule_onsets(data['consonants'])
-    data.update(onsets=sorted(map(list, onsets)), legal_onsets=[], codas=[])
-    profile = LanguageProfile(data)
-    initial, codas = corpus_tables(examples, profile)
+    data.update(onsets=sorted(map(list, onsets)), legal_onsets=[], codas=[],
+        max_coda=MAX_CODA)
+    initial, _ = corpus_tables(examples, LanguageProfile(data))
     legal = {o for o, n in initial.items()
         if o and n >= MIN_TYPES and o not in onsets}
+    data['legal_onsets'] = sorted(map(list, legal))
+    _, codas = corpus_tables(examples, LanguageProfile(data))
     coda_set = {c for c, n in codas.items() if c and n >= MIN_TYPES}
     coda_set |= {(c,) for c in data['consonants']}
     data['legal_onsets'] = sorted(map(list, legal))
@@ -103,10 +110,12 @@ def build():
 def metadata(old, audit):
     return {'status': 'experimental', 'method': 'rules',
         'rule': 'explicit Italian onset rule (scripts/build_italian_profile'
-            '.py): single consonant; obstruent + liquid except tl dl; either '
-            '+ glide. sC splits medially (pas.ta); geminates split.',
+            '.py): single consonant; obstruent + liquid (tl dl included); '
+            'either + glide; at most one coda consonant (max_coda 1). sC '
+            'splits after a vowel (pas.ta), starts the syllable after a '
+            'consonant (in.stra.da.re); geminates split.',
         'held_out_validation': False,
-        'agreement': 'PhonItalia 1.10: 99.1% word accuracy (see '
+        'agreement': 'PhonItalia 1.10: 99.3% word accuracy (see '
             'docs/italian_rule_references.md)',
         'legal_onsets': f'word-initial PhonItalia onsets in >= {MIN_TYPES} '
             'pronunciations; legality only, never used to split',

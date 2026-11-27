@@ -39,16 +39,33 @@ means only another text's description of it was available.
    before sonorant + obstruent, long before obstruent + approximant; /s/
    not lengthened in syntactic doubling. 'Inherently long' consonants
    /ʃ ɲ ʎ t͡s d͡z/ are long between vowels.
-5. Bertinetto, P. M. (1999). La sillabazione dei nessi /sC/ in italiano:
-   un'eccezione alla tendenza "universale"?; Bertinetto, P. M. (2004). On
-   the undecidable syllabification of /sC/ clusters in Italian. *Rivista
-   di Linguistica*, 16, 349–372 — **secondary** (via 3, 4): "the
-   syllabification of /sC/ clusters in present-day Italian is likely
-   undecidable" (2004: 351); the article/syllable link reflects an older
-   state of the language.
+5. Bertinetto, P. M. (2004). On the undecidable syllabification of /sC/
+   clusters in Italian: converging experimental evidence. *Rivista di
+   Linguistica*, 16, 349–372 — **read in full** (local copy). Reviews his
+   own experiments with Italian speakers:
+   - preferred division (1977): university students near random for
+     /sC/; children follow spelling (pa-sta); /tl/ tautosyllabic
+     (`a.tlɛ.ta`), /tm/ heterosyllabic (`at.mo…`) (p. 352–353);
+   - language game (1987): /sC/ significantly tautosyllabic, unlike
+     sonorant + obstruent; /tl/ favours the tautosyllabic answer (p. 355,
+     fn. 10);
+   - repetition/substitution (1995): /sC/ between obstruent + liquid and
+     liquid + obstruent, closer to the latter in experiment I and to the
+     former in experiment II (Tables 1–2);
+   - /ul/ substitution (1998): /sC/ like obstruent + liquid (82.5% kept
+     together vs 90% OL, 26% nasal + obstruent; Table 3);
+   - vowel duration: most speakers shorten the stressed vowel before /sC/
+     (as before heterosyllabic clusters), not all; /s/ does not lengthen
+     like a coda consonant (p. 362–363);
+   - triconsonantal clusters favour /sC/ as onset (`per.spi.ka.t͡ʃe`) and
+     prefix boundaries are respected (`an.ti.spa.sti.ko`) (fn. 7);
+   - geminates: heterosyllabic, "generally agreed upon" (fn. 11).
+   Conclusion: /sC/ syllabification is "undecidable even by native
+   speakers themselves" (fn. 5); speakers follow different strategies.
+   Bertinetto (1999), the theoretical companion, is cited via 3, 4.
 
-Not accessible here: McCrary (2004) itself, Bertinetto (1999, 2004)
-(SNS repository refused), the PhonItalia paper.
+Not accessible here: McCrary (2004) itself (paywalled), Bertinetto (1999),
+the PhonItalia paper.
 
 ## Rule versus references
 
@@ -58,25 +75,31 @@ Not accessible here: McCrary (2004) itself, Bertinetto (1999, 2004)
 | obstruent + liquid is an onset | `pa.dre` | all | .88 | yes | agrees |
 | geminates split | `pat.to` | first half is a coda (3, 4) | not tested | yes | agrees |
 | inherently long `ʃ ɲ ʎ t͡s d͡z` written double and split | `oɲ.ɲi` | long between vowels (4) | | yes (doubled) | agrees |
-| `s` + consonant splits inside a word | `pas.ta` | heterosyllabic (3, 4: wide agreement) | .59 onset (undecided) | yes (`ab.bas.tan.za`) | agrees with theory and PhonItalia; speakers undecided |
+| `s` + consonant splits after a vowel | `pas.ta` | heterosyllabic (3, 4: wide agreement) | .59 onset (2); undecidable, varies by task and speaker (5) | yes (`ab.bas.tan.za`) | agrees with theory and PhonItalia; speakers undecided |
+| `s` + consonant starts the syllable after a consonant (max_coda 1) | `in.stra.da.re`, `aw.stɛ.ra` | Dell-style one-consonant coda | triconsonantal clusters favour `per.spi…` (5) | yes (`in.stra…`, `su.per.sti.te`) except `ks` + C (`ɛks.tra`) | agrees with speakers and PhonItalia; `ɛk.stra` differs from PhonItalia (93 words) |
 | `s` + liquid / nasal splits | `ɡas.li.ni` | heterosyllabic (lo + sm, sl) | .55 / .41 | yes | agrees |
 | stop + `s`, stop + nasal, stop + stop split | `ap.si.de`, `ɛt.na`, `at.to` | | .27–.35 onset (mostly split) | yes | agrees |
-| `tl`, `dl` split | `at.lan.te` | | .59 (undecided) | keeps (`a.tlan.te`) | **disagrees with PhonItalia**; tiny effect (0.9912 vs 0.9915) |
+| `tl`, `dl` are onsets | `a.tlɛ.ta` | | .59 onset (2); tautosyllabic in division task and language game (5) | keeps (34/34) | agrees (French splits tl) |
 | consonant + glide is an onset | `a.dja` | | not tested | yes | agrees |
-| longer clusters: shortest legal onset | `as.tra`, `in.tra` | | not tested | yes | agrees |
+| other longer clusters: shortest rule onset | `as.tra`, `in.tra`, `ak.kwjɛ.ta` | | not tested | yes | agrees |
 | compounds and prefixes ignored | `an.tis.pɔrt` | | | respected (`an.ti.spɔrt`) | **disagrees with PhonItalia**: phone-only rule |
 
-Agreement with PhonItalia: 99.1% of 90,485 pronunciations (word accuracy;
-boundary F1 0.997). The previous hand-written profile (`pa.sta`): 85.7%.
-Remaining differences: prefixes and compounds (bio.sfera, aero.scalo,
-anti.sport, sub.alpina, sud.ovest), `kwj` (de.li.kwjo), `s` + consonant
-after `w` (aw.stɛ.ra).
+Agreement with PhonItalia: 99.3% of 90,485 pronunciations (word accuracy;
+boundary F1 0.998; 99.4% on the held-out test split). The previous
+hand-written profile (`pa.sta`): 85.7%; the rule without `tl` and without
+the coda limit: 99.1%. Remaining differences: prefixes and compounds
+(bio.sfera, aero.scalo, anti.sport, sub.alpina, sud.ovest) and `ks` + C
+(`ɛks.tra` in PhonItalia).
+
+Decisions: `tl`/`dl` are Italian onsets; Italian
+uses at most one coda consonant (profile `max_coda: 1`).
 
 ## Open points
 
-1. `s` + consonant: theory and PhonItalia say split; speakers are near
-   chance. Native-speaker judgments would help (no native annotator yet).
-2. `tl`/`dl`: French rule and Italian rule split; PhonItalia keeps;
-   speakers undecided.
+1. `s` + consonant after a vowel: theory and PhonItalia say split;
+   speakers are undecided (5). A probabilistic treatment would fit
+   Bertinetto's conclusion; the rule gives one answer.
+2. `ks` + consonant: the coda limit gives `ɛk.stra`, PhonItalia `ɛks.tra`;
+   no Italian speaker data.
 3. Geminates as one long phone (`tː`) in Common Voice input: decided when
    Common Voice Italian is handled.

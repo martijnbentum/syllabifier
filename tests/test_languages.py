@@ -85,3 +85,27 @@ def test_unicode_equivalent_nasal_vowels_are_accepted():
 def test_experimental_status_is_visible_in_metadata(language):
     metadata = get_language(language).metadata
     assert 'experimental' in str(metadata).lower()
+
+
+@pytest.mark.parametrize('word,expected', [
+    ('pasta', [['p', 'a', 's'], ['t', 'a']]),
+    ('instradare', [['i', 'n'], ['s', 't', 'r', 'a'], ['d', 'a'], ['r', 'e']]),
+    ('austera', [['a', 'w'], ['s', 't', 'ɛ'], ['r', 'a']]),
+    ('atleta', [['a'], ['t', 'l', 'ɛ'], ['t', 'a']]),
+    ('acquieta', [['a', 'k'], ['k', 'w', 'j', 'ɛ'], ['t', 'a']]),
+    ('extra', [['ɛ', 'k'], ['s', 't', 'r', 'a']]),
+])
+def test_italian_rule_with_one_coda_consonant(word, expected):
+    phones = [p for group in expected for p in group]
+    assert resyllabify_phones(phones, language='it') == expected
+
+
+def test_max_coda_must_be_a_non_negative_integer():
+    import json
+    from importlib import resources
+    from syllabifier import ConfigurationError, LanguageProfile
+    path = resources.files('syllabifier').joinpath('data', 'it.json')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    for bad in (-1, 'one', True):
+        with pytest.raises(ConfigurationError):
+            LanguageProfile(dict(data, max_coda=bad))

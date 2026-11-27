@@ -27,9 +27,11 @@ class LanguageProfile:
     '''Inventory and cluster tables for one language.
     data                    decoded language profile JSON
 
-    'onsets' are the onsets maximal onset may create. Optional
-    'legal_onsets' are additional onsets the legality check accepts but
-    maximal onset does not use to split words, such as rare loanword onsets.
+    'onsets' are the onsets the rule method may create. Optional
+    'legal_onsets' are additional onsets the legality check accepts but the
+    rule does not use to split words, such as rare loanword onsets.
+    Optional 'max_coda' limits the consonants the rule leaves in a coda
+    (Italian: 1, as Dell's one-consonant coda); see RuleSyllabifier.
     '''
 
     def __init__(self, data):
@@ -43,10 +45,14 @@ class LanguageProfile:
         self.legal_onsets = self.onsets | frozenset(
             tuple(c) for c in data.get('legal_onsets', []))
         self.codas = frozenset(tuple(c) for c in data['codas'])
+        self.max_coda = data.get('max_coda')
         self.metadata = MappingProxyType(dict(data.get('metadata', {})))
         self._validate()
 
     def _validate(self):
+        if self.max_coda is not None and (not isinstance(self.max_coda, int)
+                or isinstance(self.max_coda, bool) or self.max_coda < 0):
+            raise ConfigurationError('max_coda must be a non-negative integer')
         if not self.nuclei or self.nuclei & self.consonants:
             raise ConfigurationError('invalid nucleus/consonant inventory')
         if set(self.aliases) & self.known:
