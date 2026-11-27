@@ -14,7 +14,7 @@ Files:
   annotators and not a substitute for them. See docs/french_methods.md.
 - `fr_key.tsv`: not for annotators. Why each item was sampled, its
   cluster categories, Common Voice token count, and the output of each
-  method (rules = maximal_onset with the explicit French rule, pallier,
+  method (rules = the explicit French rule, pallier,
   counts, classifier, and MAUS's own syllabification).
 
 ## Instructions for annotators

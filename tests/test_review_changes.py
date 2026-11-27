@@ -8,6 +8,7 @@ from syllabifier import (
     ConfigurationError,
     CountSyllabifier,
     MaximalOnsetSyllabifier,
+    RuleSyllabifier,
     check_syllabification,
     get_language,
     syllabify,
@@ -112,7 +113,7 @@ def test_syllabic_copies_keep_later_boundaries():
     assert labels == (0, 1, 0, 0, 0, 0)
 
 
-def test_legal_only_onsets_pass_legality_but_do_not_split():
+def test_legal_only_onsets_split_only_under_maximal_onset():
     path = resources.files('syllabifier').joinpath('data', 'en.json')
     data = json.loads(path.read_text(encoding='utf-8'))
     data['onsets'] = [c for c in data['onsets'] if c != ['p', 't']]
@@ -120,5 +121,7 @@ def test_legal_only_onsets_pass_legality_but_do_not_split():
     profile = LanguageProfile(data)
     from syllabifier import Legality
     assert Legality.judge(['p', 't', 'ə'], 'en', profile).ok
-    model = MaximalOnsetSyllabifier('en', profile)
-    assert model.boundary_indices(['k', 'æ', 'p', 't', 'ɪ', 'n']) == [3]
+    phones = ['k', 'æ', 'p', 't', 'ɪ', 'n']
+    assert RuleSyllabifier('en', profile).boundary_indices(phones) == [3]
+    assert MaximalOnsetSyllabifier('en', profile).boundary_indices(
+        phones) == [2]

@@ -1,7 +1,7 @@
 # French onset rule: references and check
 
 The explicit French rule (`scripts/build_french_profile.py`,
-default `maximal_onset` for `fr`) against published descriptions of French
+method `rules`, the default) against published descriptions of French
 syllabification and the one study with native speakers. "Read" means the
 source text itself was read; "secondary" means only another paper's
 description of it was available.

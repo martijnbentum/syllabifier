@@ -74,10 +74,20 @@ groups = syllabify(['k', 'æ', 't'], language='en', method='classifier')
 groups = syllabify(['k', 'æ', 't'], language='en', method=model)
 ```
 
-Methods are `maximal_onset` (default), `counts`, `classifier`, and
-`pallier` (French only), with the classes `MaximalOnsetSyllabifier`,
-`CountSyllabifier`, `ClassifierSyllabifier`, and `PallierSyllabifier`. The
-count model only considers boundaries whose onset occurs in its training
+Methods are `rules` (default), `maximal_onset`, `counts`, `classifier`, and
+`pallier` (French only), with the classes `RuleSyllabifier`,
+`MaximalOnsetSyllabifier`, `CountSyllabifier`, `ClassifierSyllabifier`, and
+`PallierSyllabifier`.
+
+| method | splits with | French | English / German | Italian / Spanish |
+| --- | --- | --- | --- | --- |
+| `rules` | longest onset in the profile's split table (`onsets`) | explicit onset rule | onsets of the CELEX training split | authored tables |
+| `maximal_onset` | longest legal onset (`onsets` + `legal_onsets`) | maximum onset principle (`ɛ.ste`) | also rare legal onsets (`p t`) | as `rules` |
+| `pallier` | Pallier's rules (Lexique `syll`) | yes | – | – |
+
+On held-out CELEX words `maximal_onset` scores 0.900 (English) and 0.724
+(German) word accuracy against 0.904 and 0.726 for `rules`. The count
+model only considers boundaries whose onset occurs in its training
 counts, and never leaves a syllable after a coda without an onset unless its
 training data had such syllables (English and German do; French does not). Unsupported languages, unavailable or malformed
 models, and mismatched model languages raise `ConfigurationError`. Unknown
@@ -119,9 +129,10 @@ Legality is a separate phonotactic judgment. Findings are `no_nucleus`,
 advisory and do not make a syllable illegal. These tables are not exhaustive
 linguistic authorities: CELEX clusters are observed in all accepted CELEX
 words; the Romance profiles are provisional authored tables. CELEX profiles
-distinguish onsets maximal onset may create (`onsets`, from the training
+distinguish onsets `rules` may create (`onsets`, from the training
 split) from rarer onsets that are only accepted as legal (`legal_onsets`,
-such as English `p t`), so a word like *captain* is still split `k æ p . t ɪ n`.
+such as English `p t`), so with `rules` a word like *captain* is split
+`k æ p . t ɪ n`; `maximal_onset` uses both tables (`k æ . p t ɪ n`).
 
 Boundary checking accepts the same `method` selection. `Result.ok` requires
 both legal current syllables and boundaries matching that method.

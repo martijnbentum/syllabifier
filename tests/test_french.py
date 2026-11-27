@@ -120,3 +120,25 @@ def test_lexique_loader(tmp_path):
     assert ('v', 'ɛ', 'ʁ') in by_phones
     assert 'ɑ̃' in inventory['nuclei'] and 'ɥ' not in inventory['nuclei']
     assert audit['groups'] == 3
+
+
+@pytest.mark.parametrize('method,expected', [
+    ('rules', 'ɛs.te'), ('maximal_onset', 'ɛ.ste'), ('pallier', 'ɛs.te')])
+def test_french_methods_on_s_plus_consonant(method, expected):
+    phones = ['ɛ', 's', 't', 'e']
+    groups = resyllabify_phones(phones, language='fr', method=method)
+    assert '.'.join(''.join(g) for g in groups) == expected
+
+
+@pytest.mark.parametrize('method,expected', [
+    ('rules', 'ɛks.pʁɛ'), ('maximal_onset', 'ɛk.spʁɛ'), ('pallier', 'ɛk.spʁɛ')])
+def test_french_methods_on_three_consonants(method, expected):
+    phones = ['ɛ', 'k', 's', 'p', 'ʁ', 'ɛ']
+    groups = resyllabify_phones(phones, language='fr', method=method)
+    assert '.'.join(''.join(g) for g in groups) == expected
+
+
+def test_french_default_method_is_rules():
+    phones = ['ɑ̃', 'p', 'l', 'w', 'a']
+    assert resyllabify_phones(phones, language='fr') == resyllabify_phones(
+        phones, language='fr', method='rules')

@@ -26,7 +26,7 @@ def load_artifact(language, kind):
     except FileNotFoundError as error:
         raise ConfigurationError(
             f'{kind} model unavailable for {language}; '
-            'use maximal_onset or supply a trained artifact') from error
+            'use rules or supply a trained artifact') from error
 
 
 def boundary_features(labels, boundary, profile):
@@ -125,8 +125,14 @@ class _Syllabifier:
         return f'{R}{type(self).__name__}{RE} {B}language {RE}{self.language}'
 
 
-class MaximalOnsetSyllabifier(_Syllabifier):
-    '''Give each syllable the longest onset listed in the profile.
+class RuleSyllabifier(_Syllabifier):
+    '''Give each syllable the longest onset in the profile's split table.
+
+    The split table ('onsets') is the language's syllabification rule: for
+    French the explicit onset rule, for English and German the onsets
+    observed in the CELEX training split, for Italian and Spanish the
+    authored tables. Onsets that are only legal ('legal_onsets', e.g.
+    word-initial French st) never split a word.
     language                explicit language code
     profile                 LanguageProfile; omit to load the packaged one
     '''
@@ -134,11 +140,27 @@ class MaximalOnsetSyllabifier(_Syllabifier):
     def __init__(self, language, profile=None):
         self._configure(language, profile)
 
+    def _is_onset(self, labels):
+        return self.profile.is_split_onset(labels)
+
     def _boundary(self, labels, left, right):
         for candidate in range(left + 1, right):
-            if self.profile.is_split_onset(labels[candidate:right]):
+            if self._is_onset(labels[candidate:right]):
                 return candidate
         return right
+
+
+class MaximalOnsetSyllabifier(RuleSyllabifier):
+    '''Give each syllable the longest legal onset (maximum onset principle).
+
+    Uses every legal onset, the split table plus 'legal_onsets', so a
+    cluster that can start a word also starts a syllable (French e.ste).
+    language                explicit language code
+    profile                 LanguageProfile; omit to load the packaged one
+    '''
+
+    def _is_onset(self, labels):
+        return self.profile.is_legal_onset(labels)
 
 
 class CountSyllabifier(_Syllabifier):

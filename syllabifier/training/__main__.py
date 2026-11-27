@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..languages import LanguageProfile
 from ..learned import (ClassifierSyllabifier, CountSyllabifier,
-    MaximalOnsetSyllabifier)
+    MaximalOnsetSyllabifier, RuleSyllabifier)
 from .classifier import train_classifier
 from .counts import count_onsets_codas
 from .dataset import (SYLLABIC_COPY_RULE, load_examples, overlap_audit,
@@ -78,7 +78,8 @@ def _with_clusters(profile_data, train_counts, all_counts):
 
 def _models(language, profile, count_artifact, classifier):
     '''Build the runtime models around a profile outside package data.'''
-    return {'maximal_onset': MaximalOnsetSyllabifier(language, profile),
+    return {'rules': RuleSyllabifier(language, profile),
+        'maximal_onset': MaximalOnsetSyllabifier(language, profile),
         'counts': CountSyllabifier(language, count_artifact, profile),
         'classifier': ClassifierSyllabifier(language, classifier, profile)}
 
@@ -162,7 +163,7 @@ def train(language, output, celex_data=None, lexique_data=None):
             _scores(models, novel_test) if novel_test else {},
         'caveat': f'{audit["grouping"]}; agreement with '
             f'{audit["source"]} syllabification conventions, not all '
-            'dialects; maximal_onset splits with training-split onsets '
+            'dialects; rules splits with training-split onsets '
             'only'}
     test_copies = syllabic_copies(test, profile) if copies else []
     if test_copies:

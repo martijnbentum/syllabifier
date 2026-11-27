@@ -8,15 +8,16 @@ from .syllables import Syllable
 from .utils import B, GR, R, RE
 
 
-METHODS = ('maximal_onset', 'counts', 'classifier', 'pallier')
+METHODS = ('rules', 'maximal_onset', 'counts', 'classifier', 'pallier')
 
 
 @lru_cache(maxsize=None)
 def _packaged_model(language, method):
     from .learned import (ClassifierSyllabifier, CountSyllabifier,
-        MaximalOnsetSyllabifier)
+        MaximalOnsetSyllabifier, RuleSyllabifier)
     from .pallier import PallierSyllabifier
-    factory = {'maximal_onset': MaximalOnsetSyllabifier,
+    factory = {'rules': RuleSyllabifier,
+        'maximal_onset': MaximalOnsetSyllabifier,
         'counts': CountSyllabifier,
         'classifier': ClassifierSyllabifier,
         'pallier': PallierSyllabifier}[method]
@@ -45,18 +46,19 @@ def _phone_list(phones):
     return list(phones)
 
 
-def boundary_indices(phones, language, method='maximal_onset'):
+def boundary_indices(phones, language, method='rules'):
     '''Return syllable starts, excluding the initial zero position.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
-    method                  maximal_onset, counts, classifier, pallier
+    method                  rules (default), maximal_onset, counts,
+                            classifier, pallier
                             (fr only), or a model instance
     '''
     _, model, _ = _context(language, method)
     return model.boundary_indices(phones)
 
 
-def syllabify(phones, language, method='maximal_onset'):
+def syllabify(phones, language, method='rules'):
     '''Suggest syllabification without rewriting or duplicating phones.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
@@ -68,7 +70,7 @@ def syllabify(phones, language, method='maximal_onset'):
         zip([0] + boundaries, boundaries + [len(phones)])]
 
 
-def resyllabify_phones(phones, language, method='maximal_onset'):
+def resyllabify_phones(phones, language, method='rules'):
     '''Regroup input phone objects into lists of phones.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
@@ -172,7 +174,7 @@ class Result:
     '''
 
     def __init__(self, current=None, suggested=None, input=None, error=None,
-            method='maximal_onset'):
+            method='rules'):
         self.current = current
         self.suggested = suggested
         self.input = input
@@ -251,7 +253,7 @@ class Result:
         return '\n'.join(lines)
 
 
-def check_syllabification(syllables, language, method='maximal_onset'):
+def check_syllabification(syllables, language, method='rules'):
     '''Judge legality and agreement with the selected boundary method.
     syllables               non-empty sequence of syllable objects or lists
     language                explicit language code

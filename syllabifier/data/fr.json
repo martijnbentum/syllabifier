@@ -1000,7 +1000,7 @@
   ],
   "metadata": {
     "status": "experimental",
-    "method": "maximal_onset",
+    "method": "rules",
     "rule": "explicit French onset rule (scripts/build_french_profile.py): single consonant; obstruent + liquid except tl dl; either + glide. sC splits medially. Not Lexique syll (see method pallier for that convention).",
     "training_source": null,
     "held_out_validation": false,

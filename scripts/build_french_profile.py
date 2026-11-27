@@ -91,7 +91,7 @@ def build(lexique_path=None):
 
 
 def metadata(audit):
-    return {'status': 'experimental', 'method': 'maximal_onset',
+    return {'status': 'experimental', 'method': 'rules',
         'rule': 'explicit French onset rule (scripts/build_french_profile.py)'
             ': single consonant; obstruent + liquid except tl dl; either '
             '+ glide. sC splits medially. Not Lexique syll (see method '
