@@ -9,14 +9,14 @@ from types import MappingProxyType
 from .utils import B, R, RE
 
 
-LANGUAGES = ('en', 'de', 'fr', 'it', 'es')
+LANGUAGES = ('en', 'de', 'fr', 'it', 'es', 'nl')
 
 # Default method per language: the best-performing shipped method.
 # Evidence: README "Default method per language", docs/celex_evaluation.json
 # (en, de), docs/french_methods.md and docs/french_rule_references.md (fr),
 # docs/romance_profiles.md (it, es: the only method available).
 DEFAULT_METHODS = {'en': 'classifier', 'de': 'classifier', 'fr': 'rules',
-    'it': 'rules', 'es': 'rules'}
+    'it': 'rules', 'es': 'rules', 'nl': 'rules'}
 
 
 class ConfigurationError(ValueError):
@@ -60,6 +60,10 @@ class LanguageProfile:
         vowels = self.ambisyllabic.get('after_vowels', [])
         if set(vowels) - self.nuclei:
             raise ConfigurationError('after_vowels must be nuclei')
+        if self.ambisyllabic.get('placement', 'first') not in (
+                'first', 'second', 'keep'):
+            raise ConfigurationError(
+                "placement must be 'first', 'second' or 'keep'")
         if set(self.aliases) & self.known:
             raise ConfigurationError('aliases shadow canonical phones')
         if set(self.aliases.values()) - self.known:
@@ -153,7 +157,7 @@ class LanguageProfile:
 @lru_cache(maxsize=None)
 def default_method(language):
     '''Return the method used when none is given, for one language.
-    language                explicit language code: en, de, fr, it, or es
+    language                explicit language code: en, de, fr, it, es, or nl
 
     The default is the best-performing shipped method; see the README
     section "Default method per language" for scores and documents.
@@ -166,7 +170,7 @@ def default_method(language):
 
 def get_language(language):
     '''Load a language profile. Variety metadata is descriptive only.
-    language                explicit language code: en, de, fr, it, or es
+    language                explicit language code: en, de, fr, it, es, or nl
     '''
     if language not in LANGUAGES:
         raise ConfigurationError(

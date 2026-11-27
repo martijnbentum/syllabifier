@@ -11,9 +11,12 @@ then marks consonants that belong to both syllables:
   (short) vowels is shared, as proposed for Dutch (bakker, zonnig).
 
 A shared consonant ends the first syllable and starts the next. In plain
-boundary indices and syllable groups it belongs to the first syllable;
-the Boundary (kind 'ambisyllabic') and Syllable.shared record that it
-also starts the next one. Caller phones are never rewritten or duplicated.
+boundary indices and syllable groups it belongs to one of them, set by the
+profile's 'placement': 'first' (default; Italian patː.o, as MAUS),
+'second', or 'keep' (leave the method's boundary where it is and only mark
+it; Dutch, so rules output equals dutch_syllabifier: bɑ.kər, lɪŋ.ə). The
+Boundary (kind 'ambisyllabic') and Syllable.shared record that it belongs to both.
+Caller phones are never rewritten or duplicated.
 '''
 
 from .utils import B, R, RE
@@ -81,15 +84,21 @@ def mark(labels, starts, profile):
     starts                  syllable start indices from a method
     profile                 LanguageProfile
 
-    A shared consonant just after a boundary moves into the first
-    syllable; one just before a boundary stays there. Both are marked.
+    A shared consonant next to a boundary is placed in the first or the
+    second syllable according to the profile's 'placement'; it is marked
+    either way.
     '''
+    placement = profile.ambisyllabic.get('placement', 'first')
     boundaries = []
     for start in starts:
         if _is_shared(labels, start, profile):
-            boundaries.append(Boundary(start + 1, AMBISYLLABIC, start))
+            shared = start
         elif _is_shared(labels, start - 1, profile):
-            boundaries.append(Boundary(start, AMBISYLLABIC, start - 1))
+            shared = start - 1
         else:
             boundaries.append(Boundary(start))
+            continue
+        index = {'first': shared + 1, 'second': shared,
+            'keep': start}[placement]
+        boundaries.append(Boundary(index, AMBISYLLABIC, shared))
     return boundaries

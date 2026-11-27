@@ -144,7 +144,7 @@ def test_input_failure_is_an_uncheckable_result(word):
 
 
 @pytest.mark.parametrize('language,method', [
-    ('nl', 'maximal_onset'),
+    ('xx', 'maximal_onset'),
     ('es', 'unknown-method'),
     ('fr', 'classifier'),
 ])
@@ -202,7 +202,7 @@ def test_default_method_is_the_best_shipped_method_per_language():
     assert default_method('fr') == 'rules'
     assert set(DEFAULT_METHODS) == set(LANGUAGES)
     with pytest.raises(ConfigurationError):
-        default_method('nl')
+        default_method('xx')
 
 
 def test_results_name_the_resolved_default_method():

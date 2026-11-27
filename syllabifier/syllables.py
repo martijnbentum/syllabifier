@@ -13,8 +13,8 @@ class Syllable:
         self.phones = list(phones)
         phones_to_label(self.phones)
         self.legality = None
-        # The previous syllable's last phone when it is ambisyllabic
-        # (also starts this syllable); see syllabifier.boundaries.
+        # The consonant this syllable shares with the previous one
+        # (ambisyllabic; it belongs to both); see syllabifier.boundaries.
         self.shared = shared
 
     @property
