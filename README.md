@@ -231,8 +231,10 @@ Each phone is a separate shell argument. Quote labels when needed.
 
 ## Training and evaluation
 
-English/German training needs the adjacent `../celex` checkout and licensed
-CELEX-2 data; French training reads Lexique 3.83 from the ignored `data/lexique/`
+English/German/Dutch training needs the adjacent `../celex` checkout and
+licensed CELEX-2 data (Baayen, Piepenbrock & Gulikers 1995, *The CELEX
+Lexical Database*, CD-ROM, Linguistic Data Consortium, LDC96L14; cite it
+with any work based on the CELEX-derived models); French training reads Lexique 3.83 from the ignored `data/lexique/`
 folder (or `--lexique-data`). Install training dependencies with
 `uv sync --group train`; the train group uses the local `../phone_mapper`
 checkout (Lexique phone table) until that is published.
@@ -256,4 +258,4 @@ French/Italian/Spanish rules and limitations, and the
 [implementation plan](docs/implementation_plan.md) for remaining adapters,
 evaluation, and the later Dutch migration. Preserve source attribution and
 review dataset/model redistribution terms before publishing; see
-[NOTICE.md](NOTICE.md). No repository has been published or archived.
+[NOTICE.md](NOTICE.md).

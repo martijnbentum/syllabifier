@@ -9,9 +9,13 @@ English and German profiles and local model artifacts are derived from the
 user's licensed CELEX-2 installation. Raw lexicon entries are not included.
 Source checksums, normalization corrections, split details, and evaluation
 are recorded in docs/celex_audit.md and artifact metadata. Aggregate artifacts
-are not a grant of rights to the source data. This local first version has
-not been published; review applicable redistribution terms before publishing
-derived artifacts.
+are not a grant of rights to the source data. CELEX is licensed for research
+only, with no onward distribution of the lexical data.
+
+CELEX must be acknowledged in any publication or presentation of work based
+on it: R. H. Baayen, R. Piepenbrock & L. Gulikers, The CELEX Lexical
+Database (CD-ROM). Linguistic Data Consortium, University of Pennsylvania,
+Philadelphia, PA, 1995 (CELEX2, LDC96L14).
 
 The French profile (syllabifier/data/fr.json) applies an authored onset rule;
 its legal_onsets and codas are derived from Lexique 3.83 (Boris New,
