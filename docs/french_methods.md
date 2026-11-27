@@ -7,7 +7,7 @@ convention French should follow is undecided; the blind annotation in
 
 | method | what it does |
 | --- | --- |
-| `maximal_onset` (default) | Explicit French onset rule, built into `fr.json` by `scripts/build_french_profile.py`: onsets are one consonant, obstruent + liquid (not `tl dl vl`), or either + glide; `s` + consonant splits medially; longer clusters keep the longest legal onset. Closest to Laporte (1993); references and disagreements in [french_rule_references.md](french_rule_references.md). |
+| `maximal_onset` (default) | Explicit French onset rule, built into `fr.json` by `scripts/build_french_profile.py`: onsets are one consonant, obstruent + liquid (not `tl dl`), or either + glide; `s` + consonant splits medially; longer clusters keep the longest legal onset. Closest to Laporte (1992); references and disagreements in [french_rule_references.md](french_rule_references.md). |
 | `pallier` | Port of Pallier's `syllabation.awk`, the rules that produced Lexique's `syll` (100% agreement on all 70,997 Lexique pronunciations). |
 | `counts`, `classifier` | Trainable from Lexique (`--language fr`); not shipped, since they learn Lexique's (Pallier's) convention. |
 

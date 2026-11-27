@@ -400,6 +400,25 @@
     ],
     [
       "v",
+      "l"
+    ],
+    [
+      "v",
+      "l",
+      "j"
+    ],
+    [
+      "v",
+      "l",
+      "w"
+    ],
+    [
+      "v",
+      "l",
+      "ɥ"
+    ],
+    [
+      "v",
       "w"
     ],
     [
@@ -982,7 +1001,7 @@
   "metadata": {
     "status": "experimental",
     "method": "maximal_onset",
-    "rule": "explicit French onset rule (scripts/build_french_profile.py): single consonant; obstruent + liquid except tl dl vl; either + glide. sC splits medially. Not Lexique syll (see method pallier for that convention).",
+    "rule": "explicit French onset rule (scripts/build_french_profile.py): single consonant; obstruent + liquid except tl dl; either + glide. sC splits medially. Not Lexique syll (see method pallier for that convention).",
     "training_source": null,
     "held_out_validation": false,
     "legal_onsets": "word-initial Lexique 3.83 onsets in >= 3 pronunciations; legality only, never used to split",

@@ -7,7 +7,8 @@ Run with the training environment (needs phone_mapper and Lexique):
 The rule (maximal onset over a closed onset set):
 
 - onsets (used to split): one consonant; obstruent + liquid, except
-  t l, d l, v l (heterosyllabic medially: at.las); either of those + glide
+  t l, d l (heterosyllabic medially: at.las; Dell 1995); either of those
+  + glide
   (ɑ̃.plwa emploi, ɛ̃.kʁwa.jabl incroyable). s + consonant is not an onset,
   so medial sC splits (ɛs.pʁi esprit) and longer clusters keep the longest
   legal onset (ɛks.plwa exploit).
@@ -38,7 +39,7 @@ PROFILE = ROOT / 'syllabifier' / 'data' / 'fr.json'
 OBSTRUENTS = ('p', 'b', 't', 'd', 'k', 'ɡ', 'f', 'v')
 LIQUIDS = ('l', 'ʁ')
 GLIDES = ('j', 'w', 'ɥ')
-NOT_ONSETS = {('t', 'l'), ('d', 'l'), ('v', 'l')}
+NOT_ONSETS = {('t', 'l'), ('d', 'l')}
 MIN_TYPES = 3
 
 
@@ -92,7 +93,7 @@ def build(lexique_path=None):
 def metadata(audit):
     return {'status': 'experimental', 'method': 'maximal_onset',
         'rule': 'explicit French onset rule (scripts/build_french_profile.py)'
-            ': single consonant; obstruent + liquid except tl dl vl; either '
+            ': single consonant; obstruent + liquid except tl dl; either '
             '+ glide. sC splits medially. Not Lexique syll (see method '
             'pallier for that convention).',
         'training_source': None, 'held_out_validation': False,

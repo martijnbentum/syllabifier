@@ -86,7 +86,7 @@ Not accessible: Laporte (1992) itself; Côté, "French" (CAPTCHA).
 | single consonant starts the next syllable | `ka.do` | 3, 4, 5 | >99% | agrees |
 | obstruent + liquid is an onset | `a.pʁi` | 3, 4, 5 | `gr br gl` ≥91% | agrees |
 | `vʁ` is an onset | `a.vʁil` | 3 (`a.vril`), 4, 5 | `.vr` 75% (reference) | agrees |
-| `vl` is not an onset | `dev.lɔ.pe` | 3, 4 and 5 all count `vl` as an onset | not tested | **disagrees with all three** |
+| `vl` is an onset (changed after this check) | `de.vlɔ.pe` | 3, 4, 5 | not tested | agrees |
 | `tl`, `dl` are not onsets | `at.las` | 3, 5 split; 4 keeps them | not tested | agrees with 3, 5; disagrees with 4 |
 | sibilant + liquid is not an onset | `le.ʒis.la.tif` | 3 splits; 5 keeps | `zl` → `z.l` 85% | agrees with 3 and speakers |
 | other two-consonant clusters split | `aʁ.dɑ̃`, `ad.mi` | 3, 4, 5 | ≥83% for most | agrees |
@@ -101,12 +101,12 @@ Not accessible: Laporte (1992) itself; Côté, "French" (CAPTCHA).
 | compounds and prefixes ignored | `ʃɛ.fljø` | 3 treats them as separate 'words' | | **disagrees with 3** |
 
 The rule is in effect Laporte's procedure (minimum onset, obstruent + liquid
-kept together, glides attached to the onset), except for `vl`, `tl`, `dl`.
+kept together, glides attached to the onset), except for `tl`, `dl` (split, with Dell and Pallier).
 
 ## Outcome per point
 
-1. `vl`: **against the rule.** Dell, Laporte and Pallier all count `vl` as
-   an onset (`de.vlɔ.pe`). Recommended change: make `vl` an onset.
+1. `vl`: **was against the rule.** Dell, Laporte and Pallier all count
+   `vl` as an onset (`de.vlɔ.pe`); the rule now does too.
 2. `vʁ`: **for the rule.** All three theories, and the speakers' reference
    segmentation (75%). The 1999 report of a split was condition 1 only.
 3. Sibilant + liquid: **for the rule.** Dell and the speakers (`z.l` 85%);

@@ -42,6 +42,8 @@ def test_pallier_is_french_only():
     'ɛks.plwa',       # exploit: longest legal onset
     'katʁ.vɛ̃',        # quatre-vingts without schwa
     'at.las',         # t l is not an onset
+    'de.vlo.pe',      # v l is an onset (Dell 1995, Laporte, Pallier)
+    'le.ʒis.la.tif',  # sibilant + liquid is not an onset
     'mu.ʃwaʁ',        # consonant + glide
     'pa.ʁa.plɥi',
 ])
