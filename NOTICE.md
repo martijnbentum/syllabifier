@@ -32,5 +32,6 @@ Italian count and classifier artifacts (it_counts.json, it_classifier.json)
 are trained on PhonItalia and carry the same attribution.
 
 The Spanish profile is an authored rule table (scripts/build_spanish_profile.py);
-no corpus data is included. ESPADA, which has no license, was used for
-local evaluation only (docs/spanish_methods.md).
+no corpus data is included. ESPADA (LDC user agreement: non-commercial
+research, no redistribution) was used for local evaluation only and is not
+included in any form (docs/spanish_methods.md).

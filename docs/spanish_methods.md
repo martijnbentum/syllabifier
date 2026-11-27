@@ -1,8 +1,9 @@
 # Spanish methods
 
 The Spanish profile is authored from the rule only;
-no corpus-derived tables are shipped and no models are trained (the one
-syllabified lexicon available in bulk has no license).
+no corpus-derived tables or trained models are shipped (the one
+syllabified lexicon available in bulk, ESPADA, is under the LDC user
+agreement: non-commercial research only, no redistribution).
 
 | method | what it does |
 | --- | --- |
@@ -33,7 +34,12 @@ download):
 
 - **ESPADA** (Gonzalez 2022, LAW-XVI; https://github.com/simongonzalez/ESPADA):
   628,300 entries with syllabified IPA, pan-dialect (Latin American base).
-  **No license**: local evaluation only (`data/espada/`, gitignored).
+  The GitHub copy has no license file; the LDC distribution's user
+  agreement applies: non-commercial linguistic research only; limited
+  excerpts may appear in reports; no redistribution outside the research
+  group. Local evaluation and local training only (`data/espada/` and
+  `.training-output/`, both gitignored); never commit the data, tables
+  that reproduce its entries, or models trained on it.
   Syllables are generated from spelling and contain errors (*deshacer*
   `de.ʃa.seɾ`, *baúl* `bawl`, *intransmisible* `in.tɾan.smi…`).
 - **EsPal** (Duchon et al. 2013): web interface only, no bulk download.
