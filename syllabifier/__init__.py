@@ -5,6 +5,7 @@ from .languages import (DEFAULT_METHODS, LANGUAGES, ConfigurationError,
 from .learned import (ClassifierSyllabifier, CountSyllabifier,
     MaximalOnsetSyllabifier, RuleSyllabifier)
 from .pallier import PallierSyllabifier
+from .boundaries import Boundary
 from .phones import Phone, phone_to_label, phones_to_label
 from .syllabify_phraser import (
     analyse_phrase,
@@ -17,6 +18,7 @@ from .syllabify_phraser import (
 from .syllabifier import (
     METHODS,
     Legality,
+    boundaries,
     Result,
     boundary_indices,
     check_syllabification,
@@ -27,11 +29,13 @@ from .syllabifier import (
 from .syllables import Syllable
 
 __all__ = [
-    'DEFAULT_METHODS', 'LANGUAGES', 'METHODS', 'ClassifierSyllabifier', 'ConfigurationError',
+    'Boundary', 'DEFAULT_METHODS', 'LANGUAGES', 'METHODS',
+    'ClassifierSyllabifier', 'ConfigurationError',
     'CountSyllabifier', 'LanguageProfile', 'Legality',
     'MaximalOnsetSyllabifier', 'PallierSyllabifier', 'Phone', 'Result',
     'RuleSyllabifier', 'Syllable',
-    'analyse_phrase', 'default_method', 'analyse_syllable', 'analyse_word', 'boundary_indices',
+    'analyse_phrase', 'analyse_syllable', 'analyse_word', 'boundaries',
+    'boundary_indices', 'default_method',
     'check_syllabification', 'get_language', 'is_legal_syllable',
     'is_valid_phrase', 'is_valid_syllable', 'is_valid_word', 'phone_to_label',
     'phones_to_label', 'resyllabify_phones', 'syllabify',

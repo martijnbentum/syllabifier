@@ -7,12 +7,15 @@ class Syllable:
     phones                  list of IPA strings or phone objects
     '''
 
-    def __init__(self, phones):
+    def __init__(self, phones, shared=None):
         if isinstance(phones, (str, bytes)):
             raise TypeError('phones must be a sequence, not a string')
         self.phones = list(phones)
         phones_to_label(self.phones)
         self.legality = None
+        # The previous syllable's last phone when it is ambisyllabic
+        # (also starts this syllable); see syllabifier.boundaries.
+        self.shared = shared
 
     @property
     def label(self):

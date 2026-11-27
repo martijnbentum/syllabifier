@@ -113,6 +113,32 @@ models, and mismatched model languages raise `ConfigurationError`. Unknown
 phone labels and missing nuclei raise `ValueError`. There is no fallback to
 another language or method.
 
+### Ambisyllabic consonants (experimental, needs review)
+
+Some consonants belong to two syllables. `boundaries()` returns typed
+boundaries (`Boundary`, kind `normal` or `ambisyllabic`); a profile's
+`ambisyllabic` block says when a consonant is shared, after any method has
+placed the boundary:
+
+- `long_consonants`: a length-marked consonant (Italian `tː`, as in Common
+  Voice / MAUS) is decided as its short counterpart and marked shared;
+- `after_vowels`: a single consonant between vowels after one of these
+  short vowels is shared (planned for Dutch; not enabled anywhere yet).
+
+```python
+from syllabifier import boundaries, syllabify
+
+boundaries(['p', 'a', 'tː', 'o'], language='it')
+# [Boundary index 3 | shared 2]
+syllables = syllabify(['p', 'a', 'tː', 'o'], language='it')
+# [['p', 'a', 'tː'], ['o']]; syllables[1].shared == 'tː'
+```
+
+In `boundary_indices()` and `syllabify()` the shared consonant counts in the
+first syllable; `Syllable.shared` on the next syllable names it. Doubled
+consonants (`t t`) keep an ordinary boundary between them. Whether this works
+in practice (e.g. for time-aligned syllables) still needs review.
+
 Every model accepts an optional `profile`, a `LanguageProfile` used instead of
 the packaged one, for example to run a freshly trained model from a training
 output folder:

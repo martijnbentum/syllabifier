@@ -61,16 +61,33 @@ def boundary_indices(phones, language, method=None):
     return model.boundary_indices(phones)
 
 
+def boundaries(phones, language, method=None):
+    '''Return typed boundaries (syllabifier.boundaries.Boundary).
+    phones                  list of IPA strings or objects with .label
+    language                explicit language code
+    method                  boundary method name or model instance
+
+    Marks ambisyllabic (shared) consonants where the language profile
+    enables it (Italian long consonants). Experimental: needs review.
+    '''
+    _, model, _ = _context(language, method)
+    return model.boundaries(phones)
+
+
 def syllabify(phones, language, method=None):
     '''Suggest syllabification without rewriting or duplicating phones.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
     method                  boundary method name or model instance
+
+    A shared (ambisyllabic) consonant stays in the first syllable; the
+    next syllable's .shared names it.
     '''
+    from .learned import _groups
+
     phones = _phone_list(phones)
-    boundaries = boundary_indices(phones, language, method)
-    return [Syllable(phones[start:end]) for start, end in
-        zip([0] + boundaries, boundaries + [len(phones)])]
+    _, model, _ = _context(language, method)
+    return _groups(phones, model.boundaries(phones))
 
 
 def resyllabify_phones(phones, language, method=None):

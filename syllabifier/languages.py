@@ -46,6 +46,8 @@ class LanguageProfile:
             tuple(c) for c in data.get('legal_onsets', []))
         self.codas = frozenset(tuple(c) for c in data['codas'])
         self.max_coda = data.get('max_coda')
+        self.ambisyllabic = MappingProxyType(dict(data.get('ambisyllabic',
+            {})))
         self.metadata = MappingProxyType(dict(data.get('metadata', {})))
         self._validate()
 
@@ -55,6 +57,9 @@ class LanguageProfile:
             raise ConfigurationError('max_coda must be a non-negative integer')
         if not self.nuclei or self.nuclei & self.consonants:
             raise ConfigurationError('invalid nucleus/consonant inventory')
+        vowels = self.ambisyllabic.get('after_vowels', [])
+        if set(vowels) - self.nuclei:
+            raise ConfigurationError('after_vowels must be nuclei')
         if set(self.aliases) & self.known:
             raise ConfigurationError('aliases shadow canonical phones')
         if set(self.aliases.values()) - self.known:
@@ -74,7 +79,26 @@ class LanguageProfile:
         label                   IPA phone label
         '''
         label = unicodedata.normalize('NFC', label)
-        return self.aliases.get(label, label)
+        label = self.aliases.get(label, label)
+        if self._long_base(label) is not None:
+            return self._long_base(label)
+        return label
+
+    def _long_base(self, label):
+        '''Short counterpart of a length-marked consonant, if enabled.'''
+        if not self.ambisyllabic.get('long_consonants'):
+            return None
+        if not label.endswith('ː') or len(label) < 2:
+            return None
+        base = self.aliases.get(label[:-1], label[:-1])
+        return base if base in self.consonants else None
+
+    def is_long_consonant(self, label):
+        '''Return whether a label is a length-marked consonant (tː).
+        label                   IPA phone label
+        '''
+        label = unicodedata.normalize('NFC', label)
+        return self._long_base(self.aliases.get(label, label)) is not None
 
     def canonical_labels(self, labels):
         '''Return canonical labels without rewriting caller phones.

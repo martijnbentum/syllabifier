@@ -101,5 +101,8 @@ uses at most one coda consonant (profile `max_coda: 1`).
    Bertinetto's conclusion; the rule gives one answer.
 2. `ks` + consonant: the coda limit gives `ɛk.stra`, PhonItalia `ɛks.tra`;
    no Italian speaker data.
-3. Geminates as one long phone (`tː`) in Common Voice input: decided when
-   Common Voice Italian is handled.
+3. Geminates as one long phone (`tː`) in Common Voice input: marked
+   ambisyllabic (shared by both syllables), following the standard
+   analysis of geminates as one consonant linked to two syllables (Hayes
+   1989; Payne 2005: "usually considered ambisyllabic"). Experimental;
+   needs review in practice.

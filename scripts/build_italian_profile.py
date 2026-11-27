@@ -93,7 +93,7 @@ def build():
     data['consonants'], data['aliases'] = inventory(data, examples)
     onsets = rule_onsets(data['consonants'])
     data.update(onsets=sorted(map(list, onsets)), legal_onsets=[], codas=[],
-        max_coda=MAX_CODA)
+        max_coda=MAX_CODA, ambisyllabic={'long_consonants': True})
     initial, _ = corpus_tables(examples, LanguageProfile(data))
     legal = {o for o, n in initial.items()
         if o and n >= MIN_TYPES and o not in onsets}
@@ -124,8 +124,10 @@ def metadata(old, audit):
         'source': 'PhonItalia 1.10 (Goslin, Galluzzi & Romani 2014) via '
             'phonItaliaR, CC BY 4.0',
         'source_sha256': audit['source_sha256'],
-        'geminates': 'two phones (t t); a single long phone (tː) is not '
-            'split', 'coverage': [line for line in old.get('coverage', [])
+        'geminates': 'two phones (t t) split normally; a long phone (tː) '
+            'is decided as t and marked ambisyllabic (shared by both '
+            'syllables; experimental, needs review in practice)',
+        'coverage': [line for line in old.get('coverage', [])
             if 'sC' not in line and 'single tokens' not in line] + [
             'Affricates are single tokens with tie bars (t͡ʃ); untied '
             'spellings are aliases. Explicit falling diphthong tokens carry a '

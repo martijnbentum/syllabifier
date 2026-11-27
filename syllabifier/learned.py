@@ -79,6 +79,17 @@ def _cluster_table(artifact, name, kind):
     return MappingProxyType(dict(table))
 
 
+def _groups(phones, boundaries):
+    '''Syllables from typed boundaries; shared phones are recorded.'''
+    starts = [b.index for b in boundaries]
+    syllables = [Syllable(phones[a:b]) for a, b in
+        zip([0] + starts, starts + [len(phones)])]
+    for boundary, syllable in zip(boundaries, syllables[1:]):
+        if boundary.ambisyllabic:
+            syllable.shared = phones[boundary.shared]
+    return syllables
+
+
 class _Syllabifier:
     '''Place exactly one boundary between consecutive nucleus phones.'''
 
@@ -97,18 +108,31 @@ class _Syllabifier:
         return max(range(left + 1, right + 1),
             key=lambda b: self.score(labels, b))
 
-    def boundary_indices(self, phones):
-        '''Predict syllable starts, excluding the initial zero position.
+    def boundaries(self, phones):
+        '''Predict typed boundaries, marking ambisyllabic consonants.
         phones                  IPA phone sequence
+
+        Ambisyllabic marking is experimental (syllabifier.boundaries).
         '''
-        labels = phones_to_label(phones)
-        self.profile.check_known(labels)
-        labels = self.profile.canonical_labels(labels)
+        from .boundaries import mark
+
+        raw = phones_to_label(phones)
+        self.profile.check_known(raw)
+        labels = self.profile.canonical_labels(raw)
         nuclei = self.profile.nucleus_indices(labels)
         if not nuclei:
             raise ValueError('phone sequence has no nucleus')
-        return [self._boundary(labels, left, right)
+        starts = [self._boundary(labels, left, right)
             for left, right in zip(nuclei, nuclei[1:])]
+        return mark(raw, starts, self.profile)
+
+    def boundary_indices(self, phones):
+        '''Predict syllable starts, excluding the initial zero position.
+        phones                  IPA phone sequence
+
+        A shared (ambisyllabic) consonant counts in the first syllable.
+        '''
+        return [b.index for b in self.boundaries(phones)]
 
     def syllabify(self, phones):
         '''Return syllables preserving caller phone objects.
@@ -117,9 +141,7 @@ class _Syllabifier:
         if isinstance(phones, (str, bytes)):
             raise TypeError('phones must be a sequence, not a string')
         phones = list(phones)
-        boundaries = self.boundary_indices(phones)
-        return [Syllable(phones[start:end]) for start, end in
-            zip([0] + boundaries, boundaries + [len(phones)])]
+        return _groups(phones, self.boundaries(phones))
 
     def __repr__(self):
         return f'{R}{type(self).__name__}{RE} {B}language {RE}{self.language}'

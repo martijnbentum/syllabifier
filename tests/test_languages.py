@@ -65,9 +65,9 @@ def test_atomic_affricate_is_not_a_consonant_cluster():
     assert not get_language('it').is_legal_onset(['t', 'ʃ'])
 
 
-def test_italian_length_marked_geminate_is_not_silently_expanded():
-    with pytest.raises(ValueError, match='unknown phone'):
-        syllabify(['p', 'a', 'tː', 'o'], language='it')
+def test_italian_length_marked_geminate_is_kept_as_one_phone():
+    groups = syllabify(['p', 'a', 'tː', 'o'], language='it')
+    assert [p for s in groups for p in s.phones] == ['p', 'a', 'tː', 'o']
 
 
 def test_explicit_diphthong_and_hiatus_have_different_nucleus_counts():
@@ -109,3 +109,42 @@ def test_max_coda_must_be_a_non_negative_integer():
     for bad in (-1, 'one', True):
         with pytest.raises(ConfigurationError):
             LanguageProfile(dict(data, max_coda=bad))
+
+
+def test_italian_long_consonant_is_shared_by_both_syllables():
+    from syllabifier import Boundary, boundaries, syllabify
+    phones = ['p', 'a', 'tː', 'o']
+    assert boundaries(phones, language='it') == [
+        Boundary(3, 'ambisyllabic', 2)]
+    first, second = syllabify(phones, language='it')
+    assert first.phones == ['p', 'a', 'tː'] and second.phones == ['o']
+    assert second.shared == 'tː' and first.shared is None
+    cluster = syllabify(['a', 'tː', 'r', 'a'], language='it')
+    assert [s.phones for s in cluster] == [['a', 'tː'], ['r', 'a']]
+    assert cluster[1].shared == 'tː'
+
+
+def test_doubled_geminates_keep_a_normal_boundary():
+    from syllabifier import Boundary, boundaries
+    assert boundaries(['p', 'a', 't', 't', 'o'], language='it') == [
+        Boundary(3)]
+
+
+def test_after_vowels_marks_a_single_consonant_as_shared():
+    import json
+    from importlib import resources
+    from syllabifier import LanguageProfile
+    from syllabifier.learned import RuleSyllabifier
+    path = resources.files('syllabifier').joinpath('data', 'it.json')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['ambisyllabic'] = {'after_vowels': ['a']}
+    model = RuleSyllabifier('it', LanguageProfile(data))
+    marked = model.boundaries(['b', 'a', 'k', 'e', 'r'])
+    assert marked[0].ambisyllabic and marked[0].shared == 2
+    assert not model.boundaries(['b', 'e', 'k', 'e', 'r'])[0].ambisyllabic
+
+
+def test_long_consonants_are_rejected_without_the_profile_option():
+    from syllabifier import syllabify
+    with pytest.raises(ValueError):
+        syllabify(['p', 'a', 'tː', 'o'], language='es')

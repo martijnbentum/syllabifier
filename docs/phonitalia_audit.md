@@ -81,6 +81,8 @@ Top medial splits: `n.t`, `t.t` (geminate), `n.d`, `s.t`, `s.s`, `l.l`,
 
 1. `s` + consonant: PhonItalia `pas.ta`, current profile `pa.sta`. A
    literature check (as for French) should precede a decision.
-2. Geminates in input from Common Voice / MAUS (`tː` as one phone): the
-   package cannot put a boundary inside one phone. Decided later.
+2. Geminates in input from Common Voice / MAUS (`tː` as one phone):
+   `tː` is decided as `t` and marked
+   ambisyllabic, shared by both syllables (`syllabifier/boundaries.py`).
+   Experimental; needs review in practice.
 3. Original PhonItalia license terms.

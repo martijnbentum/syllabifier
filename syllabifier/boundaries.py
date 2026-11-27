@@ -1,0 +1,95 @@
+'''Typed syllable boundaries, including ambisyllabic (shared) consonants.
+
+Status: experimental, needs review in practice.
+
+Any method places ordinary boundaries; a profile's 'ambisyllabic' block
+then marks consonants that belong to both syllables:
+
+- long_consonants: a length-marked consonant (Italian tː) is shared;
+  methods decide on its short counterpart (t).
+- after_vowels: a single consonant between vowels after one of these
+  (short) vowels is shared, as proposed for Dutch (bakker, zonnig).
+
+A shared consonant ends the first syllable and starts the next. In plain
+boundary indices and syllable groups it belongs to the first syllable;
+the Boundary (kind 'ambisyllabic') and Syllable.shared record that it
+also starts the next one. Caller phones are never rewritten or duplicated.
+'''
+
+from .utils import B, R, RE
+
+NORMAL = 'normal'
+AMBISYLLABIC = 'ambisyllabic'
+
+
+class Boundary:
+    '''A syllable start, optionally with a consonant shared across it.
+    index                   start of the next syllable (phone index)
+    kind                    'normal' or 'ambisyllabic'
+    shared                  index of the shared phone, or None
+    '''
+
+    def __init__(self, index, kind=NORMAL, shared=None):
+        self.index = index
+        self.kind = kind
+        self.shared = shared
+
+    @property
+    def ambisyllabic(self):
+        return self.kind == AMBISYLLABIC
+
+    def __repr__(self):
+        m = f'{R}Boundary{RE} {B}index {RE}{self.index}'
+        if self.ambisyllabic:
+            m += f' | {B}shared {RE}{self.shared}'
+        return m
+
+    def __eq__(self, other):
+        if not isinstance(other, Boundary):
+            return NotImplemented
+        return (self.index, self.kind, self.shared) == (
+            other.index, other.kind, other.shared)
+
+    __hash__ = None
+
+
+def _is_shared(labels, position, profile):
+    '''Return whether the consonant at position belongs to both syllables.
+    labels                  caller labels (length marks kept)
+    position                phone index next to a boundary
+    profile                 LanguageProfile with an 'ambisyllabic' block
+    '''
+    if not 0 < position < len(labels) - 1:
+        return False
+    label = labels[position]
+    if profile.is_nucleus(label):
+        return False
+    if profile.ambisyllabic.get('long_consonants') and (
+            profile.is_long_consonant(label)):
+        return True
+    vowels = profile.ambisyllabic.get('after_vowels')
+    if not vowels:
+        return False
+    before, after = labels[position - 1], labels[position + 1]
+    return (profile.canonical_label(before) in vowels
+        and profile.is_nucleus(after))
+
+
+def mark(labels, starts, profile):
+    '''Return Boundary objects for syllable starts decided by a method.
+    labels                  caller labels (length marks kept)
+    starts                  syllable start indices from a method
+    profile                 LanguageProfile
+
+    A shared consonant just after a boundary moves into the first
+    syllable; one just before a boundary stays there. Both are marked.
+    '''
+    boundaries = []
+    for start in starts:
+        if _is_shared(labels, start, profile):
+            boundaries.append(Boundary(start + 1, AMBISYLLABIC, start))
+        elif _is_shared(labels, start - 1, profile):
+            boundaries.append(Boundary(start, AMBISYLLABIC, start - 1))
+        else:
+            boundaries.append(Boundary(start))
+    return boundaries

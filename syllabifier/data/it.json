@@ -662,12 +662,13 @@
     "coda_policy": "advisory; rule codas on PhonItalia in >= 3 pronunciations plus all single consonants",
     "source": "PhonItalia 1.10 (Goslin, Galluzzi & Romani 2014) via phonItaliaR, CC BY 4.0",
     "source_sha256": "22d22409c1fc3ad2844f47543f3017c50ef9d3f95f5196093ff2203d7f071b17",
-    "geminates": "two phones (t t); a single long phone (tː) is not split",
+    "geminates": "two phones (t t) split normally; a long phone (tː) is decided as t and marked ambisyllabic (shared by both syllables; experimental, needs review in practice)",
     "coverage": [
       "Broad standard-Italian phone inventory; coverage is descriptive, not a dialect requirement.",
       "Doubled consonant tokens express geminates and permit a boundary between them. Length-marked consonant tokens are not collapsed.",
       "Both s and z before voiced consonants are accepted without rewriting the caller phones or deriving allophonic voicing.",
       "No intrinsic gemination or syntactic doubling is inserted.",
+      "s + consonant splits inside a word (pas.ta), following the phonological literature and PhonItalia; speakers are divided.",
       "s + consonant splits inside a word (pas.ta), following the phonological literature and PhonItalia; speakers are divided.",
       "Affricates are single tokens with tie bars (t͡ʃ); untied spellings are aliases. Explicit falling diphthong tokens carry a non-syllabic diacritic.",
       "s + consonant splits inside a word (pas.ta), following the phonological literature and PhonItalia; speakers are divided."
@@ -844,5 +845,8 @@
       "w"
     ]
   ],
-  "max_coda": 1
+  "max_coda": 1,
+  "ambisyllabic": {
+    "long_consonants": true
+  }
 }
