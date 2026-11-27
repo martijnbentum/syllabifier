@@ -13,9 +13,12 @@ from .counts import count_onsets_codas
 from .dataset import (SYLLABIC_COPY_RULE, load_examples, overlap_audit,
     split_examples, syllabic_copies)
 from .lexique import load_examples as load_lexique
+from .phonitalia import load_examples as load_phonitalia
 from .wiktionary import load_examples as load_wiktionary
 
-SOURCE_ALIASES = {'en': {'r': 'ɹ'}, 'de': {}, 'fr': {'r': 'ʁ', 'ɑ': 'a'}}
+SOURCE_ALIASES = {'en': {'r': 'ɹ'}, 'de': {}, 'fr': {'r': 'ʁ', 'ɑ': 'a'},
+    'it': {'tʃ': 't͡ʃ', 'dʒ': 'd͡ʒ', 'ts': 't͡s', 'dz': 'd͡z', 'i̯': 'j',
+        'u̯': 'w'}}
 from .evaluate import evaluate
 
 
@@ -27,7 +30,8 @@ def _write(path, value):
 
 def _profile(language, inventory, audit):
     '''Build the inventory before deriving cluster tables.'''
-    name = {'en': 'English', 'de': 'German', 'fr': 'French'}[language]
+    name = {'en': 'English', 'de': 'German', 'fr': 'French',
+        'it': 'Italian'}[language]
     aliases = dict(SOURCE_ALIASES[language])
     if 'ɡ' in inventory['consonants'] and 'g' not in inventory['consonants']:
         aliases['g'] = 'ɡ'
@@ -100,6 +104,8 @@ def _load(language, celex_data, lexique_data, source=None):
         return load_wiktionary(subset='lemmas')
     if language == 'fr':
         return load_lexique(lexique_data)
+    if language == 'it':
+        return load_phonitalia()
     return load_examples(language, celex_data)
 
 
@@ -187,7 +193,7 @@ def train(language, output, celex_data=None, lexique_data=None,
 def main():
     '''Parse the reproducible command-line training configuration.'''
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--language', choices=('en', 'de', 'fr'),
+    parser.add_argument('--language', choices=('en', 'de', 'fr', 'it'),
         required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--celex-data', type=Path)
