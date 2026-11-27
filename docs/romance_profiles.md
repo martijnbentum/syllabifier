@@ -53,6 +53,11 @@ vowel tokens count as separate nuclei.
 
 ## Spanish
 
+Superseded: Spanish now uses an explicit onset rule built by
+`scripts/build_spanish_profile.py` (`tl` kept together); see
+[spanish_methods.md](spanish_methods.md). The notes below are the original
+background.
+
 The [RAE/ASALE account](https://temporalweb.asale.org/ortograf%C3%ADa/principios-por-los-que-se-rige-el-sistema-de-acentuaci%C3%B3n-gr%C3%A1fica-del-espa%C3%B1ol)
 recognizes geographic variation in /tl/ segmentation. This baseline chooses
 the split /t.l/ convention rather than enforcing a single correct variety.

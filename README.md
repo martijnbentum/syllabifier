@@ -8,8 +8,8 @@ and trained count/classifier models. French has an explicit onset rule and
 Pallier's Lexique rules, both under evaluation (see
 [French methods](docs/french_methods.md)). Italian has an explicit onset rule
 checked against PhonItalia (see [Italian references](docs/italian_rule_references.md)).
-Spanish has an experimental maximal-onset profile, with no corpus training or
-held-out accuracy claim yet. Dutch remains in the separate `dutch_syllabifier` package
+Spanish has an explicit onset rule checked against ESPADA and Common Voice
+Spanish (see [Spanish methods](docs/spanish_methods.md)). Dutch remains in the separate `dutch_syllabifier` package
 until its compatibility migration.
 
 | Language | Code | Maximal onset | Counts / classifier |
@@ -18,7 +18,7 @@ until its compatibility migration.
 | German | `de` | CELEX-observed clusters | CELEX-trained |
 | French | `fr` | Explicit onset rule; `pallier` method | Trainable from Lexique, not shipped |
 | Italian | `it` | Explicit onset rule (PhonItalia-checked) | PhonItalia-trained, shipped as options |
-| Spanish | `es` | Experimental rule table | Unavailable |
+| Spanish | `es` | Explicit onset rule | Unavailable |
 
 ## Default method per language
 
@@ -32,7 +32,7 @@ used (`Result.method`).
 | German | `classifier` | 0.977 (counts 0.817, rules 0.726) | as above |
 | French | `rules` | matches speaker experiments (Goslin & Frauenfelder 2001, Goslin & Floccia 2007) and the theory (Dell 1995, Laporte); best shipped method on French Wiktionary (0.954; Pallier 0.948) | [French methods](docs/french_methods.md), [references](docs/french_rule_references.md) |
 | Italian | `rules` | explicit onset rule (`pas.ta`, `in.stra.da.re`, `a.tlɛ.ta`, `pat.to`): 0.994 word accuracy on held-out PhonItalia words (previous table 0.866); `classifier` (0.996) and `counts` (0.951) are shipped as options; the default stays the transparent rule, the gap being mostly PhonItalia's prefix splits | [Italian methods](docs/italian_methods.md), [PhonItalia audit](docs/phonitalia_audit.md), [references](docs/italian_rule_references.md) |
-| Spanish | `rules` | only method available; experimental, not evaluated | [Romance profiles](docs/romance_profiles.md) |
+| Spanish | `rules` | explicit onset rule (`a.tle.ta`, `tɾans.poɾ.te`): 0.999 agreement with ESPADA and on Common Voice Spanish; no trained models (no licensed syllabified source) | [Spanish methods](docs/spanish_methods.md) |
 
 Scores are agreement with one source's syllabification conventions (CELEX,
 Wiktionary), not universal correctness. Pass `method=` to choose another

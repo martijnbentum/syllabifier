@@ -16,36 +16,40 @@
     "ui̯"
   ],
   "consonants": [
-    "p",
     "b",
-    "t",
     "d",
-    "k",
-    "ɡ",
     "f",
-    "θ",
-    "s",
-    "x",
-    "tʃ",
-    "ʝ",
+    "j",
+    "k",
+    "l",
     "m",
     "n",
-    "ɲ",
-    "l",
-    "ʎ",
-    "ɾ",
+    "p",
     "r",
-    "j",
+    "s",
+    "t",
+    "t͡ʃ",
     "w",
-    "β",
+    "x",
     "ð",
-    "ɣ"
+    "ɡ",
+    "ɣ",
+    "ɲ",
+    "ɾ",
+    "ʃ",
+    "ʎ",
+    "ʝ",
+    "β",
+    "θ"
   ],
   "aliases": {
     "g": "ɡ",
-    "t͡ʃ": "tʃ",
     "i̯": "j",
-    "u̯": "w"
+    "u̯": "w",
+    "tʃ": "t͡ʃ",
+    "ŋ": "n",
+    "ɱ": "n",
+    "z": "s"
   },
   "onsets": [
     [
@@ -67,6 +71,20 @@
     [
       "b",
       "l",
+      "w"
+    ],
+    [
+      "b",
+      "r"
+    ],
+    [
+      "b",
+      "r",
+      "j"
+    ],
+    [
+      "b",
+      "r",
       "w"
     ],
     [
@@ -93,6 +111,20 @@
     [
       "d",
       "j"
+    ],
+    [
+      "d",
+      "r"
+    ],
+    [
+      "d",
+      "r",
+      "j"
+    ],
+    [
+      "d",
+      "r",
+      "w"
     ],
     [
       "d",
@@ -135,6 +167,20 @@
     ],
     [
       "f",
+      "r"
+    ],
+    [
+      "f",
+      "r",
+      "j"
+    ],
+    [
+      "f",
+      "r",
+      "w"
+    ],
+    [
+      "f",
       "w"
     ],
     [
@@ -173,6 +219,20 @@
     [
       "k",
       "l",
+      "w"
+    ],
+    [
+      "k",
+      "r"
+    ],
+    [
+      "k",
+      "r",
+      "j"
+    ],
+    [
+      "k",
+      "r",
       "w"
     ],
     [
@@ -249,6 +309,20 @@
     ],
     [
       "p",
+      "r"
+    ],
+    [
+      "p",
+      "r",
+      "j"
+    ],
+    [
+      "p",
+      "r",
+      "w"
+    ],
+    [
+      "p",
       "w"
     ],
     [
@@ -296,6 +370,34 @@
     ],
     [
       "t",
+      "l"
+    ],
+    [
+      "t",
+      "l",
+      "j"
+    ],
+    [
+      "t",
+      "l",
+      "w"
+    ],
+    [
+      "t",
+      "r"
+    ],
+    [
+      "t",
+      "r",
+      "j"
+    ],
+    [
+      "t",
+      "r",
+      "w"
+    ],
+    [
+      "t",
       "w"
     ],
     [
@@ -313,7 +415,15 @@
       "w"
     ],
     [
-      "tʃ"
+      "t͡ʃ"
+    ],
+    [
+      "t͡ʃ",
+      "j"
+    ],
+    [
+      "t͡ʃ",
+      "w"
     ],
     [
       "w"
@@ -338,11 +448,35 @@
     ],
     [
       "ð",
+      "r"
+    ],
+    [
+      "ð",
+      "r",
+      "j"
+    ],
+    [
+      "ð",
+      "r",
+      "w"
+    ],
+    [
+      "ð",
       "w"
     ],
     [
       "ð",
       "ɾ"
+    ],
+    [
+      "ð",
+      "ɾ",
+      "j"
+    ],
+    [
+      "ð",
+      "ɾ",
+      "w"
     ],
     [
       "ɡ"
@@ -363,6 +497,20 @@
     [
       "ɡ",
       "l",
+      "w"
+    ],
+    [
+      "ɡ",
+      "r"
+    ],
+    [
+      "ɡ",
+      "r",
+      "j"
+    ],
+    [
+      "ɡ",
+      "r",
       "w"
     ],
     [
@@ -396,6 +544,30 @@
     ],
     [
       "ɣ",
+      "l",
+      "j"
+    ],
+    [
+      "ɣ",
+      "l",
+      "w"
+    ],
+    [
+      "ɣ",
+      "r"
+    ],
+    [
+      "ɣ",
+      "r",
+      "j"
+    ],
+    [
+      "ɣ",
+      "r",
+      "w"
+    ],
+    [
+      "ɣ",
       "w"
     ],
     [
@@ -403,7 +575,25 @@
       "ɾ"
     ],
     [
+      "ɣ",
+      "ɾ",
+      "j"
+    ],
+    [
+      "ɣ",
+      "ɾ",
+      "w"
+    ],
+    [
       "ɲ"
+    ],
+    [
+      "ɲ",
+      "j"
+    ],
+    [
+      "ɲ",
+      "w"
     ],
     [
       "ɾ"
@@ -417,10 +607,37 @@
       "w"
     ],
     [
+      "ʃ"
+    ],
+    [
+      "ʃ",
+      "j"
+    ],
+    [
+      "ʃ",
+      "w"
+    ],
+    [
       "ʎ"
     ],
     [
+      "ʎ",
+      "j"
+    ],
+    [
+      "ʎ",
+      "w"
+    ],
+    [
       "ʝ"
+    ],
+    [
+      "ʝ",
+      "j"
+    ],
+    [
+      "ʝ",
+      "w"
     ],
     [
       "β"
@@ -435,11 +652,45 @@
     ],
     [
       "β",
+      "l",
+      "j"
+    ],
+    [
+      "β",
+      "l",
+      "w"
+    ],
+    [
+      "β",
+      "r"
+    ],
+    [
+      "β",
+      "r",
+      "j"
+    ],
+    [
+      "β",
+      "r",
+      "w"
+    ],
+    [
+      "β",
       "w"
     ],
     [
       "β",
       "ɾ"
+    ],
+    [
+      "β",
+      "ɾ",
+      "j"
+    ],
+    [
+      "β",
+      "ɾ",
+      "w"
     ],
     [
       "θ"
@@ -527,7 +778,7 @@
       "s"
     ],
     [
-      "tʃ"
+      "t͡ʃ"
     ],
     [
       "w"
@@ -559,6 +810,9 @@
       "s"
     ],
     [
+      "ʃ"
+    ],
+    [
       "ʎ"
     ],
     [
@@ -573,22 +827,42 @@
   ],
   "metadata": {
     "status": "experimental",
-    "method": "maximal_onset",
-    "training_source": null,
+    "method": "rules",
+    "rule": "explicit Spanish onset rule (scripts/build_spanish_profile.py): single consonant; obstruent + liquid (tl included); any consonant + glide; obstruent + liquid + glide; codas may hold two consonants.",
+    "variant_note": "tl is an onset (a.tle.ta) as in Mexican and most Latin American Spanish; Castilian splits it (at.le.ta) and may need a variant (Hualde & Carrasco 2009).",
     "held_out_validation": false,
-    "coda_policy": "advisory; not corpus-vetted",
+    "agreement": "see docs/spanish_methods.md",
+    "legal_onsets": "authored rare word-initial clusters (ps pn ɡn mn)",
+    "coda_policy": "advisory; authored table plus single consonants",
     "coverage": [
       "Broad Spanish inventory supports theta/distincion as well as seseo input and both yeismo and lateral-palatal input. This coverage is descriptive, not a dialect requirement.",
       "Tap ɾ and trill r remain distinct; no alias collapses them.",
-      "This draft splits tl between vowels, choosing one documented convention. Other valid regional syllabifications keep tl together.",
-      "Adjacent separate vowel tokens are separate nuclei. Supply j/w glides or an explicitly marked single falling-diphthong token to express a diphthong; no spelling or stress guessing.",
       "Allophonic β, ð, and ɣ are accepted without deriving alternations.",
-      "No EsPal alignment, TIP reproduction, or SAGA training is claimed."
+      "No EsPal alignment, TIP reproduction, or SAGA training is claimed.",
+      "ŋ and ɱ are aliases of n, z of s (allophones written by WebMAUS); ʃ is a consonant (loanwords). Caller phones are unchanged."
     ],
     "sources": [
       "https://temporalweb.asale.org/ortograf%C3%ADa/principios-por-los-que-se-rige-el-sistema-de-acentuaci%C3%B3n-gr%C3%A1fica-del-espa%C3%B1ol",
       "https://infoling.ucm.es/elies/elies4/Fon2.htm",
       "https://tulengua.iatext.ulpgc.es/en/syllabification"
     ]
-  }
+  },
+  "legal_onsets": [
+    [
+      "m",
+      "n"
+    ],
+    [
+      "p",
+      "n"
+    ],
+    [
+      "p",
+      "s"
+    ],
+    [
+      "ɡ",
+      "n"
+    ]
+  ]
 }

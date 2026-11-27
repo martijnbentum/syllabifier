@@ -190,9 +190,9 @@ def test_empty_phrase_words_are_uncheckable():
 
 def test_boundary_indices_agree_with_returned_syllables():
     phones = ['a', 't', 'l', 'e', 't', 'a']
-    assert boundary_indices(phones, language='es') == [2, 4]
+    assert boundary_indices(phones, language='es') == [1, 4]
     lengths = [len(s.phones) for s in syllabify(phones, language='es')]
-    assert lengths == [2, 2, 2]
+    assert lengths == [1, 3, 2]
 
 
 def test_default_method_is_the_best_shipped_method_per_language():

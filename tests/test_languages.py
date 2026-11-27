@@ -16,7 +16,7 @@ from syllabifier import get_language, resyllabify_phones, syllabify
     ('es', ['k', 'a', 's', 'a'], [['k', 'a'], ['s', 'a']]),
     ('es', ['a', 'b', 'l', 'a', 'ɾ'], [['a'], ['b', 'l', 'a', 'ɾ']]),
     ('es', ['a', 't', 'l', 'e', 't', 'a'],
-        [['a', 't'], ['l', 'e'], ['t', 'a']]),
+        [['a'], ['t', 'l', 'e'], ['t', 'a']]),
     ('es', ['t', 'j', 'e', 'r', 'a'], [['t', 'j', 'e'], ['r', 'a']]),
     ('es', ['p', 'a', 'i', 's'], [['p', 'a'], ['i', 's']]),
 ])
@@ -157,3 +157,17 @@ def test_italian_z_is_an_alias_of_s_and_kept_in_output():
         groups = resyllabify_phones(['m', 'a', 'r', 'k', 'e', 'z', 'e'],
             language='it', method=method)
         assert groups == [['m', 'a', 'r'], ['k', 'e'], ['z', 'e']]
+
+
+@pytest.mark.parametrize('phones,expected', [
+    ('tɾanspoɾte', 'tɾans.poɾ.te'),
+    ('institito', 'ins.ti.ti.to'),
+    ('atʃwaɾ', 'a.tʃwaɾ'),
+    ('abɾiɾ', 'a.bɾiɾ'),
+    ('pasta', 'pas.ta'),
+])
+def test_spanish_rule(phones, expected):
+    tokens = ['t͡ʃ' if p == 'ʃ' else p for p in phones.replace('tʃ', 'ʃ')]
+    groups = resyllabify_phones(tokens, language='es')
+    joined = '.'.join(''.join(g) for g in groups).replace('t͡ʃ', 'tʃ')
+    assert joined == expected

@@ -31,6 +31,6 @@ as distributed in phonItaliaR (Stefano Coretta) under CC BY 4.0. The
 Italian count and classifier artifacts (it_counts.json, it_classifier.json)
 are trained on PhonItalia and carry the same attribution.
 
-The Spanish profile is an experimental authored rule table. Its source
-references and convention choices are in docs/romance_profiles.md. The
-EsPal dataset has not been imported in this version.
+The Spanish profile is an authored rule table (scripts/build_spanish_profile.py);
+no corpus data is included. ESPADA, which has no license, was used for
+local evaluation only (docs/spanish_methods.md).
