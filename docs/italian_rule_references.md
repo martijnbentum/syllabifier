@@ -41,7 +41,7 @@ means only another text's description of it was available.
    /ʃ ɲ ʎ t͡s d͡z/ are long between vowels.
 5. Bertinetto, P. M. (2004). On the undecidable syllabification of /sC/
    clusters in Italian: converging experimental evidence. *Rivista di
-   Linguistica*, 16, 349–372 — **read in full** (local copy). Reviews his
+   Linguistica*, 16, 349–372 — **read in full**. Reviews his
    own experiments with Italian speakers:
    - preferred division (1977): university students near random for
      /sC/; children follow spelling (pa-sta); /tl/ tautosyllabic

@@ -1,8 +1,8 @@
 # French source audit: Lexique 3.83
 
-Audit done, mapping added to
-phone_mapper 0.1.36 (`lexique.lexique_to_ipa['fra']`, `fra` inventory).
-No adapter or trained model yet. Profile changes so far: `ɑ` is an alias
+The Lexique mapping is part of phone_mapper since 0.1.36
+(`lexique.lexique_to_ipa['fra']`, `fra` inventory); the loader is
+`syllabifier/training/lexique.py`. Profile consequences: `ɑ` is an alias
 of `a`, and `x` is a French consonant.
 
 ## Source record
@@ -10,17 +10,17 @@ of `a`, and `x` is a French consonant.
 | item | value |
 | --- | --- |
 | source | Lexique 3.83 (New & Pallier), http://www.lexique.org/databases/Lexique383/Lexique383.zip |
-| local copy | `data/lexique/` in this repo (zip + extracted `Lexique383/`), gitignored via `/data/` |
+| expected at | `data/lexique/` (zip + extracted `Lexique383/`); not included in the repository |
 | zip sha256 | `8555c3b726ae74f83a1866f3690843f2b7e609b6270189cc5b1d5bac96c7d3ac` |
 | `Lexique383.tsv` sha256 | `637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b` |
 | rows | 142,694 (35 columns, UTF-8, tab-separated, no quoting) |
 | fields used | `ortho`, `phon` (input), `syll` (target), `lemme` (grouping), `cgram` (audit only) |
 | license | CC BY-SA 4.0 (`CC.BY.SA.txt` in the archive) |
 
-French artifacts derived
-from Lexique (counts, classifier weights, onset tables) are shipped and
-marked CC BY-SA 4.0 with attribution to New, Pallier et al. in NOTICE.md;
-the code stays MIT. Raw Lexique rows are never committed.
+French artifacts derived from Lexique (counts, classifier weights,
+onset tables) are distributed under CC BY-SA 4.0 with attribution to New,
+Pallier et al. (NOTICE.md); the code is MIT. Raw Lexique rows are not
+included.
 
 Cite: New, B., Pallier, C., Brysbaert, M., & Ferrand, L. (2004). Lexique 2:
 A new French lexical database. *Behavior Research Methods, Instruments, &

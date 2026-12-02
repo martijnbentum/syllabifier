@@ -1,10 +1,8 @@
 # English and German source audit
 
-These locally generated aggregate artifacts use CELEX-2 word-form
-phonology. Licensed lexical records are not included. The code license
-does not grant rights to the original CELEX database. This first version
-has not been published; review applicable source terms before any
-redistribution of derived artifacts.
+These aggregate artifacts use CELEX-2 word-form phonology. Licensed
+lexical records are not included. The code license does not grant rights
+to the original CELEX database.
 
 ## Transcription decisions
 

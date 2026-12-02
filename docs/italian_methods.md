@@ -10,7 +10,8 @@ rule and literature: [italian_rule_references.md](italian_rule_references.md).
 | `maximal_onset` | Longest legal onset (`pa.sta`); for comparison. |
 
 Profile conventions: affricates with tie bars (`t͡ʃ`, untied aliases);
-`z` is an alias of `s` (PhonItalia writes `s`, MAUS `z`; convention); long consonants (`tː`) are decided as their short counterpart
+`z` is an alias of `s` (PhonItalia writes `s`, MAUS `z`;
+convention); long consonants (`tː`) are decided as their short counterpart
 and marked ambisyllabic (shared by both syllables; experimental, needs
 review in practice).
 

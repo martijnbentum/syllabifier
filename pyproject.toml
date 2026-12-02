@@ -4,11 +4,11 @@ build-backend = 'setuptools.build_meta'
 
 [project]
 name = 'syllabifier'
-version = '0.1.31'
+version = '0.1.32'
 description = 'Multilingual phonological syllabification of IPA phone lists'
 readme = 'README.md'
 requires-python = '>=3.12'
-license = 'MIT'
+license = 'MIT AND CC-BY-SA-4.0 AND CC-BY-4.0'
 license-files = ['LICENSE', 'NOTICE.md']
 dependencies = []
 authors = [{name = 'Martijn Bentum'}]

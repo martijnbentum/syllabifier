@@ -10,3 +10,6 @@ dist/
 AGENTS.md
 uv.lock
 /data/
+
+# local working notes, own private git repo (private_notes/README.md)
+private_notes/

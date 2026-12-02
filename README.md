@@ -236,8 +236,8 @@ licensed CELEX-2 data (Baayen, Piepenbrock & Gulikers 1995, *The CELEX
 Lexical Database*, CD-ROM, Linguistic Data Consortium, LDC96L14; cite it
 with any work based on the CELEX-derived models); French training reads Lexique 3.83 from the ignored `data/lexique/`
 folder (or `--lexique-data`). Install training dependencies with
-`uv sync --group train`; the train group uses the local `../phone_mapper`
-checkout (Lexique phone table) until that is published.
+`uv sync --group train`; the train group uses a `../phone_mapper`
+checkout (phone tables).
 Write to an explicit output directory:
 
 ```bash
@@ -254,8 +254,5 @@ Scores measure agreement with CELEX boundaries, not universal linguistic
 correctness. The CLI does not overwrite installed package data by default.
 
 See [Romance profile conventions](docs/romance_profiles.md) for the current
-French/Italian/Spanish rules and limitations, and the
-[implementation plan](docs/implementation_plan.md) for remaining adapters,
-evaluation, and the later Dutch migration. Preserve source attribution and
-review dataset/model redistribution terms before publishing; see
-[NOTICE.md](NOTICE.md).
+French/Italian/Spanish rules and limitations. Source attribution and the
+licences of derived data files are in [NOTICE.md](NOTICE.md).

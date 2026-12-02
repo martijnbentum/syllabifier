@@ -2,8 +2,7 @@
 
 The Spanish profile is authored from the rule only;
 no corpus-derived tables or trained models are shipped (the one
-syllabified lexicon available in bulk, ESPADA, is under the LDC user
-agreement: non-commercial research only, no redistribution).
+syllabified lexicon available in bulk, ESPADA, may not be redistributed).
 
 | method | what it does |
 | --- | --- |
@@ -13,7 +12,7 @@ agreement: non-commercial research only, no redistribution).
 Profile conventions: affricate with tie bar (`t͡ʃ`, alias `tʃ`); `ŋ ɱ`
 are aliases of `n` and `z` of `s` (allophones written by WebMAUS); `ʃ` is a
 consonant (loanwords); tap `ɾ` and trill `r` stay distinct; `θ`/`s` and
-`ʎ`/`ʝ` both accepted (no dialect gate). Conventions.
+`ʎ`/`ʝ` both accepted (no dialect gate); conventions.
 
 ## `tl` and the dialect variant
 
@@ -34,12 +33,8 @@ download):
 
 - **ESPADA** (Gonzalez 2022, LAW-XVI; https://github.com/simongonzalez/ESPADA):
   628,300 entries with syllabified IPA, pan-dialect (Latin American base).
-  The GitHub copy has no license file; the LDC distribution's user
-  agreement applies: non-commercial linguistic research only; limited
-  excerpts may appear in reports; no redistribution outside the research
-  group. Local evaluation and local training only (`data/espada/` and
-  `.training-output/`, both gitignored); never commit the data, tables
-  that reproduce its entries, or models trained on it.
+  Not redistributable: used for evaluation only; no entries, tables or
+  models derived from it are included.
   Syllables are generated from spelling and contain errors (*deshacer*
   `de.ʃa.seɾ`, *baúl* `bawl`, *intransmisible* `in.tɾan.smi…`).
 - **EsPal** (Duchon et al. 2013): web interface only, no bulk download.
@@ -47,7 +42,7 @@ download):
 
 ## Results
 
-ESPADA (537,431 distinct pronunciations; local only):
+ESPADA (537,431 distinct pronunciations):
 
 | method | word accuracy | boundary F1 |
 | --- | ---: | ---: |
@@ -79,7 +74,7 @@ given transcription), Castilian `at.le.ta`.
 ## Local experiment: classifier trained on ESPADA (not shipped)
 
 `python -m syllabifier.training --language es` trains on ESPADA into
-`.training-output/` (local only; LDC terms). On ESPADA's own test split
+`.training-output/` (never shipped). On ESPADA's own test split
 (53,737 pronunciations; optimistic, no lemma grouping) the classifier
 scores 0.9999 against 0.9989 for `rules`: it learns ESPADA's generating
 rule, including its errors (`in.tɾan.smi…`). On Common Voice Spanish the

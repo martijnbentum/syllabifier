@@ -4,13 +4,13 @@ Run with:
 
     .venv/bin/python scripts/build_spanish_profile.py
 
-Authored from the rule only (no corpus-derived tables; ESPADA has no
-license and is used for local evaluation only):
+Authored from the rule only (no corpus-derived tables; ESPADA is not
+redistributable and is used for evaluation only):
 
 - onsets (used to split): one consonant; obstruent + liquid
   (p b t d k ɡ f and the approximant variants β ð ɣ, + l ɾ r), t l
   included (a.tle.ta; Mexican / most Latin American Spanish;
-   Castilian at.le.ta may need a variant); any consonant +
+  Castilian at.le.ta may need a variant); any consonant +
   glide (j w); obstruent + liquid + glide.
 - legal_onsets (legal, never used to split): rare word-initial clusters
   ps, pn, ɡn, mn (psicología, pneumático, gnomo, mnemotecnia).

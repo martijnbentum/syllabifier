@@ -30,7 +30,7 @@ and `scripts/common_voice/analyse_cv.py`.
      `d ʒ`; 4,078 word types contain `t s`), CELEX as one (`ts`, `pf`).
      MAUS vowels `ɐ`, `ɐ̯` (vocalized r), short tense `o i e u`, and `ɔʏ`
      are unknown to the German profile: 11,569 of 26,863 word types
-     cannot be syllabified at all today (ValueError).
+     cannot be syllabified by the current profile (ValueError).
    - English MAUS uses accent-specific vowels (US `ɚ ɝ`, AU/NZ `æɪ ɑe əʉ`,
      plus `e`, `ɔ`, `ɐ`, flap `ɾ`); 12,831 of 34,676 word types contain a
      label unknown to the RP-based CELEX profile.

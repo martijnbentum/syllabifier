@@ -1,8 +1,7 @@
 # Dutch methods
 
-Ported from `dutch_syllabifier` 0.1.32 (which stays
-untouched until its callers migrate); the rule then revised after Booij
-(1995), checked against CELEX and native-speaker judgments. Profile
+Ported from `dutch_syllabifier` 0.1.32; the rule then revised after
+Booij (1995) and checked against CELEX and native-speaker judgments. Profile
 built by `scripts/build_dutch_profile.py`.
 
 | method | what it does |
@@ -48,8 +47,9 @@ The profile encodes this as:
   syllable after long vowels and diphthongs (`dœys.tər`, `feːs.tən`), not
   after schwa (prefix `ɣə.staːn`). `rules` only.
 
-Native-speaker judgments: `ma.tras` (definitely), `ban.tje`,
-`duis.ter` (but `dui.ster` not wrong); defer to Booij elsewhere.
+Native-speaker judgments (convention, no literature source): `ma.tras`
+(clear), `ban.tje`, `duis.ter` (`dui.ster` also acceptable); elsewhere
+the profile follows Booij.
 
 ### What CELEX says
 
@@ -130,8 +130,6 @@ aligned inventory. Only Dutch has sonority classes so far.
   Association* 22, 45–47 (Illustrations of the IPA; inventory and stress,
   nothing on syllabification).
 
-## Still to do
+## Open points
 
 - Morphology (compound and prefix boundaries) as optional input.
-- Migrate the callers (phraser: phonology/syllabify.py, CGN and Common
-  Voice Dutch loaders; fiemrok: sonority), then archive dutch_syllabifier.

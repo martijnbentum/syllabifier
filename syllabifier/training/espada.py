@@ -1,7 +1,6 @@
 '''Read ESPADA (Spanish) pronunciations for LOCAL training only.
 
-ESPADA falls under the LDC user agreement (non-commercial research, no
-redistribution): never commit or ship its data, tables derived from its
+ESPADA is not redistributable: never commit or ship its data, tables derived from its
 entries, or models trained on it. Train into .training-output/ only.
 
 ESPADA has no lemma field, so inflected forms of one lemma can fall in

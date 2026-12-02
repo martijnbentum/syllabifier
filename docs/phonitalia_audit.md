@@ -1,6 +1,6 @@
 # Italian source audit: PhonItalia 1.10
 
-Mapping accepted; for now it lives in the
+The PhonItalia mapping lives in the
 syllabifier loader (`syllabifier/training/phonitalia.py`) and moves to
 phone_mapper after its Italian review. Apostrophe forms are excluded.
 Geminate input as one long phone (`tː`) is decided when Common Voice
@@ -11,11 +11,11 @@ Italian is handled.
 | item | value |
 | --- | --- |
 | source | PhonItalia 1.10 (Goslin, Galluzzi & Romani 2014), raw tables as shipped in phonItaliaR (Stefano Coretta), https://github.com/stefanocoretta/phonItaliaR, commit in `data/phonitalia/COMMIT` |
-| local copy | `data/phonitalia/` (gitignored via `/data/`): word forms, syllables, onsets, codas, phones, documentation PDF, Coretta's `phonitalia.R` |
+| expected at | `data/phonitalia/` (word forms, syllables, onsets, codas, phones); not included in the repository |
 | word forms sha256 | `22d22409c1fc3ad2844f47543f3017c50ef9d3f95f5196093ff2203d7f071b17` |
 | rows | 120,000 word forms (Colfis corpus), 48,716 lemmas |
 | fields used | `word`, `lemma`, `Phones` (input), `PhoneSyll` (target, `.` boundaries), `StressedSyllable` (metadata) |
-| license | phonItaliaR is CC BY 4.0 (`LICENSE.md`); the original PhonItalia terms (phonitalia.org) are not yet checked |
+| license | phonItaliaR is CC BY 4.0 (`LICENSE.md`); shipped artifacts are aggregate (onset/coda tables, counts, classifier weights), no word entries |
 
 Cite: Goslin, J., Galluzzi, C., & Romani, C. (2014). PhonItalia: a
 phonological lexicon for Italian. *Behavior Research Methods*, 46,
@@ -73,16 +73,14 @@ Top medial splits: `n.t`, `t.t` (geminate), `n.d`, `s.t`, `s.s`, `l.l`,
 - Obstruent + liquid and consonant + glide are onsets (`a.bi.ta.tri.ce`,
   `a.ba.dja`, `ab.be.ce.da.rjo`).
 - `s` + consonant is split medially (`ab.bas.tan.za`, `ad.des.tra…`,
-  `a.E.ros.paz.zja.le`); the current profile maximises the onset
-  (`pa.sta`). The current profile agrees with PhonItalia on 85.7% of
-  90,485 pronunciations (boundary F1 0.947).
+  `a.E.ros.paz.zja.le`). The earlier hand-written profile maximised the
+  onset (`pa.sta`) and agreed with PhonItalia on 85.7% of 90,485
+  pronunciations (boundary F1 0.947); the current rule splits it
+  (`pas.ta`, [italian_rule_references.md](italian_rule_references.md)).
 
 ## Open questions
 
-1. `s` + consonant: PhonItalia `pas.ta`, current profile `pa.sta`. A
-   literature check (as for French) should precede a decision.
-2. Geminates in input from Common Voice / MAUS (`tː` as one phone):
+1. Geminates in input from Common Voice / MAUS (`tː` as one phone):
    `tː` is decided as `t` and marked
    ambisyllabic, shared by both syllables (`syllabifier/boundaries.py`).
    Experimental; needs review in practice.
-3. Original PhonItalia license terms.

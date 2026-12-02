@@ -38,7 +38,7 @@ description of it was available.
    version of 1 (reports `/vr/` as Laporte's miss; 1 resolves it as `.vr`).
 3. Dell, F. (1995). Consonant clusters and phonological syllables in French.
    *Lingua*, 95, 5–26. https://doi.org/10.1016/0024-3841(95)90099-3 —
-   **read in full** (local copy).
+   **read in full**.
    - OBLI is "the set /pl, pr, bl, br, fl, fr, vl, vr, tr, dr, kl, kr, gl,
      gr/, i.e. any sequence of an obstruent and a liquid except those
      sequences in which both segments are coronal and those where the first
