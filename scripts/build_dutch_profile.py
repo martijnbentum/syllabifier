@@ -20,7 +20,8 @@ dutch_syllabifier checkout):
 - labels: the union of dutch_syllabifier's inventory and phone_mapper's
   aligned Dutch inventory (native i y u short, loan iː yː, œy ɛi ɑu,
   IPA g, tie bars). Old spellings stay accepted as aliases: ʉ -> ʏ,
-  ɒː -> ɔː, w -> ʋ, uː -> u, and the short forms of long tense vowels
+  ɒː -> ɔː, w -> ʋ, uː -> u, ɦ -> h (phone_mapper's Dutch h; the
+  trained models use h), and the short forms of long tense vowels
   (a -> aː, e -> eː, o -> oː, ø -> øː, œ -> œː).
 - ambisyllabic: a single consonant between vowels after a short vowel
   (ɑ ɛ ɪ ɔ ʏ) is shared (bɑ.kər, appel); placement 'keep' leaves the
@@ -44,7 +45,7 @@ SPLIT_CLUSTERS = [['s', 'p'], ['s', 't'], ['s', 'k']]
 # consonants phone_mapper adds to the Dutch inventory (loans, MAUS)
 EXTRA_SONORITY = {'d͡ʒ': 'stop', 'ʔ': 'stop', 'ð': 'fricative',
     'θ': 'fricative'}
-ALIASES = {'ʉ': 'ʏ', 'ɒː': 'ɔː', 'w': 'ʋ', 'g': 'ɡ', 'uː': 'u',
+ALIASES = {'ʉ': 'ʏ', 'ɒː': 'ɔː', 'w': 'ʋ', 'g': 'ɡ', 'ɦ': 'h', 'uː': 'u',
     'a': 'aː', 'e': 'eː', 'o': 'oː', 'ø': 'øː', 'œ': 'œː', 'dʒ': 'd͡ʒ',
     'ui': 'œy'}
 

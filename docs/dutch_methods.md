@@ -14,7 +14,8 @@ built by `scripts/build_dutch_profile.py`.
 Labels: phone_mapper's aligned Dutch notation (native `i y u` short, loan
 `iː yː`, `œy ɛi ɑu`, `ʋ`, IPA g, tie bars) plus every dutch_syllabifier
 label; old spellings are aliases (`ʉ` → `ʏ`, `ɒː` → `ɔː`, `w` → `ʋ`,
-`uː` → `u`, `a` → `aː` etc.).
+`uː` → `u`, `a` → `aː` etc.). phone_mapper's `ɦ` is accepted as `h`
+(alias; the trained models use `h`).
 
 ## The rule (Booij 1995)
 

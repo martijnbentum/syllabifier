@@ -75,6 +75,17 @@ def test_old_spellings_are_aliases():
     assert len(syllabify(['ʉ', 't', 'ɒː'], language='nl')) == 2
 
 
+def test_voiced_h_is_accepted():
+    # phone_mapper writes Dutch h as ɦ; the profile treats it as h
+    for method in ('classifier', 'counts', 'rules', 'maximal_onset'):
+        voiced = resyllabify_phones(['ɑ', 'ɦ', 'aː'], language='nl',
+            method=method)
+        plain = resyllabify_phones(['ɑ', 'h', 'aː'], language='nl',
+            method=method)
+        assert [len(g) for g in voiced] == [len(g) for g in plain]
+        assert voiced[1][0] == 'ɦ'  # caller labels are kept
+
+
 def test_default_is_the_classifier():
     assert default_method('nl') == 'classifier'
     assert resyllabify_phones(['t', 'aː', 'f', 'ə', 'l'], language='nl') == [
