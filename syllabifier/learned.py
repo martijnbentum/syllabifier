@@ -187,17 +187,15 @@ class RuleSyllabifier(_Syllabifier):
 
         Dutch (Booij 1995): after a short vowel (minimal_rhyme), unless the
         onset starts with a shared_onsets pair (ma.tras, t shared): as.ter,
-        ak.ne, bat.je; after other nuclei for split_clusters: duis.ter.
+        ak.ne, bat.je. After other nuclei maximal onset stands (dui.ster).
         '''
         profile = self.profile
         if boundary != left + 1 or right - left - 1 < 2:
             return boundary
         pair, vowel = tuple(labels[left + 1:left + 3]), labels[left]
-        if vowel in profile.minimal_rhyme_vowels:
-            close = pair not in profile.shared_onsets
-        else:
-            close = (pair in profile.split_clusters
-                and vowel not in profile.split_not_after)
+        if vowel not in profile.minimal_rhyme_vowels:
+            return boundary
+        close = pair not in profile.shared_onsets
         if close and self._is_onset(labels[left + 2:right]):
             return left + 2
         return boundary

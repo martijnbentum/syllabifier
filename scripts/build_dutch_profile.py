@@ -13,9 +13,8 @@ dutch_syllabifier checkout):
   a syllable. An onset of two or more consonants after one gives its first
   consonant to the coda (as.ter, ak.ne, bat.je), except obstruent + liquid
   (not s), which stays and shares its first consonant (ma.tras, as CELEX).
-- split_clusters (rules only): s + voiceless stop is split after long
-  vowels and diphthongs too (duis.ter; CELEX, native-speaker judgment), not
-  after schwa (prefix ge.sta…).
+  After long vowels and diphthongs maximal onset stands (dui.ster,
+  kloo.ster; Booij 1995: 31, note 17).
 - codas: dutch_syllabifier's legal codas (advisory).
 - labels: the union of dutch_syllabifier's inventory and phone_mapper's
   aligned Dutch inventory (native i y u short, loan iː yː, œy ɛi ɑu,
@@ -41,7 +40,6 @@ from syllabifier.languages import LanguageProfile  # noqa: E402
 PROFILE = ROOT / 'syllabifier' / 'data' / 'nl.json'
 SHORT_VOWELS = ['ɑ', 'ɛ', 'ɪ', 'ɔ', 'ʏ']
 BOOIJ_ONSETS = [('p', 'j'), ('t', 'j'), ('k', 'j'), ('ʋ', 'r')]
-SPLIT_CLUSTERS = [['s', 'p'], ['s', 't'], ['s', 'k']]
 # consonants phone_mapper adds to the Dutch inventory (loans, MAUS)
 EXTRA_SONORITY = {'d͡ʒ': 'stop', 'ʔ': 'stop', 'ð': 'fricative',
     'θ': 'fricative'}
@@ -87,7 +85,6 @@ def build(source):
             'placement': 'keep'},
         'minimal_rhyme': {'vowels': SHORT_VOWELS,
             'shared_onsets': shared_onsets(onsets, sonority)},
-        'split_clusters': {'clusters': SPLIT_CLUSTERS, 'not_after': ['ə']},
         'sonority': sonority, 'metadata': metadata(sorted(
             consonants - classified))}
     LanguageProfile(data)
@@ -108,7 +105,7 @@ def metadata(unclassified):
         'method': 'rules',
         'rule': 'maximal onset over the dutch_syllabifier onset table plus '
             'pj tj kj ʋr (Booij 1995); rules adds the minimal rhyme '
-            'constraint and split_clusters (docs/dutch_methods.md)',
+            'constraint (docs/dutch_methods.md)',
         'ambisyllabic': 'single consonant after a short vowel (ɑ ɛ ɪ ɔ ʏ) '
             'before a vowel is shared; the boundary stays where the method '
             'puts it (placement keep); '

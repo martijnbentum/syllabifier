@@ -8,7 +8,7 @@ built by `scripts/build_dutch_profile.py`.
 | --- | --- |
 | `classifier` (default) | Trained on CELEX Dutch (aggregate weights). |
 | `counts` | Trained on CELEX Dutch. |
-| `rules` | Maximal onset over the onset table, plus Booij's minimal rhyme constraint and the `s` + stop split (below). `ɑs.tər`, `ɑk.nə`, `mɑ.trɑs` (`t` shared), `bɑn.tjə`, `dœys.tər`. |
+| `rules` | Maximal onset over the onset table, plus Booij's minimal rhyme constraint (below). `ɑs.tər`, `ɑk.nə`, `mɑ.trɑs` (`t` shared), `bɑn.tjə`, `dœy.stər`. |
 | `maximal_onset` | Longest legal onset: dutch_syllabifier's output, except where the added onsets `pj tj kj ʋr` apply (`aːl.tjə`, `ɣə.ʋreː.vən`). |
 
 Labels: phone_mapper's aligned Dutch notation (native `i y u` short, loan
@@ -44,13 +44,14 @@ The profile encodes this as:
   two or more consonants gives its first consonant to the coda, unless it
   starts with a shared onset pair; then it stays and its first consonant
   is marked shared. `rules` only.
-- `split_clusters`: `sp st sk` give their `s` to an open preceding
-  syllable after long vowels and diphthongs (`dœys.tər`, `feːs.tən`), not
-  after schwa (prefix `ɣə.staːn`). `rules` only.
+- After long vowels, diphthongs and schwa, maximal onset stands:
+  `dœy.stər`, `kloː.stər`, `ɣə.staːn`. Booij gives no rule here; he notes
+  that intuitions on intervocalic `st` vary (his note 17, Rietveld 1983)
+  and that the `s` may be ambisyllabic at the surface.
 
 Native-speaker judgments (convention, no literature source): `ma.tras`
-(clear), `ban.tje`, `duis.ter` (`dui.ster` also acceptable); elsewhere
-the profile follows Booij.
+(clear), `ban.tje`, `dui.ster` and `kloo.ster` (`duis.ter` also
+acceptable); elsewhere the profile follows Booij.
 
 ### What CELEX says
 
@@ -78,18 +79,21 @@ Remaining monomorphemic differences from CELEX:
 | method | word accuracy | boundary F1 |
 | --- | ---: | ---: |
 | `classifier` | 0.944 | 0.977 |
-| `rules` | 0.834 | 0.928 |
+| `rules` | 0.828 | 0.926 |
 | `counts` | 0.832 | 0.929 |
 | `maximal_onset` | 0.795 | 0.910 |
 
 Before the Booij revision `rules` = `maximal_onset` scored 0.785 / 0.906.
-On monomorphemic lemmas only: classifier 0.985, rules 0.965, maximal onset
-0.937 (0.877 before). Steps on the test split (scratch evaluation, CELEX
-pronunciations with ambisyllabic flags, 28,435 words): maximal onset
-0.778, + `pj tj kj` 0.786, + minimal rhyme 0.821, + `ʋr` 0.822, + `s` +
-stop split 0.827. Dropping word-internal `sp st sk` onsets altogether is
-worse (0.774: compounds and superlatives). Remaining errors are mostly
-compounds and prefixes.
+On the monomorphemic lemmas of the test split (CELEX morphological
+status M, 3,619 words): classifier 0.983, rules 0.967, maximal onset
+0.943. Steps on the test split (scratch evaluation, CELEX pronunciations
+with ambisyllabic flags, 28,435 words): maximal onset 0.778, + `pj tj kj`
+0.786, + minimal rhyme 0.821, + `ʋr` 0.822. Splitting `s` + stop after
+long vowels as well would match CELEX better (0.827, 0.834 on the full
+test split), since CELEX mostly splits there; the profile follows
+Booij's maximal onset instead. Dropping word-internal `sp st sk` onsets
+altogether is worse (0.774: compounds and superlatives). Remaining errors
+are mostly compounds and prefixes.
 
 ## Compatibility with dutch_syllabifier
 

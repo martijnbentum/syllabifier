@@ -37,8 +37,10 @@ def test_rules_and_maximal_onset_agree_on_plain_words(phones, groups):
     ('b ɑ n t j ə', 'b ɑ n|t j ə', 'b ɑ n|t j ə'),
     ('b ɑ t j ə', 'b ɑ t|j ə', 'b ɑ|t j ə'),
     ('ɣ ə ʋ r eː v ə n', 'ɣ ə|ʋ r eː|v ə n', 'ɣ ə|ʋ r eː|v ə n'),
-    # s + stop splits after long vowels and diphthongs, not after schwa
-    ('d œy s t ə r', 'd œy s|t ə r', 'd œy|s t ə r'),
+    # s + stop stays an onset after long vowels, diphthongs and schwa
+    ('d œy s t ə r', 'd œy|s t ə r', 'd œy|s t ə r'),
+    ('k l oː s t ə r', 'k l oː|s t ə r', 'k l oː|s t ə r'),
+    ('m u s t ə', 'm u|s t ə', 'm u|s t ə'),
     ('ɣ ə s t aː n', 'ɣ ə|s t aː n', 'ɣ ə|s t aː n'),
 ])
 def test_rules_follow_booij(phones, rules, maximal):

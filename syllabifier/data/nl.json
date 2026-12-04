@@ -1132,25 +1132,6 @@
       ]
     ]
   },
-  "split_clusters": {
-    "clusters": [
-      [
-        "s",
-        "p"
-      ],
-      [
-        "s",
-        "t"
-      ],
-      [
-        "s",
-        "k"
-      ]
-    ],
-    "not_after": [
-      "ə"
-    ]
-  },
   "sonority": {
     "stop": [
       "b",
@@ -1193,7 +1174,7 @@
   "metadata": {
     "status": "ported from dutch_syllabifier 0.1.32; rule after Booij (1995), checked against CELEX",
     "method": "rules",
-    "rule": "maximal onset over the dutch_syllabifier onset table plus pj tj kj ʋr (Booij 1995); rules adds the minimal rhyme constraint and split_clusters (docs/dutch_methods.md)",
+    "rule": "maximal onset over the dutch_syllabifier onset table plus pj tj kj ʋr (Booij 1995); rules adds the minimal rhyme constraint (docs/dutch_methods.md)",
     "ambisyllabic": "single consonant after a short vowel (ɑ ɛ ɪ ɔ ʏ) before a vowel is shared; the boundary stays where the method puts it (placement keep); experimental, checked against CELEX (docs/dutch_methods.md)",
     "sonority_unclassified": [],
     "coda_policy": "advisory; dutch_syllabifier legal codas",
