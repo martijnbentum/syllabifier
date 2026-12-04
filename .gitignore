@@ -13,3 +13,4 @@ uv.lock
 
 # local working notes, own private git repo (private_notes/README.md)
 private_notes/
+docs/annotation/fr_native_blind_mb.tsv
