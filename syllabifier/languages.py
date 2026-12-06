@@ -11,12 +11,13 @@ from .utils import B, R, RE
 
 LANGUAGES = ('en', 'de', 'fr', 'it', 'es', 'nl')
 
-# Default method per language: the best-performing shipped method.
+# Default method per language: the best-performing shipped method; for
+# Dutch the Booij rules, which suit running speech (README).
 # Evidence: README "Default method per language", docs/celex_evaluation.json
 # (en, de), docs/french_methods.md and docs/french_rule_references.md (fr),
 # docs/romance_profiles.md (it, es: the only method available).
 DEFAULT_METHODS = {'en': 'classifier', 'de': 'classifier', 'fr': 'rules',
-    'it': 'rules', 'es': 'rules', 'nl': 'classifier'}
+    'it': 'rules', 'es': 'rules', 'nl': 'rules'}
 
 
 class ConfigurationError(ValueError):

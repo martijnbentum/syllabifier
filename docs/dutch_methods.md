@@ -6,9 +6,9 @@ built by `scripts/build_dutch_profile.py`.
 
 | method | what it does |
 | --- | --- |
-| `classifier` (default) | Trained on CELEX Dutch (aggregate weights). |
+| `classifier` | Trained on CELEX Dutch (aggregate weights). |
 | `counts` | Trained on CELEX Dutch. |
-| `rules` | Maximal onset over the onset table, plus Booij's minimal rhyme constraint (below). `ɑs.tər`, `ɑk.nə`, `mɑ.trɑs` (`t` shared), `bɑn.tjə`, `dœy.stər`. |
+| `rules` (default) | Maximal onset over the onset table, plus Booij's minimal rhyme constraint (below). `ɑs.tər`, `ɑk.nə`, `mɑ.trɑs` (`t` shared), `bɑn.tjə`, `dœy.stər`. |
 | `maximal_onset` | Longest legal onset: dutch_syllabifier's output, except where the added onsets `pj tj kj ʋr` apply (`aːl.tjə`, `ɣə.ʋreː.vən`). |
 
 Labels: phone_mapper's aligned Dutch notation (native `i y u` short, loan

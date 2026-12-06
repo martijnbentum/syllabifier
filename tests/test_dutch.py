@@ -88,8 +88,8 @@ def test_voiced_h_is_accepted():
         assert voiced[1][0] == 'ɦ'  # caller labels are kept
 
 
-def test_default_is_the_classifier():
-    assert default_method('nl') == 'classifier'
+def test_default_is_the_rules():
+    assert default_method('nl') == 'rules'
     assert resyllabify_phones(['t', 'aː', 'f', 'ə', 'l'], language='nl') == [
         ['t', 'aː'], ['f', 'ə', 'l']]
 

@@ -24,8 +24,8 @@ Spanish (see [Spanish methods](docs/spanish_methods.md)). Dutch is ported from `
 
 ## Default method per language
 
-Without a `method` argument each language uses its best-performing shipped
-method; `default_method(language)` returns it, and results name the method
+Without a `method` argument each language uses its default method, the
+best-performing shipped one unless the table says otherwise; `default_method(language)` returns it, and results name the method
 used (`Result.method`).
 
 | Language | Default | Why | Evidence |
@@ -34,7 +34,7 @@ used (`Result.method`).
 | German | `classifier` | 0.977 (counts 0.817, rules 0.726) | as above |
 | French | `rules` | matches speaker experiments (Goslin & Frauenfelder 2001, Goslin & Floccia 2007) and the theory (Dell 1995, Laporte); best shipped method on French Wiktionary (0.954; Pallier 0.948) | [French methods](docs/french_methods.md), [references](docs/french_rule_references.md) |
 | Italian | `rules` | explicit onset rule (`pas.ta`, `in.stra.da.re`, `a.tlɛ.ta`, `pat.to`): 0.994 word accuracy on held-out PhonItalia words (previous table 0.866); `classifier` (0.996) and `counts` (0.951) are shipped as options; the default stays the transparent rule, the gap being mostly PhonItalia's prefix splits | [Italian methods](docs/italian_methods.md), [PhonItalia audit](docs/phonitalia_audit.md), [references](docs/italian_rule_references.md) |
-| Dutch | `classifier` | 0.944 on held-out CELEX Dutch words (rules 0.834, counts 0.832, maximal onset 0.795); `maximal_onset` is dutch_syllabifier's output plus Booij's pj tj kj ʋr onsets | [Dutch methods](docs/dutch_methods.md) |
+| Dutch | `rules` | Booij's (1995) syllabification rules; chosen for running speech, where the classifier gives ŋ onsets and CELEX morpheme splits (`nat.uur.lijk`). On held-out CELEX Dutch words the classifier scores higher (0.944; rules 0.834, counts 0.832, maximal onset 0.795) and stays available as `method='classifier'`; `maximal_onset` is dutch_syllabifier's output plus Booij's pj tj kj ʋr onsets | [Dutch methods](docs/dutch_methods.md) |
 | Spanish | `rules` | explicit onset rule (`a.tle.ta`, `tɾans.poɾ.te`): 0.999 agreement with ESPADA and on Common Voice Spanish; no trained models (no licensed syllabified source) | [Spanish methods](docs/spanish_methods.md) |
 
 Scores are agreement with one source's syllabification conventions (CELEX,
