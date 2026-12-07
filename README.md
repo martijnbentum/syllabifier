@@ -61,7 +61,7 @@ Install this checkout into another uv-managed project with
 ## Syllabification
 
 ```python
-from syllabifier import syllabify, resyllabify_phones, boundary_indices
+from syllabifier import syllabify, group_phones, boundary_indices
 
 syllabify(['k', 'a', 's', 'a'], language='es')
 # [Syllable(['k', 'a']), Syllable(['s', 'a'])]
@@ -69,7 +69,7 @@ syllabify(['k', 'a', 's', 'a'], language='es')
 boundary_indices(['k', 'a', 's', 'a'], language='es')
 # [2]
 
-resyllabify_phones(['p', 'a', 't', 't', 'o'], language='it')
+group_phones(['p', 'a', 't', 't', 'o'], language='it')
 # [['p', 'a', 't'], ['t', 'o']]
 ```
 

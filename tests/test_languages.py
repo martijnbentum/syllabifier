@@ -1,6 +1,6 @@
 import pytest
 
-from syllabifier import get_language_profile, resyllabify_phones, syllabify
+from syllabifier import get_language_profile, group_phones, syllabify
 
 
 @pytest.mark.parametrize('language,phones,groups', [
@@ -21,7 +21,7 @@ from syllabifier import get_language_profile, resyllabify_phones, syllabify
     ('es', ['p', 'a', 'i', 's'], [['p', 'a'], ['i', 's']]),
 ])
 def test_documented_experimental_conventions(language, phones, groups):
-    assert resyllabify_phones(phones, language=language) == groups
+    assert group_phones(phones, language=language) == groups
     flat = [p for s in syllabify(phones, language=language) for p in s.phones]
     assert flat == phones
 
@@ -44,7 +44,7 @@ def test_english_normalization_does_not_apply_dutch_phone_collapses():
     assert profile.canonical_label('r') == 'ɹ'
     assert '*' not in profile.known
     phones = ['w', 'ɪ', 'g']
-    assert resyllabify_phones(phones, language='en') == [phones]
+    assert group_phones(phones, language='en') == [phones]
 
 
 @pytest.mark.parametrize('language', ['en', 'de'])
@@ -53,13 +53,13 @@ def test_explicit_syllabic_consonants_are_nuclei(language):
     assert profile.is_nucleus('l̩')
     assert profile.is_nucleus('n̩')
     phones = ['n̩', 't', 'l̩']
-    groups = resyllabify_phones(phones, language=language)
+    groups = group_phones(phones, language=language)
     assert len(groups) == 2
     assert [p for group in groups for p in group] == phones
 
 
 def test_atomic_affricate_is_not_a_consonant_cluster():
-    assert resyllabify_phones(['a', 'tʃ', 'a'], language='it') == [
+    assert group_phones(['a', 'tʃ', 'a'], language='it') == [
         ['a'], ['tʃ', 'a']]
     assert get_language_profile('it').is_legal_onset(['tʃ'])
     assert not get_language_profile('it').is_legal_onset(['t', 'ʃ'])
@@ -77,7 +77,7 @@ def test_explicit_diphthong_and_hiatus_have_different_nucleus_counts():
 
 def test_unicode_equivalent_nasal_vowels_are_accepted():
     decomposed = 'ɔ\u0303'
-    groups = resyllabify_phones(['m', 'ɛ', 'z', decomposed], language='fr')
+    groups = group_phones(['m', 'ɛ', 'z', decomposed], language='fr')
     assert groups == [['m', 'ɛ'], ['z', decomposed]]
 
 
@@ -97,7 +97,7 @@ def test_experimental_status_is_visible_in_metadata(language):
 ])
 def test_italian_rule_with_one_coda_consonant(word, expected):
     phones = [p for group in expected for p in group]
-    assert resyllabify_phones(phones, language='it') == expected
+    assert group_phones(phones, language='it') == expected
 
 
 def test_max_coda_must_be_a_non_negative_integer():
@@ -154,7 +154,7 @@ def test_italian_z_is_an_alias_of_s_and_kept_in_output():
     from syllabifier import get_language_profile
     assert get_language_profile('it').canonical_label('z') == 's'
     for method in ('rules', 'counts', 'classifier'):
-        groups = resyllabify_phones(['m', 'a', 'r', 'k', 'e', 'z', 'e'],
+        groups = group_phones(['m', 'a', 'r', 'k', 'e', 'z', 'e'],
             language='it', method=method)
         assert groups == [['m', 'a', 'r'], ['k', 'e'], ['z', 'e']]
 
@@ -168,6 +168,6 @@ def test_italian_z_is_an_alias_of_s_and_kept_in_output():
 ])
 def test_spanish_rule(phones, expected):
     tokens = ['t͡ʃ' if p == 'ʃ' else p for p in phones.replace('tʃ', 'ʃ')]
-    groups = resyllabify_phones(tokens, language='es')
+    groups = group_phones(tokens, language='es')
     joined = '.'.join(''.join(g) for g in groups).replace('t͡ʃ', 'tʃ')
     assert joined == expected

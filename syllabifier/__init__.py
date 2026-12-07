@@ -15,7 +15,7 @@ from .syllabifier import (
     boundary_indices,
     check_syllabification,
     is_legal_syllable,
-    resyllabify_phones,
+    group_phones,
     syllabify,
 )
 from .syllables import Syllable
@@ -29,5 +29,5 @@ __all__ = [
     'boundaries',
     'boundary_indices', 'default_method',
     'check_syllabification', 'get_language_profile', 'is_legal_syllable',
-    'phone_label', 'phone_labels', 'resyllabify_phones', 'syllabify',
+    'phone_label', 'phone_labels', 'group_phones', 'syllabify',
 ]

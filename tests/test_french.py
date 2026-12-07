@@ -3,7 +3,7 @@
 import pytest
 
 from syllabifier import (ConfigurationError, CountSyllabifier,
-    PallierSyllabifier, get_language_profile, resyllabify_phones)
+    PallierSyllabifier, get_language_profile, group_phones)
 from syllabifier.training.counts import count_onsets_codas
 
 # Lexique code -> IPA (phone_mapper.lexique), only for readable fixtures.
@@ -50,7 +50,7 @@ def test_pallier_is_french_only():
 def test_french_rules(expected):
     groups = [list(s) for s in expected.split('.')]
     groups = [_atoms(g) for g in groups]
-    assert resyllabify_phones(flat(groups), language='fr') == groups
+    assert group_phones(flat(groups), language='fr') == groups
 
 
 def _atoms(chars):
@@ -126,7 +126,7 @@ def test_lexique_loader(tmp_path):
     ('rules', 'ɛs.te'), ('maximal_onset', 'ɛ.ste'), ('pallier', 'ɛs.te')])
 def test_french_methods_on_s_plus_consonant(method, expected):
     phones = ['ɛ', 's', 't', 'e']
-    groups = resyllabify_phones(phones, language='fr', method=method)
+    groups = group_phones(phones, language='fr', method=method)
     assert '.'.join(''.join(g) for g in groups) == expected
 
 
@@ -134,13 +134,13 @@ def test_french_methods_on_s_plus_consonant(method, expected):
     ('rules', 'ɛks.pʁɛ'), ('maximal_onset', 'ɛk.spʁɛ'), ('pallier', 'ɛk.spʁɛ')])
 def test_french_methods_on_three_consonants(method, expected):
     phones = ['ɛ', 'k', 's', 'p', 'ʁ', 'ɛ']
-    groups = resyllabify_phones(phones, language='fr', method=method)
+    groups = group_phones(phones, language='fr', method=method)
     assert '.'.join(''.join(g) for g in groups) == expected
 
 
 def test_french_default_method_is_rules():
     phones = ['ɑ̃', 'p', 'l', 'w', 'a']
-    assert resyllabify_phones(phones, language='fr') == resyllabify_phones(
+    assert group_phones(phones, language='fr') == group_phones(
         phones, language='fr', method='rules')
 
 

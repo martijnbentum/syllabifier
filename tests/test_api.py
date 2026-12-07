@@ -11,7 +11,7 @@ from syllabifier import (
     is_legal_syllable,
     phone_label,
     phone_labels,
-    resyllabify_phones,
+    group_phones,
     syllabify,
 )
 
@@ -32,7 +32,7 @@ def test_plain_strings_are_not_phone_sequences(phones):
 def test_duck_phones_preserve_identity_and_labels():
     phones = [SimpleNamespace(label=p) for p in ['t', 'a', 'b', 'r', 'o']]
     original = list(phones)
-    groups = resyllabify_phones(phones, language='fr')
+    groups = group_phones(phones, language='fr')
     assert [[p.label for p in group] for group in groups] == [
         ['t', 'a'], ['b', 'r', 'o']]
     flattened = [p for group in groups for p in group]

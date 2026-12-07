@@ -6,7 +6,7 @@ from importlib import resources
 import pytest
 
 from syllabifier import (ConfigurationError, LanguageProfile, boundaries,
-    default_method, resyllabify_phones, syllabify)
+    default_method, group_phones, syllabify)
 from syllabifier.sonority import (SONORITY_SCALE, sonority_class,
     sonority_weights)
 
@@ -20,7 +20,7 @@ from syllabifier.sonority import (SONORITY_SCALE, sonority_class,
 ])
 def test_rules_and_maximal_onset_agree_on_plain_words(phones, groups):
     for method in ('rules', 'maximal_onset'):
-        assert resyllabify_phones(phones, language='nl',
+        assert group_phones(phones, language='nl',
             method=method) == groups
 
 
@@ -45,7 +45,7 @@ def test_rules_and_maximal_onset_agree_on_plain_words(phones, groups):
 ])
 def test_rules_follow_booij(phones, rules, maximal):
     for method, expected in (('rules', rules), ('maximal_onset', maximal)):
-        groups = resyllabify_phones(phones.split(), language='nl',
+        groups = group_phones(phones.split(), language='nl',
             method=method)
         assert '|'.join(' '.join(g) for g in groups) == expected, method
 
@@ -72,7 +72,7 @@ def _nl_data():
     return json.loads(path.read_text(encoding='utf-8'))
 
 def test_old_spellings_are_aliases():
-    assert resyllabify_phones(['n', 'iː', 'w'], language='nl') == [
+    assert group_phones(['n', 'iː', 'w'], language='nl') == [
         ['n', 'iː', 'w']]
     assert len(syllabify(['ʉ', 't', 'ɒː'], language='nl')) == 2
 
@@ -80,9 +80,9 @@ def test_old_spellings_are_aliases():
 def test_voiced_h_is_accepted():
     # phone_mapper writes Dutch h as ɦ; the profile treats it as h
     for method in ('classifier', 'counts', 'rules', 'maximal_onset'):
-        voiced = resyllabify_phones(['ɑ', 'ɦ', 'aː'], language='nl',
+        voiced = group_phones(['ɑ', 'ɦ', 'aː'], language='nl',
             method=method)
-        plain = resyllabify_phones(['ɑ', 'h', 'aː'], language='nl',
+        plain = group_phones(['ɑ', 'h', 'aː'], language='nl',
             method=method)
         assert [len(g) for g in voiced] == [len(g) for g in plain]
         assert voiced[1][0] == 'ɦ'  # caller labels are kept
@@ -90,7 +90,7 @@ def test_voiced_h_is_accepted():
 
 def test_default_is_the_rules():
     assert default_method('nl') == 'rules'
-    assert resyllabify_phones(['t', 'aː', 'f', 'ə', 'l'], language='nl') == [
+    assert group_phones(['t', 'aː', 'f', 'ə', 'l'], language='nl') == [
         ['t', 'aː'], ['f', 'ə', 'l']]
 
 

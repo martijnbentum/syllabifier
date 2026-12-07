@@ -30,11 +30,14 @@ def syllabify(phones, language, method=None):
     return _packaged_model(language, method).syllabify(phones)
 
 
-def resyllabify_phones(phones, language, method=None):
-    '''Regroup input phone objects into lists of phones.
+def group_phones(phones, language, method=None):
+    '''Return the phones grouped by syllable, as lists of caller phones.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
     method                  boundary method name; None for the default
+
+    syllabify() without the Syllable objects, so without .shared; use
+    syllabify() when the ambisyllabic marking is needed.
     '''
     return [s.phones for s in syllabify(phones, language, method)]
 
