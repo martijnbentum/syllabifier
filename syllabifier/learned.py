@@ -6,7 +6,7 @@ from functools import lru_cache
 from importlib import resources
 from types import MappingProxyType
 
-from .languages import ConfigurationError, LanguageProfile, get_language
+from .languages import ConfigurationError, LanguageProfile, get_language_profile
 from .phones import phones_to_label
 from .syllables import Syllable
 from .utils import B, R, RE
@@ -53,7 +53,7 @@ def boundary_features(labels, boundary, profile):
 def _resolve_profile(language, profile):
     '''Return the packaged profile or check a caller-supplied one.'''
     if profile is None:
-        return get_language(language)
+        return get_language_profile(language)
     if not isinstance(profile, LanguageProfile):
         raise ConfigurationError('profile must be a LanguageProfile')
     if profile.language != language:

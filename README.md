@@ -196,30 +196,6 @@ such as unlisted codas do not affect `ok`; they are listed in
 `.current`, `.suggested`, `.input`, `.reason`, `.warnings`, `.uncheckable`,
 `.current_groups`, `.suggested_groups`, and `.method`.
 
-## phraser and duck-typed objects
-
-```python
-from syllabifier import analyse_word, analyse_phrase, is_valid_phrase
-
-# word.syllables holds syllables with .phones:
-result = analyse_word(word, language='en', method='classifier')
-
-# Check a flat phrase, allowing boundaries to move across words:
-result = analyse_phrase(phrase, language='en')
-
-# Or keep each word independent (requires phrase.words):
-result = analyse_phrase(phrase, language='en', cross_word_boundaries=False)
-valid = is_valid_phrase(phrase, language='en', cross_word_boundaries=False)
-```
-
-Also available: `analyse_syllable`, `is_valid_syllable`, and `is_valid_word`.
-The analysis helpers turn malformed input into falsy uncheckable Results;
-configuration errors still raise so an unavailable model cannot masquerade
-as bad input. A well-formed syllable with no nucleus receives a failing
-legality verdict. It is distinct from an input the wrapper cannot read.
-No phraser import is required. Phrase checking only regroups supplied phones;
-it does not generate liaison, deletions, or other connected-speech changes.
-
 ## Command line
 
 ```bash

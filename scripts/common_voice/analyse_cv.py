@@ -12,7 +12,7 @@ from pathlib import Path
 from phone_mapper.maus import maus_sampa_to_ipa
 
 from syllabifier import (ClassifierSyllabifier, CountSyllabifier,
-    MaximalOnsetSyllabifier, get_language)
+    MaximalOnsetSyllabifier, get_language_profile)
 
 ISO = {'en': 'eng', 'de': 'deu', 'fr': 'fra', 'it': 'ita', 'es': 'spa'}
 VOWEL_CHARS = set('aeiouyæɑɒɐəɛɜɪɔøœʊʌʏɨʉɘɵɤɯɚɝ')
@@ -178,7 +178,7 @@ def agreement(words, profile, language):
 
 
 def analyse(language, data):
-    profile = get_language(language)
+    profile = get_language_profile(language)
     mapper = Mapper(language)
     initial, medial, realized = OnsetTally(), OnsetTally(), OnsetTally()
     words, kas_tokens, skipped = [], 0, 0

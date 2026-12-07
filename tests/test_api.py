@@ -7,15 +7,9 @@ from syllabifier import (
     Legality,
     Phone,
     Syllable,
-    analyse_phrase,
-    analyse_syllable,
-    analyse_word,
     boundary_indices,
     check_syllabification,
     is_legal_syllable,
-    is_valid_phrase,
-    is_valid_syllable,
-    is_valid_word,
     phone_to_label,
     phones_to_label,
     resyllabify_phones,
@@ -26,8 +20,6 @@ from syllabifier import (
 def test_language_is_required():
     with pytest.raises(TypeError):
         syllabify(['a'])
-    with pytest.raises(TypeError):
-        analyse_word(SimpleNamespace(syllables=[]))
 
 
 @pytest.mark.parametrize('phones', ['kasa', b'kasa'])
@@ -126,23 +118,6 @@ def test_nucleus_free_check_is_incorrect_not_uncheckable():
     assert result.suggested is None
 
 
-@pytest.mark.parametrize('word', [
-    SimpleNamespace(syllables=[]),
-    SimpleNamespace(syllables=[['not-an-IPA-phone']]),
-    SimpleNamespace(syllables=[SimpleNamespace(phones=[object()])]),
-    SimpleNamespace(),
-])
-def test_input_failure_is_an_uncheckable_result(word):
-    result = analyse_word(word, language='es')
-    assert result.uncheckable
-    assert not result.ok
-    assert not bool(result)
-    assert result.reason.startswith('could not analyse:')
-    assert result.current is None
-    assert result.suggested_groups is None
-    assert not is_valid_word(word, language='es')
-
-
 @pytest.mark.parametrize('language,method', [
     ('xx', 'maximal_onset'),
     ('es', 'unknown-method'),
@@ -151,41 +126,7 @@ def test_input_failure_is_an_uncheckable_result(word):
 def test_configuration_errors_are_not_hidden_as_input_failures(
         language, method):
     with pytest.raises(ConfigurationError):
-        analyse_word(SimpleNamespace(syllables=[]), language=language,
-            method=method)
-
-
-def test_phrase_checks_both_cross_word_policies():
-    left = SimpleNamespace(syllables=[Syllable(['a', 's'])])
-    right = SimpleNamespace(syllables=[Syllable(['a'])])
-    phrase = SimpleNamespace(words=[left, right],
-        syllables=left.syllables + right.syllables)
-    connected = analyse_phrase(phrase, language='es')
-    separate = analyse_phrase(phrase, language='es',
-        cross_word_boundaries=False)
-    assert not connected.ok
-    assert connected.suggested_groups == [['a'], ['s', 'a']]
-    assert separate.ok
-    assert separate.suggested_groups == [['a', 's'], ['a']]
-    assert not is_valid_phrase(phrase, language='es')
-    assert is_valid_phrase(phrase, language='es',
-        cross_word_boundaries=False)
-
-
-def test_analysis_helpers_use_duck_typed_segments():
-    syllable = SimpleNamespace(phones=['tʃ', 'a'])
-    word = SimpleNamespace(syllables=[syllable])
-    assert analyse_syllable(syllable, language='es').ok
-    assert is_valid_syllable(syllable, language='es')
-    assert analyse_word(word, language='es').ok
-    assert is_valid_word(word, language='es')
-
-
-def test_empty_phrase_words_are_uncheckable():
-    result = analyse_phrase(SimpleNamespace(words=[]), language='es',
-        cross_word_boundaries=False)
-    assert result.uncheckable
-    assert not result.ok
+        check_syllabification([['a']], language=language, method=method)
 
 
 def test_boundary_indices_agree_with_returned_syllables():

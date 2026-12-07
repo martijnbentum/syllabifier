@@ -1,6 +1,6 @@
 import pytest
 
-from syllabifier import get_language, resyllabify_phones, syllabify
+from syllabifier import get_language_profile, resyllabify_phones, syllabify
 
 
 @pytest.mark.parametrize('language,phones,groups', [
@@ -27,8 +27,8 @@ def test_documented_experimental_conventions(language, phones, groups):
 
 
 def test_interleaving_language_aliases_does_not_change_profiles():
-    french = get_language('fr')
-    spanish = get_language('es')
+    french = get_language_profile('fr')
+    spanish = get_language_profile('es')
     assert french.canonical_label('r') == 'ʁ'
     assert spanish.canonical_label('r') == 'r'
     for language in ('fr', 'es', 'fr', 'it', 'es'):
@@ -38,7 +38,7 @@ def test_interleaving_language_aliases_does_not_change_profiles():
 
 
 def test_english_normalization_does_not_apply_dutch_phone_collapses():
-    profile = get_language('en')
+    profile = get_language_profile('en')
     assert profile.canonical_label('w') == 'w'
     assert profile.canonical_label('g') == 'ɡ'
     assert profile.canonical_label('r') == 'ɹ'
@@ -49,7 +49,7 @@ def test_english_normalization_does_not_apply_dutch_phone_collapses():
 
 @pytest.mark.parametrize('language', ['en', 'de'])
 def test_explicit_syllabic_consonants_are_nuclei(language):
-    profile = get_language(language)
+    profile = get_language_profile(language)
     assert profile.is_nucleus('l̩')
     assert profile.is_nucleus('n̩')
     phones = ['n̩', 't', 'l̩']
@@ -61,8 +61,8 @@ def test_explicit_syllabic_consonants_are_nuclei(language):
 def test_atomic_affricate_is_not_a_consonant_cluster():
     assert resyllabify_phones(['a', 'tʃ', 'a'], language='it') == [
         ['a'], ['tʃ', 'a']]
-    assert get_language('it').is_legal_onset(['tʃ'])
-    assert not get_language('it').is_legal_onset(['t', 'ʃ'])
+    assert get_language_profile('it').is_legal_onset(['tʃ'])
+    assert not get_language_profile('it').is_legal_onset(['t', 'ʃ'])
 
 
 def test_italian_length_marked_geminate_is_kept_as_one_phone():
@@ -83,7 +83,7 @@ def test_unicode_equivalent_nasal_vowels_are_accepted():
 
 @pytest.mark.parametrize('language', ['fr', 'it', 'es'])
 def test_experimental_status_is_visible_in_metadata(language):
-    metadata = get_language(language).metadata
+    metadata = get_language_profile(language).metadata
     assert 'experimental' in str(metadata).lower()
 
 
@@ -151,8 +151,8 @@ def test_long_consonants_are_rejected_without_the_profile_option():
 
 
 def test_italian_z_is_an_alias_of_s_and_kept_in_output():
-    from syllabifier import get_language
-    assert get_language('it').canonical_label('z') == 's'
+    from syllabifier import get_language_profile
+    assert get_language_profile('it').canonical_label('z') == 's'
     for method in ('rules', 'counts', 'classifier'):
         groups = resyllabify_phones(['m', 'a', 'r', 'k', 'e', 'z', 'e'],
             language='it', method=method)

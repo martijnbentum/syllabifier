@@ -10,7 +10,7 @@ from syllabifier import (
     MaximalOnsetSyllabifier,
     RuleSyllabifier,
     check_syllabification,
-    get_language,
+    get_language_profile,
     syllabify,
 )
 from syllabifier.languages import LanguageProfile
@@ -36,7 +36,7 @@ def test_maximal_onset_uses_a_supplied_profile():
 
 def test_supplied_profile_must_match_the_language():
     with pytest.raises(ConfigurationError, match='language'):
-        MaximalOnsetSyllabifier('it', get_language('es'))
+        MaximalOnsetSyllabifier('it', get_language_profile('es'))
 
 
 def test_supplied_profile_drives_legality_in_checks():
@@ -94,7 +94,7 @@ def test_legal_result_without_warnings_has_plain_reason():
 
 
 def test_syllabic_copies_only_follow_obstruents():
-    profile = get_language('de')
+    profile = get_language_profile('de')
     examples = [
         (('h', 'aː', 'b', 'ə', 'n'), (0, 1, 0, 0), 'haben'),
         (('k', 'a', 'l', 'ə', 'n'), (0, 1, 0, 0), 'after sonorant'),
@@ -105,7 +105,7 @@ def test_syllabic_copies_only_follow_obstruents():
 
 
 def test_syllabic_copies_keep_later_boundaries():
-    profile = get_language('de')
+    profile = get_language_profile('de')
     examples = [(('h', 'a', 'n', 'd', 'ə', 'l', 'n', 't'),
         (0, 1, 0, 0, 0, 0, 0), 'handelnd')]
     [(phones, labels, _)] = syllabic_copies(examples, profile)

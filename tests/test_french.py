@@ -3,7 +3,7 @@
 import pytest
 
 from syllabifier import (ConfigurationError, CountSyllabifier,
-    PallierSyllabifier, get_language, resyllabify_phones)
+    PallierSyllabifier, get_language_profile, resyllabify_phones)
 from syllabifier.training.counts import count_onsets_codas
 
 # Lexique code -> IPA (phone_mapper.lexique), only for readable fixtures.
@@ -65,7 +65,7 @@ def _atoms(chars):
 
 
 def test_french_word_initial_clusters_are_legal_but_never_split():
-    french = get_language('fr')
+    french = get_language_profile('fr')
     assert french.is_legal_onset(['s', 't'])
     assert not french.is_split_onset(['s', 't'])
     assert french.is_split_onset(['p', 'l', 'w'])
@@ -85,7 +85,7 @@ def test_count_model_keeps_an_onset_when_training_never_lacked_one():
 
 
 def test_training_counts_onsetless_syllables_after_a_coda():
-    profile = get_language('de')
+    profile = get_language_profile('de')
     examples = [(('a', 'p', 'ɛ', 'n'), (0, 1, 0), 'a'),
         (('a', 'p', 'a'), (1, 0), 'b')]
     result = count_onsets_codas(examples, profile)

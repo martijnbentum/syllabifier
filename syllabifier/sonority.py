@@ -5,7 +5,7 @@ language profile's 'sonority' block (Dutch only so far); every nucleus is
 of the vowel class. Weights are the index on SONORITY_SCALE.
 '''
 
-from .languages import ConfigurationError, get_language
+from .languages import ConfigurationError, get_language_profile
 from .phones import phone_to_label
 
 # class ranking, least -> most sonorous; the weight is the scale index
@@ -29,7 +29,7 @@ def sonority_class(phone, language):
     phone                   IPA string or object with a .label attribute
     language                explicit language code (nl so far)
     '''
-    profile = get_language(language)
+    profile = get_language_profile(language)
     label = profile.canonical_label(phone_to_label(phone))
     table = _table(profile)
     if label not in table:

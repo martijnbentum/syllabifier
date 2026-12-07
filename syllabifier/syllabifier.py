@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from .languages import ConfigurationError, default_method, get_language
+from .languages import ConfigurationError, default_method, get_language_profile
 from .phones import phones_to_label
 from .syllables import Syllable
 from .utils import B, GR, R, RE
@@ -11,41 +11,29 @@ from .utils import B, GR, R, RE
 METHODS = ('rules', 'maximal_onset', 'counts', 'classifier', 'pallier')
 
 
-@lru_cache(maxsize=None)
-def _packaged_model(language, method):
-    from .learned import (ClassifierSyllabifier, CountSyllabifier,
-        MaximalOnsetSyllabifier, RuleSyllabifier)
-    from .pallier import PallierSyllabifier
-    factory = {'rules': RuleSyllabifier,
-        'maximal_onset': MaximalOnsetSyllabifier,
-        'counts': CountSyllabifier,
-        'classifier': ClassifierSyllabifier,
-        'pallier': PallierSyllabifier}[method]
-    return factory(language=language)
+def syllabify(phones, language, method=None):
+    '''Suggest syllabification without rewriting or duplicating phones.
+    phones                  list of IPA strings or objects with .label
+    language                explicit language code
+    method                  boundary method name or model instance
+
+    A shared (ambisyllabic) consonant stays in the first syllable; the
+    next syllable's .shared names it.
+    '''
+    from .learned import _groups
+
+    phones = _phone_list(phones)
+    _, model, _ = _context(language, method)
+    return _groups(phones, model.boundaries(phones))
 
 
-def _context(language, method):
-    '''Resolve configuration before handling potentially invalid input.'''
-    get_language(language)
-    if method is None:
-        method = default_method(language)
-    if isinstance(method, str):
-        if method not in METHODS:
-            raise ConfigurationError(f'unknown method {method!r}: {METHODS}')
-        model = _packaged_model(language, method)
-        return model.profile, model, method
-    from .learned import _Syllabifier
-    if not isinstance(method, _Syllabifier):
-        raise ConfigurationError('method must be a name or syllabifier model')
-    if method.language != language:
-        raise ConfigurationError('method model language does not match request')
-    return method.profile, method, type(method).__name__
-
-
-def _phone_list(phones):
-    if isinstance(phones, (str, bytes)):
-        raise TypeError('phones must be a sequence of phones, not a string')
-    return list(phones)
+def resyllabify_phones(phones, language, method=None):
+    '''Regroup input phone objects into lists of phones.
+    phones                  list of IPA strings or objects with .label
+    language                explicit language code
+    method                  boundary method name or model instance
+    '''
+    return [s.phones for s in syllabify(phones, language, method)]
 
 
 def boundary_indices(phones, language, method=None):
@@ -74,108 +62,27 @@ def boundaries(phones, language, method=None):
     return model.boundaries(phones)
 
 
-def syllabify(phones, language, method=None):
-    '''Suggest syllabification without rewriting or duplicating phones.
-    phones                  list of IPA strings or objects with .label
-    language                explicit language code
-    method                  boundary method name or model instance
-
-    A shared (ambisyllabic) consonant stays in the first syllable; the
-    next syllable's .shared names it.
-    '''
-    from .learned import _groups
-
-    phones = _phone_list(phones)
-    _, model, _ = _context(language, method)
-    return _groups(phones, model.boundaries(phones))
-
-
-def resyllabify_phones(phones, language, method=None):
-    '''Regroup input phone objects into lists of phones.
-    phones                  list of IPA strings or objects with .label
+def check_syllabification(syllables, language, method=None):
+    '''Judge legality and agreement with the selected boundary method.
+    syllables               non-empty sequence of syllable objects or lists
     language                explicit language code
     method                  boundary method name or model instance
     '''
-    return [s.phones for s in syllabify(phones, language, method)]
-
-
-class Legality:
-    '''Independent phonotactic findings for a single syllable.
-
-    Unlisted codas are advisory in this first version. Corpus-observed and
-    experimental cluster tables do not establish universal illegality.
-    '''
-
-    _FINDINGS = ('no_nucleus', 'multiple_nuclei', 'illegal_onset',
-        'unlisted_coda')
-    _FATAL = ('no_nucleus', 'multiple_nuclei', 'illegal_onset')
-
-    def __init__(self, no_nucleus=False, multiple_nuclei=False,
-            illegal_onset=False, unlisted_coda=False, offending_phones=()):
-        self.no_nucleus = no_nucleus
-        self.multiple_nuclei = multiple_nuclei
-        self.illegal_onset = illegal_onset
-        self.unlisted_coda = unlisted_coda
-        self.offending_phones = list(offending_phones)
-
-    @classmethod
-    def legal(cls):
-        return cls()
-
-    @classmethod
-    def judge(cls, syllable, language, profile=None):
-        '''Judge nucleus and clusters under the selected language profile.
-        syllable                object with .phones or phone list
-        language                explicit language code
-        profile                 LanguageProfile; omit for the packaged one
-        '''
-        if profile is None:
-            profile = get_language(language)
-        elif profile.language != language:
-            raise ConfigurationError('profile language does not match request')
-        phones = getattr(syllable, 'phones', syllable)
-        labels = phones_to_label(phones)
-        profile.check_known(labels)
-        labels = profile.canonical_labels(labels)
-        nuclei = profile.nucleus_indices(labels)
-        if not nuclei:
-            return cls(no_nucleus=True)
-        if len(nuclei) > 1:
-            return cls(multiple_nuclei=True)
-        nucleus = nuclei[0]
-        onset, coda = labels[:nucleus], labels[nucleus + 1:]
-        if not profile.is_legal_onset(onset):
-            return cls(illegal_onset=True, offending_phones=onset)
-        if not profile.is_legal_coda(coda):
-            return cls(unlisted_coda=True, offending_phones=coda)
-        return cls.legal()
-
-    @property
-    def ok(self):
-        return not any(getattr(self, flag) for flag in self._FATAL)
-
-    @property
-    def finding(self):
-        return next((flag for flag in self._FINDINGS
-            if getattr(self, flag)), None)
-
-    @property
-    def reason(self):
-        if self.finding is None:
-            return 'legal'
-        text = self.finding.replace('_', ' ')
-        if self.offending_phones:
-            return text + ': ' + ' '.join(self.offending_phones)
-        return text
-
-    def __bool__(self):
-        return self.ok
-
-    def __str__(self):
-        return self.reason
-
-    def __repr__(self):
-        return f'{R}Legality{RE} {B}finding {RE}{self.finding or "legal"}'
+    profile, _, method_name = _context(language, method)
+    original = _phone_list(syllables)
+    if not original:
+        raise ValueError('no syllables to check')
+    current = [Syllable(getattr(s, 'phones', s)) for s in original]
+    for syllable in current:
+        syllable.legality = Legality.judge(syllable, language, profile)
+    flat = [p for s in current for p in s.phones]
+    try:
+        suggested = syllabify(flat, language, method)
+    except ConfigurationError:
+        raise
+    except ValueError:
+        suggested = None
+    return Result(current, suggested, original, method=method_name)
 
 
 def is_legal_syllable(syllable, language):
@@ -273,24 +180,117 @@ class Result:
         return '\n'.join(lines)
 
 
-def check_syllabification(syllables, language, method=None):
-    '''Judge legality and agreement with the selected boundary method.
-    syllables               non-empty sequence of syllable objects or lists
-    language                explicit language code
-    method                  boundary method name or model instance
+class Legality:
+    '''Independent phonotactic findings for a single syllable.
+
+    Unlisted codas are advisory in this first version. Corpus-observed and
+    experimental cluster tables do not establish universal illegality.
     '''
-    profile, _, method_name = _context(language, method)
-    original = _phone_list(syllables)
-    if not original:
-        raise ValueError('no syllables to check')
-    current = [Syllable(getattr(s, 'phones', s)) for s in original]
-    for syllable in current:
-        syllable.legality = Legality.judge(syllable, language, profile)
-    flat = [p for s in current for p in s.phones]
-    try:
-        suggested = syllabify(flat, language, method)
-    except ConfigurationError:
-        raise
-    except ValueError:
-        suggested = None
-    return Result(current, suggested, original, method=method_name)
+
+    _FINDINGS = ('no_nucleus', 'multiple_nuclei', 'illegal_onset',
+        'unlisted_coda')
+    _FATAL = ('no_nucleus', 'multiple_nuclei', 'illegal_onset')
+
+    def __init__(self, no_nucleus=False, multiple_nuclei=False,
+            illegal_onset=False, unlisted_coda=False, offending_phones=()):
+        self.no_nucleus = no_nucleus
+        self.multiple_nuclei = multiple_nuclei
+        self.illegal_onset = illegal_onset
+        self.unlisted_coda = unlisted_coda
+        self.offending_phones = list(offending_phones)
+
+    @classmethod
+    def legal(cls):
+        return cls()
+
+    @classmethod
+    def judge(cls, syllable, language, profile=None):
+        '''Judge nucleus and clusters under the selected language profile.
+        syllable                object with .phones or phone list
+        language                explicit language code
+        profile                 LanguageProfile; omit for the packaged one
+        '''
+        if profile is None:
+            profile = get_language_profile(language)
+        elif profile.language != language:
+            raise ConfigurationError('profile language does not match request')
+        phones = getattr(syllable, 'phones', syllable)
+        labels = phones_to_label(phones)
+        profile.check_known(labels)
+        labels = profile.canonical_labels(labels)
+        nuclei = profile.nucleus_indices(labels)
+        if not nuclei:
+            return cls(no_nucleus=True)
+        if len(nuclei) > 1:
+            return cls(multiple_nuclei=True)
+        nucleus = nuclei[0]
+        onset, coda = labels[:nucleus], labels[nucleus + 1:]
+        if not profile.is_legal_onset(onset):
+            return cls(illegal_onset=True, offending_phones=onset)
+        if not profile.is_legal_coda(coda):
+            return cls(unlisted_coda=True, offending_phones=coda)
+        return cls.legal()
+
+    @property
+    def ok(self):
+        return not any(getattr(self, flag) for flag in self._FATAL)
+
+    @property
+    def finding(self):
+        return next((flag for flag in self._FINDINGS
+            if getattr(self, flag)), None)
+
+    @property
+    def reason(self):
+        if self.finding is None:
+            return 'legal'
+        text = self.finding.replace('_', ' ')
+        if self.offending_phones:
+            return text + ': ' + ' '.join(self.offending_phones)
+        return text
+
+    def __bool__(self):
+        return self.ok
+
+    def __str__(self):
+        return self.reason
+
+    def __repr__(self):
+        return f'{R}Legality{RE} {B}finding {RE}{self.finding or "legal"}'
+
+
+@lru_cache(maxsize=None)
+def _packaged_model(language, method):
+    from .learned import (ClassifierSyllabifier, CountSyllabifier,
+        MaximalOnsetSyllabifier, RuleSyllabifier)
+    from .pallier import PallierSyllabifier
+    factory = {'rules': RuleSyllabifier,
+        'maximal_onset': MaximalOnsetSyllabifier,
+        'counts': CountSyllabifier,
+        'classifier': ClassifierSyllabifier,
+        'pallier': PallierSyllabifier}[method]
+    return factory(language=language)
+
+
+def _context(language, method):
+    '''Resolve configuration before handling potentially invalid input.'''
+    get_language_profile(language)
+    if method is None:
+        method = default_method(language)
+    if isinstance(method, str):
+        if method not in METHODS:
+            raise ConfigurationError(f'unknown method {method!r}: {METHODS}')
+        model = _packaged_model(language, method)
+        return model.profile, model, method
+    from .learned import _Syllabifier
+    if not isinstance(method, _Syllabifier):
+        raise ConfigurationError('method must be a name or syllabifier model')
+    if method.language != language:
+        raise ConfigurationError('method model language does not match request')
+    return method.profile, method, type(method).__name__
+
+
+def _phone_list(phones):
+    if isinstance(phones, (str, bytes)):
+        raise TypeError('phones must be a sequence of phones, not a string')
+    return list(phones)

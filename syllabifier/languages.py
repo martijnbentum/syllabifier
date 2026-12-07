@@ -187,7 +187,8 @@ def default_method(language):
     return DEFAULT_METHODS[language]
 
 
-def get_language(language):
+@lru_cache(maxsize=None)
+def get_language_profile(language):
     '''Load a language profile. Variety metadata is descriptive only.
     language                explicit language code: en, de, fr, it, es, or nl
     '''

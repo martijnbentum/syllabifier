@@ -1,5 +1,3 @@
-from types import SimpleNamespace
-
 import pytest
 
 from syllabifier import (
@@ -7,7 +5,6 @@ from syllabifier import (
     ConfigurationError,
     CountSyllabifier,
     Phone,
-    analyse_word,
     boundary_indices,
     check_syllabification,
     syllabify,
@@ -49,8 +46,6 @@ def test_selected_model_controls_boundary_validation():
     result = check_syllabification(stored, language='en', method=model)
     assert result.boundaries_match
     assert result.ok
-    word = SimpleNamespace(syllables=stored)
-    assert analyse_word(word, language='en', method=model).ok
 
 
 def test_classifier_probability_is_stable_for_extreme_scores():
@@ -97,8 +92,7 @@ def test_wrong_language_artifact_is_rejected(factory, keyword, artifact):
 def test_wrong_language_model_is_rejected_before_input_analysis():
     model = ClassifierSyllabifier(language='en', model=classifier_artifact())
     with pytest.raises(ConfigurationError, match='language'):
-        analyse_word(SimpleNamespace(syllables=[]), language='de',
-            method=model)
+        check_syllabification([['a']], language='de', method=model)
 
 
 @pytest.mark.parametrize('method', ['counts', 'classifier'])
