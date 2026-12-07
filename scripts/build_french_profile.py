@@ -32,7 +32,6 @@ sys.path.insert(0, str(ROOT))
 
 from syllabifier.languages import LanguageProfile  # noqa: E402
 from syllabifier.models import MaximalOnsetSyllabifier  # noqa: E402
-from syllabifier.training.dataset import syllable_groups  # noqa: E402
 from syllabifier.training.lexique import load_examples  # noqa: E402
 
 PROFILE = ROOT / 'syllabifier' / 'data' / 'fr.json'
