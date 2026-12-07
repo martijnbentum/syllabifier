@@ -15,7 +15,7 @@ def syllabify(phones, language, method=None):
     '''Suggest syllabification without rewriting or duplicating phones.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
-    method                  boundary method name or model instance
+    method                  boundary method name; None for the default
 
     A shared (ambisyllabic) consonant stays in the first syllable; the
     next syllable's .shared names it.
@@ -23,7 +23,7 @@ def syllabify(phones, language, method=None):
     from .learned import _groups
 
     phones = _phone_list(phones)
-    _, model, _ = _context(language, method)
+    model = _syllabifier_model(language, method)
     return _groups(phones, model.boundaries(phones))
 
 
@@ -31,7 +31,7 @@ def resyllabify_phones(phones, language, method=None):
     '''Regroup input phone objects into lists of phones.
     phones                  list of IPA strings or objects with .label
     language                explicit language code
-    method                  boundary method name or model instance
+    method                  boundary method name; None for the default
     '''
     return [s.phones for s in syllabify(phones, language, method)]
 
@@ -42,10 +42,9 @@ def boundary_indices(phones, language, method=None):
     language                explicit language code
     method                  None (the language's default_method),
                             rules, maximal_onset, counts, classifier,
-                            pallier
-                            (fr only), or a model instance
+                            or pallier (fr only)
     '''
-    _, model, _ = _context(language, method)
+    model = _syllabifier_model(language, method)
     return model.boundary_indices(phones)
 
 
@@ -53,12 +52,12 @@ def boundaries(phones, language, method=None):
     '''Return typed boundaries (syllabifier.boundaries.Boundary).
     phones                  list of IPA strings or objects with .label
     language                explicit language code
-    method                  boundary method name or model instance
+    method                  boundary method name; None for the default
 
     Marks ambisyllabic (shared) consonants where the language profile
     enables it (Italian long consonants). Experimental: needs review.
     '''
-    _, model, _ = _context(language, method)
+    model = _syllabifier_model(language, method)
     return model.boundaries(phones)
 
 
@@ -66,9 +65,11 @@ def check_syllabification(syllables, language, method=None):
     '''Judge legality and agreement with the selected boundary method.
     syllables               non-empty sequence of syllable objects or lists
     language                explicit language code
-    method                  boundary method name or model instance
+    method                  boundary method name; None for the default
     '''
-    profile, _, method_name = _context(language, method)
+    if method is None:
+        method = default_method(language)
+    profile = _syllabifier_model(language, method).profile
     original = _phone_list(syllables)
     if not original:
         raise ValueError('no syllables to check')
@@ -82,7 +83,7 @@ def check_syllabification(syllables, language, method=None):
         raise
     except ValueError:
         suggested = None
-    return Result(current, suggested, original, method=method_name)
+    return Result(current, suggested, original, method=method)
 
 
 def is_legal_syllable(syllable, language):
@@ -260,34 +261,21 @@ class Legality:
 
 
 @lru_cache(maxsize=None)
-def _packaged_model(language, method):
+def _syllabifier_model(language, method):
+    '''Build the packaged model for a language and method name, once.'''
     from .learned import (ClassifierSyllabifier, CountSyllabifier,
         MaximalOnsetSyllabifier, RuleSyllabifier)
     from .pallier import PallierSyllabifier
-    factory = {'rules': RuleSyllabifier,
+    if method is None:
+        method = default_method(language)
+    factories = {'rules': RuleSyllabifier,
         'maximal_onset': MaximalOnsetSyllabifier,
         'counts': CountSyllabifier,
         'classifier': ClassifierSyllabifier,
-        'pallier': PallierSyllabifier}[method]
-    return factory(language=language)
-
-
-def _context(language, method):
-    '''Resolve configuration before handling potentially invalid input.'''
-    get_language_profile(language)
-    if method is None:
-        method = default_method(language)
-    if isinstance(method, str):
-        if method not in METHODS:
-            raise ConfigurationError(f'unknown method {method!r}: {METHODS}')
-        model = _packaged_model(language, method)
-        return model.profile, model, method
-    from .learned import _Syllabifier
-    if not isinstance(method, _Syllabifier):
-        raise ConfigurationError('method must be a name or syllabifier model')
-    if method.language != language:
-        raise ConfigurationError('method model language does not match request')
-    return method.profile, method, type(method).__name__
+        'pallier': PallierSyllabifier}
+    if method not in factories:
+        raise ConfigurationError(f'unknown method {method!r}: {METHODS}')
+    return factories[method](language=language)
 
 
 def _phone_list(phones):

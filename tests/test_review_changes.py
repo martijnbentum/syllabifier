@@ -31,20 +31,12 @@ def test_maximal_onset_uses_a_supplied_profile():
     model = MaximalOnsetSyllabifier('es', profile_without_onset(
         'es', ['p', 'l']))
     assert model.boundary_indices(phones) == [3]
-    assert syllabify(phones, 'es', method=model)[1].phones == ['l', 'a']
+    assert model.syllabify(phones)[1].phones == ['l', 'a']
 
 
 def test_supplied_profile_must_match_the_language():
     with pytest.raises(ConfigurationError, match='language'):
         MaximalOnsetSyllabifier('it', get_language_profile('es'))
-
-
-def test_supplied_profile_drives_legality_in_checks():
-    model = MaximalOnsetSyllabifier('es', profile_without_onset(
-        'es', ['p', 'l']))
-    stored = [['k', 'a', 'p'], ['l', 'a']]
-    assert not check_syllabification(stored, 'es').ok
-    assert check_syllabification(stored, 'es', method=model).ok
 
 
 def test_count_model_avoids_onsets_unseen_in_training():

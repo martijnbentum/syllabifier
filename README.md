@@ -93,7 +93,6 @@ starts = model.boundary_indices(['k', 'æ', 't'])
 
 # Equivalent method selection through the shared API:
 groups = syllabify(['k', 'æ', 't'], language='en', method='classifier')
-groups = syllabify(['k', 'æ', 't'], language='en', method=model)
 ```
 
 Methods are `rules`, `maximal_onset`, `counts`, `classifier`, and

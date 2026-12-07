@@ -6,7 +6,6 @@ from syllabifier import (
     CountSyllabifier,
     Phone,
     boundary_indices,
-    check_syllabification,
     syllabify,
 )
 
@@ -34,18 +33,8 @@ def test_hand_weighted_models_choose_a_nonmaximal_boundary(factory, artifact):
     model = factory(language='en', **{keyword: artifact})
     assert boundary_indices(PHONES, language='en') == [1]
     assert model.boundary_indices(PHONES) == [2]
-    assert boundary_indices(PHONES, language='en', method=model) == [2]
-    groups = syllabify(PHONES, language='en', method=model)
+    groups = model.syllabify(PHONES)
     assert [s.phones for s in groups] == [['æ', 'p'], ['r', 'ɪ']]
-
-
-def test_selected_model_controls_boundary_validation():
-    model = ClassifierSyllabifier(language='en', model=classifier_artifact())
-    stored = [['æ', 'p'], ['r', 'ɪ']]
-    assert not check_syllabification(stored, language='en').boundaries_match
-    result = check_syllabification(stored, language='en', method=model)
-    assert result.boundaries_match
-    assert result.ok
 
 
 def test_classifier_probability_is_stable_for_extreme_scores():
@@ -87,12 +76,6 @@ def test_model_materializes_an_iterator_once():
 def test_wrong_language_artifact_is_rejected(factory, keyword, artifact):
     with pytest.raises(ConfigurationError, match='language'):
         factory(language='en', **{keyword: artifact})
-
-
-def test_wrong_language_model_is_rejected_before_input_analysis():
-    model = ClassifierSyllabifier(language='en', model=classifier_artifact())
-    with pytest.raises(ConfigurationError, match='language'):
-        check_syllabification([['a']], language='de', method=model)
 
 
 @pytest.mark.parametrize('method', ['counts', 'classifier'])
