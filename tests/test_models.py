@@ -1,3 +1,5 @@
+import json
+from importlib import resources
 from types import SimpleNamespace
 
 import pytest
@@ -6,7 +8,12 @@ from syllabifier import (
     ClassifierSyllabifier,
     ConfigurationError,
     CountSyllabifier,
+    LanguageProfile,
+    Legality,
+    MaximalOnsetSyllabifier,
+    RuleSyllabifier,
     boundary_indices,
+    get_language_profile,
     syllabify,
 )
 
@@ -93,3 +100,48 @@ def test_packaged_models_support_explicit_syllabic_nuclei(
     groups = syllabify(phones, language=language, method=method)
     assert len(groups) == 2
     assert [p for s in groups for p in s.phones] == phones
+
+
+def profile_without_onset(language, onset):
+    path = resources.files('syllabifier').joinpath(
+        'data', f'{language}.json')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['onsets'] = [c for c in data['onsets'] if c != onset]
+    return LanguageProfile(data)
+
+
+def test_maximal_onset_uses_a_supplied_profile():
+    phones = ['k', 'a', 'p', 'l', 'a']
+    assert syllabify(phones, 'es')[1].phones == ['p', 'l', 'a']
+    model = MaximalOnsetSyllabifier('es', profile_without_onset(
+        'es', ['p', 'l']))
+    assert model.boundary_indices(phones) == [3]
+    assert model.syllabify(phones)[1].phones == ['l', 'a']
+
+
+def test_supplied_profile_must_match_the_language():
+    with pytest.raises(ConfigurationError, match='language'):
+        MaximalOnsetSyllabifier('it', get_language_profile('es'))
+
+
+def test_count_model_avoids_onsets_unseen_in_training():
+    counts = {'language': 'en', 'profile_version': 1,
+        'onsets': {'': 1, 'ɹ': 1}, 'codas': {'': 1000, 'p': 1, 'p ɹ': 1},
+        'onsetless_after_coda': 1}
+    model = CountSyllabifier('en', counts)
+    labels = ['æ', 'p', 'ɹ', 'ɪ']
+    assert model.score(labels, 1) > model.score(labels, 2)
+    assert model.boundary_indices(labels) == [2]
+
+
+def test_legal_only_onsets_split_only_under_maximal_onset():
+    path = resources.files('syllabifier').joinpath('data', 'en.json')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['onsets'] = [c for c in data['onsets'] if c != ['p', 't']]
+    data['legal_onsets'] = [['p', 't']]
+    profile = LanguageProfile(data)
+    assert Legality.judge(['p', 't', 'ə'], 'en', profile).ok
+    phones = ['k', 'æ', 'p', 't', 'ɪ', 'n']
+    assert RuleSyllabifier('en', profile).boundary_indices(phones) == [3]
+    assert MaximalOnsetSyllabifier('en', profile).boundary_indices(
+        phones) == [2]

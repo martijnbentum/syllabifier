@@ -1,8 +1,10 @@
 import pytest
 
+from syllabifier import get_language_profile
 from syllabifier.training.dataset import (
     overlap_audit,
     split_examples,
+    syllabic_copies,
     syllable_groups,
 )
 from syllabifier.training.evaluate import evaluate
@@ -59,3 +61,23 @@ def test_source_boundaries_reconstruct_atomic_phones():
 def test_invalid_boundary_records_are_rejected(labels):
     with pytest.raises(ValueError):
         syllable_groups(['a', 't', 'a'], labels)
+
+
+def test_syllabic_copies_only_follow_obstruents():
+    profile = get_language_profile('de')
+    examples = [
+        (('h', 'aː', 'b', 'ə', 'n'), (0, 1, 0, 0), 'haben'),
+        (('k', 'a', 'l', 'ə', 'n'), (0, 1, 0, 0), 'after sonorant'),
+        (('z', 'eː', 'ə', 'n'), (0, 1, 0), 'after vowel'),
+    ]
+    assert syllabic_copies(examples, profile) == [
+        (('h', 'aː', 'b', 'n̩'), (0, 1, 0), 'haben')]
+
+
+def test_syllabic_copies_keep_later_boundaries():
+    profile = get_language_profile('de')
+    examples = [(('h', 'a', 'n', 'd', 'ə', 'l', 'n', 't'),
+        (0, 1, 0, 0, 0, 0, 0), 'handelnd')]
+    [(phones, labels, _)] = syllabic_copies(examples, profile)
+    assert phones == ('h', 'a', 'n', 'd', 'l̩', 'n', 't')
+    assert labels == (0, 1, 0, 0, 0, 0)

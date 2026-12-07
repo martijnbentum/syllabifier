@@ -115,7 +115,7 @@ def test_italian_long_consonant_is_shared_by_both_syllables():
     from syllabifier import Boundary, boundaries, syllabify
     phones = ['p', 'a', 'tː', 'o']
     assert boundaries(phones, language='it') == [
-        Boundary(3, 'ambisyllabic', 2)]
+        Boundary(3, 2)]
     first, second = syllabify(phones, language='it')
     assert first.phones == ['p', 'a', 'tː'] and second.phones == ['o']
     assert second.shared == 'tː' and first.shared is None
@@ -134,7 +134,7 @@ def test_after_vowels_marks_a_single_consonant_as_shared():
     import json
     from importlib import resources
     from syllabifier import LanguageProfile
-    from syllabifier.learned import RuleSyllabifier
+    from syllabifier.models import RuleSyllabifier
     path = resources.files('syllabifier').joinpath('data', 'it.json')
     data = json.loads(path.read_text(encoding='utf-8'))
     data['ambisyllabic'] = {'after_vowels': ['a']}

@@ -152,3 +152,22 @@ def test_results_name_the_resolved_default_method():
         'classifier')
     assert check_syllabification([first], language='en',
         method='rules').method == 'rules'
+
+
+@pytest.mark.parametrize('syllables', [
+    [['k', 'æ', 'ʒ', 'b']],
+    [['k', 'æ', 'ʒ', 'b'], ['k', 'æ']],
+    [['k', 'æ'], ['k', 'æ', 'ʒ', 'b']],
+])
+def test_unlisted_coda_warning_is_always_reported(syllables):
+    result = check_syllabification(syllables, 'en')
+    assert result.ok
+    assert result.warnings == ['unlisted coda: ʒ b']
+    assert result.reason == (
+        'correct syllable boundaries; unlisted coda: ʒ b')
+
+
+def test_legal_result_without_warnings_has_plain_reason():
+    result = check_syllabification([['k', 'æ'], ['k', 'æ']], 'en')
+    assert result.warnings == []
+    assert result.reason == 'correct syllable boundaries'

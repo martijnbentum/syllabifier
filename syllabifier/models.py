@@ -16,7 +16,7 @@ from .phones import phone_labels, phone_list
 from .syllables import syllables_from_boundaries
 
 
-class _Syllabifier:
+class BoundaryModel:
     '''Place exactly one boundary between consecutive nucleus phones.
     language                explicit language code
     profile                 LanguageProfile; omit to load the packaged one
@@ -52,7 +52,7 @@ class _Syllabifier:
             raise ValueError('phone sequence has no nucleus')
         starts = [self._syllable_start(labels, left, right)
             for left, right in zip(nuclei, nuclei[1:])]
-        return typed_boundaries(raw, starts, self.profile)
+        return typed_boundaries(raw, labels, starts, self.profile)
 
     def boundary_indices(self, phones):
         '''Predict syllable starts, excluding the initial zero position.
@@ -77,7 +77,7 @@ class _Syllabifier:
         return f'{R}{type(self).__name__}{RE} {B}language {RE}{self.language}'
 
 
-class RuleSyllabifier(_Syllabifier):
+class RuleSyllabifier(BoundaryModel):
     '''Give each syllable the longest onset in the profile's split table.
 
     The split table ('onsets') is the language's syllabification rule: for
@@ -145,7 +145,7 @@ class MaximalOnsetSyllabifier(RuleSyllabifier):
         return start
 
 
-class CountSyllabifier(_Syllabifier):
+class CountSyllabifier(BoundaryModel):
     '''Score boundaries with smoothed onset and coda counts.
 
     Only boundaries whose onset occurs in the count table are considered;
@@ -173,18 +173,22 @@ class CountSyllabifier(_Syllabifier):
         labels                  canonical phone labels
         boundary                candidate syllable start
         '''
-        return self._log_prob(self.codas, self._coda_total,
-            self._coda(labels, boundary)) + self._log_prob(self.onsets,
-            self._onset_total, self._onset(labels, boundary))
+        return self._score(labels, boundary, self._onset(labels, boundary))
 
     def _syllable_start(self, labels, left, right):
         last = right + 1
         if right > left + 1 and not self.onsetless_after_coda:
             last = right
         candidates = range(left + 1, last)
-        seen = [b for b in candidates
-            if self.onsets.get(self._onset(labels, b), 0) > 0]
-        return max(seen or candidates, key=lambda b: self.score(labels, b))
+        onsets = {b: self._onset(labels, b) for b in candidates}
+        seen = [b for b in candidates if self.onsets.get(onsets[b], 0) > 0]
+        return max(seen or candidates,
+            key=lambda b: self._score(labels, b, onsets[b]))
+
+    def _score(self, labels, boundary, onset):
+        return self._log_prob(self.codas, self._coda_total,
+            self._coda(labels, boundary)) + self._log_prob(self.onsets,
+            self._onset_total, onset)
 
     def _onset(self, labels, boundary):
         end = boundary
@@ -204,7 +208,7 @@ class CountSyllabifier(_Syllabifier):
             (total + 0.5 * (len(table) + 1)))
 
 
-class ClassifierSyllabifier(_Syllabifier):
+class ClassifierSyllabifier(BoundaryModel):
     '''Linear boundary classifier with constrained decoding.
     language                explicit language code
     model                   artifact dict; omit to load packaged weights

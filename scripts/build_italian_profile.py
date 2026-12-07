@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from syllabifier.languages import LanguageProfile  # noqa: E402
-from syllabifier.learned import RuleSyllabifier  # noqa: E402
+from syllabifier.models import RuleSyllabifier  # noqa: E402
 from syllabifier.training.phonitalia import load_examples  # noqa: E402
 
 PROFILE = ROOT / 'syllabifier' / 'data' / 'it.json'

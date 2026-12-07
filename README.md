@@ -118,7 +118,8 @@ another language or method.
 ### Ambisyllabic consonants (experimental, needs review)
 
 Some consonants belong to two syllables. `boundaries()` returns typed
-boundaries (`Boundary`, kind `normal` or `ambisyllabic`); a profile's
+boundaries (`Boundary`; `.ambisyllabic` and `.shared_index` mark a shared
+consonant); a profile's
 `ambisyllabic` block says when a consonant is shared, after any method has
 placed the boundary:
 

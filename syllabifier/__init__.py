@@ -2,7 +2,7 @@
 
 from .languages import (DEFAULT_METHODS, LANGUAGES, ConfigurationError,
     LanguageProfile, default_method, get_language_profile)
-from .learned import (ClassifierSyllabifier, CountSyllabifier,
+from .models import (ClassifierSyllabifier, CountSyllabifier,
     MaximalOnsetSyllabifier, RuleSyllabifier)
 from .pallier import PallierSyllabifier
 from .boundaries import Boundary

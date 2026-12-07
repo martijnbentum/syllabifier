@@ -16,31 +16,27 @@ boundary indices and syllable groups it belongs to one of them, set by the
 profile's 'placement': 'first' (default; Italian patː.o, as MAUS),
 'second', or 'keep' (leave the method's boundary where it is and only
 mark it; Dutch, so rules output equals dutch_syllabifier: bɑ.kər,
-lɪŋ.ə). The Boundary (kind 'ambisyllabic') and Syllable.shared record
+lɪŋ.ə). Boundary.shared_index and Syllable.shared record
 that it belongs to both. Caller phones are never rewritten or duplicated.
 '''
 
 from .colors import B, R, RE
 
-NORMAL = 'normal'
-AMBISYLLABIC = 'ambisyllabic'
-
 
 class Boundary:
     '''A syllable start, optionally with a consonant shared across it.
     index                   start of the next syllable (phone index)
-    kind                    'normal' or 'ambisyllabic'
-    shared_index            index of the shared phone, or None
+    shared_index            index of the shared (ambisyllabic) phone, or
+                            None for a normal boundary
     '''
 
-    def __init__(self, index, kind=NORMAL, shared_index=None):
+    def __init__(self, index, shared_index=None):
         self.index = index
-        self.kind = kind
         self.shared_index = shared_index
 
     @property
     def ambisyllabic(self):
-        return self.kind == AMBISYLLABIC
+        return self.shared_index is not None
 
     def __repr__(self):
         m = f'{R}Boundary{RE} {B}index {RE}{self.index}'
@@ -51,15 +47,16 @@ class Boundary:
     def __eq__(self, other):
         if not isinstance(other, Boundary):
             return NotImplemented
-        return (self.index, self.kind, self.shared_index) == (
-            other.index, other.kind, other.shared_index)
+        return (self.index, self.shared_index) == (
+            other.index, other.shared_index)
 
     __hash__ = None
 
 
-def typed_boundaries(labels, starts, profile):
+def typed_boundaries(raw, labels, starts, profile):
     '''Return Boundary objects for syllable starts decided by a method.
-    labels                  caller labels (length marks kept)
+    raw                     caller labels (length marks kept)
+    labels                  canonical labels of the same phones
     starts                  syllable start indices from a method
     profile                 LanguageProfile
 
@@ -70,40 +67,40 @@ def typed_boundaries(labels, starts, profile):
     placement = profile.ambisyllabic.get('placement', 'first')
     boundaries = []
     for start in starts:
-        if _is_shared(labels, start, profile):
+        if _is_shared(raw, labels, start, profile):
             shared = start
-        elif _is_shared(labels, start - 1, profile):
+        elif _is_shared(raw, labels, start - 1, profile):
             shared = start - 1
         else:
             boundaries.append(Boundary(start))
             continue
         index = {'first': shared + 1, 'second': shared,
             'keep': start}[placement]
-        boundaries.append(Boundary(index, AMBISYLLABIC, shared))
+        boundaries.append(Boundary(index, shared))
     return boundaries
 
 
-def _is_shared(labels, position, profile):
+def _is_shared(raw, labels, position, profile):
     '''Return whether the consonant at position belongs to both syllables.
-    labels                  caller labels (length marks kept)
+    raw                     caller labels (length marks kept)
+    labels                  canonical labels of the same phones
     position                phone index next to a boundary
     profile                 LanguageProfile with an 'ambisyllabic' block
     '''
     if not 0 < position < len(labels) - 1:
         return False
     label = labels[position]
-    if profile.is_nucleus(label):
+    if label in profile.nuclei:
         return False
     if profile.ambisyllabic.get('long_consonants') and (
-            profile.is_long_consonant(label)):
+            profile.is_long_consonant(raw[position])):
         return True
     vowels = profile.ambisyllabic.get('after_vowels')
     if not vowels:
         return False
-    before = profile.canonical_label(labels[position - 1])
-    after = profile.canonical_label(labels[position + 1])
+    before, after = labels[position - 1], labels[position + 1]
     if before not in vowels:
         return False
-    return profile.is_nucleus(after) or (
+    return after in profile.nuclei or (
         before in profile.minimal_rhyme_vowels
-        and (profile.canonical_label(label), after) in profile.shared_onsets)
+        and (label, after) in profile.shared_onsets)

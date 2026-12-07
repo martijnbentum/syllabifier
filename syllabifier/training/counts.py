@@ -1,4 +1,4 @@
-'''Train onset/coda frequencies and the corresponding rule baseline.'''
+'''Count onsets and codas of training syllables for the counts model.'''
 
 from collections import Counter
 

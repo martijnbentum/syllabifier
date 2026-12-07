@@ -67,8 +67,8 @@ def _atoms(chars):
 def test_french_word_initial_clusters_are_legal_but_never_split():
     french = get_language_profile('fr')
     assert french.is_legal_onset(['s', 't'])
-    assert not french.is_split_onset(['s', 't'])
-    assert french.is_split_onset(['p', 'l', 'w'])
+    assert ('s', 't') not in french.onsets
+    assert ('p', 'l', 'w') in french.onsets
 
 
 def counts(onsetless):

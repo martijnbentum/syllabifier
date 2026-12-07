@@ -50,13 +50,11 @@ def load_examples(path=None, subset='all'):
             if ' ' in row['word']:
                 reasons['multiword entry'] += 1
                 continue
-            syllables, reason = _syllables(row, types)
+            syllables, reason, symbol = _syllables(row, types)
             if syllables is None:
-                key = reason.split(' ')[0] if reason.startswith(
-                    'unknown') else reason
-                reasons[key] += 1
-                if reason.startswith('unknown'):
-                    unknown[reason[15:]] += 1
+                reasons[reason] += 1
+                if symbol is not None:
+                    unknown[repr(symbol)] += 1
                 continue
             phones, labels = flatten_syllables(syllables)
             votes[phones][labels] += 1
@@ -114,7 +112,7 @@ def tokenize(text, labels):
     labels                  known phone labels
 
     Combining tilde joins its base; a tie-bar affricate becomes two phones.
-    Returns (syllables, None) or (None, reason).
+    Returns (syllables, None) or (None, the first unknown symbol).
     '''
     syllables = []
     for part in text.split('.'):
@@ -127,21 +125,22 @@ def tokenize(text, labels):
                 char += chars.pop(0)
             char = ALIASES.get(char, char)
             if char not in labels:
-                return None, f'unknown symbol {char!r}'
+                return None, char
             phones.append(char)
         syllables.append(phones)
     return syllables, None
 
 
 def _syllables(row, types):
-    '''Return (syllables, None) or (None, reason) for one row.'''
+    '''Return (syllables, None, None), or (None, reason, unknown symbol or
+    None) for an unusable row.'''
     text, reason = clean(row['ipa'])
     if text is None:
-        return None, reason
-    syllables, reason = tokenize(text, types)
+        return None, reason, None
+    syllables, symbol = tokenize(text, types)
     if syllables is None:
-        return None, reason
+        return None, 'unknown', symbol
     for syllable in syllables:
         if sum(types[p] in NUCLEUS_TYPES for p in syllable) != 1:
-            return None, 'syllable without exactly one vowel'
-    return syllables, None
+            return None, 'syllable without exactly one vowel', None
+    return syllables, None, None

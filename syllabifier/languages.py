@@ -24,9 +24,7 @@ def get_language_profile(language):
     '''Load a language profile. Variety metadata is descriptive only.
     language                explicit language code: en, de, fr, it, es, or nl
     '''
-    if language not in LANGUAGES:
-        raise ConfigurationError(
-            f'unsupported language {language!r}; choose from {LANGUAGES}')
+    _require_supported(language)
     path = resources.files('syllabifier').joinpath(
         'data', f'{language}.json')
     with path.open(encoding='utf-8') as handle:
@@ -43,10 +41,14 @@ def default_method(language):
     The default is the best-performing shipped method; see the README
     section "Default method per language" for scores and documents.
     '''
+    _require_supported(language)
+    return DEFAULT_METHODS[language]
+
+
+def _require_supported(language):
     if language not in LANGUAGES:
         raise ConfigurationError(
             f'unsupported language {language!r}; choose from {LANGUAGES}')
-    return DEFAULT_METHODS[language]
 
 
 class ConfigurationError(ValueError):
@@ -187,17 +189,3 @@ class LanguageProfile:
         '''
         return not labels or tuple(self.canonical_labels(labels)) in (
             self.legal_onsets)
-
-    def is_split_onset(self, labels):
-        '''Check whether maximal onset may create this onset.
-        labels                  list of IPA labels
-        '''
-        return not labels or tuple(self.canonical_labels(labels)) in (
-            self.onsets)
-
-    def is_legal_coda(self, labels):
-        '''Check the advisory coda table; the empty coda is legal.
-        labels                  list of IPA labels
-        '''
-        return not labels or tuple(self.canonical_labels(labels)) in (
-            self.codas)

@@ -1,12 +1,16 @@
-'''Train models from CELEX (en, de) or Lexique (fr) into an explicit folder.'''
+'''Train profiles and models for one language into an explicit folder.
+
+Sources: CELEX (en, de, nl), Lexique or Wiktionary (fr), PhonItalia (it),
+ESPADA (es; local use only).
+'''
 
 import argparse
 import json
 from importlib.metadata import version
 from pathlib import Path
 
-from ..languages import LanguageProfile
-from ..learned import (ClassifierSyllabifier, CountSyllabifier,
+from ..languages import LANGUAGES, LanguageProfile
+from ..models import (ClassifierSyllabifier, CountSyllabifier,
     MaximalOnsetSyllabifier, RuleSyllabifier)
 from .classifier import train_classifier
 from .counts import count_onsets_codas
@@ -28,7 +32,7 @@ SOURCE_ALIASES = {'en': {'r': 'ɹ'}, 'de': {}, 'fr': {'r': 'ʁ', 'ɑ': 'a'},
 def train(language, output, celex_data=None, lexique_data=None,
         source=None):
     '''Audit, split, train, and evaluate one source language.
-    language                en, de, or fr
+    language                en, de, fr, it, es, or nl
     output                  explicit output folder for JSON artifacts
     celex_data              optional licensed CELEX root
     lexique_data            optional Lexique383.tsv path
@@ -109,9 +113,7 @@ def train(language, output, celex_data=None, lexique_data=None,
 def main():
     '''Parse the reproducible command-line training configuration.'''
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--language',
-        choices=('en', 'de', 'fr', 'it', 'es', 'nl'),
-        required=True)
+    parser.add_argument('--language', choices=LANGUAGES, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--celex-data', type=Path)
     parser.add_argument('--lexique-data', type=Path)

@@ -21,7 +21,7 @@ deletion is not ported: phones are taken as given.
 '''
 
 from .languages import ConfigurationError
-from .learned import _Syllabifier
+from .models import BoundaryModel
 
 GLIDES = frozenset({'j', 'w', 'ɥ'})
 LIQUIDS = frozenset({'l', 'ʁ'})
@@ -29,7 +29,7 @@ C1 = frozenset({'p', 'k', 'b', 'ɡ', 'f', 's', 'ʃ', 'v', 'z', 'ʒ'})
 DENTAL_R = frozenset({('t', 'ʁ'), ('d', 'ʁ')})
 
 
-class PallierSyllabifier(_Syllabifier):
+class PallierSyllabifier(BoundaryModel):
     '''French rule syllabifier reproducing Lexique's syll convention.
     language                must be fr
     profile                 LanguageProfile; omit to load the packaged one

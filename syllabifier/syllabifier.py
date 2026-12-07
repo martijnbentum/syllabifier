@@ -4,7 +4,7 @@ from functools import lru_cache
 
 from .colors import B, GR, R, RE
 from .languages import ConfigurationError, default_method, get_language_profile
-from .learned import (ClassifierSyllabifier, CountSyllabifier,
+from .models import (ClassifierSyllabifier, CountSyllabifier,
     MaximalOnsetSyllabifier, RuleSyllabifier)
 from .pallier import PallierSyllabifier
 from .phones import phone_labels, phone_list

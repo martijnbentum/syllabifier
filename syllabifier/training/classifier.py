@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from ..learned import boundary_features
+from ..models import boundary_features
 
 
 def train_classifier(examples, profile, min_count=3, c=1.0):
