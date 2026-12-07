@@ -2,52 +2,7 @@
 
 from collections import Counter
 
-
-def candidate_positions(phones, labels, profile):
-    '''Yield canonical phones, candidate start index, and binary target.
-    phones                  tokenized IPA phones
-    labels                  boundary-after-phone labels
-    profile                 language profile used at inference
-    '''
-    canonical = profile.canonical_labels(phones)
-    nuclei = profile.nucleus_indices(canonical)
-    for left, right in zip(nuclei, nuclei[1:]):
-        for boundary in range(left + 1, right + 1):
-            yield canonical, boundary, labels[boundary - 1]
-
-
-def _feature_counts(examples, profile):
-    '''Count features at decoder-compatible boundary candidates.'''
-    from ..learned import boundary_features
-
-    counts = Counter()
-    for phones, labels, _ in examples:
-        for canonical, boundary, _ in candidate_positions(
-                phones, labels, profile):
-            counts.update(boundary_features(canonical, boundary, profile))
-    return counts
-
-
-def _build_matrix(examples, vocabulary, profile):
-    '''Build a binary sparse feature matrix and target vector.'''
-    import numpy as np
-    from scipy.sparse import csr_matrix
-
-    from ..learned import boundary_features
-
-    indices, indptr, targets = [], [0], []
-    for phones, labels, _ in examples:
-        for canonical, boundary, target in candidate_positions(
-                phones, labels, profile):
-            features = boundary_features(canonical, boundary, profile)
-            row = {vocabulary[f] for f in features if f in vocabulary}
-            indices.extend(sorted(row))
-            indptr.append(len(indices))
-            targets.append(target)
-    values = np.ones(len(indices), dtype=np.float64)
-    shape = (len(targets), len(vocabulary))
-    matrix = csr_matrix((values, indices, indptr), shape=shape)
-    return matrix, np.array(targets)
+from ..learned import boundary_features
 
 
 def train_classifier(examples, profile, min_count=3, c=1.0):
@@ -74,3 +29,46 @@ def train_classifier(examples, profile, min_count=3, c=1.0):
         for feature, index in vocabulary.items()
         if model.coef_[0][index] != 0}
     return {'intercept': float(model.intercept_[0]), 'weights': weights}
+
+
+def candidate_positions(phones, labels, profile):
+    '''Yield canonical phones, candidate start index, and binary target.
+    phones                  tokenized IPA phones
+    labels                  boundary-after-phone labels
+    profile                 language profile used at inference
+    '''
+    canonical = profile.canonical_labels(phones)
+    nuclei = profile.nucleus_indices(canonical)
+    for left, right in zip(nuclei, nuclei[1:]):
+        for boundary in range(left + 1, right + 1):
+            yield canonical, boundary, labels[boundary - 1]
+
+
+def _feature_counts(examples, profile):
+    '''Count features at decoder-compatible boundary candidates.'''
+    counts = Counter()
+    for phones, labels, _ in examples:
+        for canonical, boundary, _ in candidate_positions(
+                phones, labels, profile):
+            counts.update(boundary_features(canonical, boundary, profile))
+    return counts
+
+
+def _build_matrix(examples, vocabulary, profile):
+    '''Build a binary sparse feature matrix and target vector.'''
+    import numpy as np
+    from scipy.sparse import csr_matrix
+
+    indices, indptr, targets = [], [0], []
+    for phones, labels, _ in examples:
+        for canonical, boundary, target in candidate_positions(
+                phones, labels, profile):
+            features = boundary_features(canonical, boundary, profile)
+            row = {vocabulary[f] for f in features if f in vocabulary}
+            indices.extend(sorted(row))
+            indptr.append(len(indices))
+            targets.append(target)
+    values = np.ones(len(indices), dtype=np.float64)
+    shape = (len(targets), len(vocabulary))
+    matrix = csr_matrix((values, indices, indptr), shape=shape)
+    return matrix, np.array(targets)

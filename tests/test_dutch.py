@@ -53,7 +53,7 @@ def test_rules_follow_booij(phones, rules, maximal):
 def test_kept_onset_after_short_vowel_shares_its_first_consonant():
     marked = boundaries(['m', 'ɑ', 't', 'r', 'ɑ', 's'], language='nl',
         method='rules')
-    assert marked[0].ambisyllabic and marked[0].shared == 2
+    assert marked[0].ambisyllabic and marked[0].shared_index == 2
     split = boundaries(['ɑ', 's', 't', 'ə', 'r'], language='nl',
         method='rules')
     assert not split[0].ambisyllabic
@@ -98,7 +98,7 @@ def test_consonant_after_short_vowel_is_marked_shared_in_place():
     marked = boundaries(['b', 'ɑ', 'k', 'ə', 'r'], language='nl',
         method='rules')
     assert marked[0].ambisyllabic and marked[0].index == 2
-    assert marked[0].shared == 2
+    assert marked[0].shared_index == 2
     first, second = syllabify(['b', 'ɑ', 'k', 'ə', 'r'], language='nl',
         method='rules')
     assert second.phones == ['k', 'ə', 'r'] and second.shared == 'k'

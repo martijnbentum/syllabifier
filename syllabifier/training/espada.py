@@ -12,25 +12,12 @@ import hashlib
 from collections import Counter
 from pathlib import Path
 
-from .lexique import _components
+from .dataset import flatten_syllables, lemma_group_keys
 
 DEFAULT_PATH = (Path(__file__).resolve().parents[2] / 'data' / 'espada'
     / 'SpanishAnnotatedDictionary.csv')
 VOWELS = frozenset('aeiou')
 TO_IPA = {'g': 'ɡ'}
-
-
-def _tokens(syllable):
-    '''Split one ESPADA syllable into phones (tʃ is one affricate).'''
-    phones, i = [], 0
-    while i < len(syllable):
-        if syllable[i:i + 2] == 'tʃ':
-            phones.append('t͡ʃ')
-            i += 2
-            continue
-        phones.append(TO_IPA.get(syllable[i], syllable[i]))
-        i += 1
-    return phones
 
 
 def load_examples(path=None):
@@ -43,21 +30,18 @@ def load_examples(path=None):
     with path.open(encoding='utf-8', newline='') as handle:
         for row in csv.DictReader(handle):
             stats['source_rows'] += 1
-            syllables = [_tokens(s) for s in row['IPA'].split()]
-            if any(c in s for s in row['IPA'] for c in '‎\xad'):
+            if any(c in row['IPA'] for c in '‎\xad'):
                 stats['stray_characters'] += 1
                 continue
+            syllables = [_tokens(s) for s in row['IPA'].split()]
             if any(sum(p in VOWELS for p in s) != 1 for s in syllables):
                 stats['invalid_nucleus_rows'] += 1
                 continue
-            phones, labels = [], []
-            for syllable in syllables:
-                phones += syllable
-                labels += [0] * (len(syllable) - 1) + [1]
+            phones, labels = flatten_syllables(syllables)
             key = ' '.join(phones)
-            kept.setdefault(key, (tuple(phones), tuple(labels[:-1])))
+            kept.setdefault(key, (phones, labels))
             pairs.append((key, row['Entry']))
-    keys = _components(pairs)
+    keys = lemma_group_keys(pairs)
     examples = [(phones, labels, keys[key])
         for key, (phones, labels) in sorted(kept.items())]
     used = sorted({p for phones, _, _ in examples for p in phones})
@@ -74,3 +58,16 @@ def load_examples(path=None):
         'normalization': 'tʃ -> t͡ʃ, g -> ɡ', 'deduplication':
             'one example per distinct pronunciation'})
     return examples, inventory, audit
+
+
+def _tokens(syllable):
+    '''Split one ESPADA syllable into phones (tʃ is one affricate).'''
+    phones, i = [], 0
+    while i < len(syllable):
+        if syllable[i:i + 2] == 'tʃ':
+            phones.append('t͡ʃ')
+            i += 2
+            continue
+        phones.append(TO_IPA.get(syllable[i], syllable[i]))
+        i += 1
+    return phones

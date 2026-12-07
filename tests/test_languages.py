@@ -140,7 +140,7 @@ def test_after_vowels_marks_a_single_consonant_as_shared():
     data['ambisyllabic'] = {'after_vowels': ['a']}
     model = RuleSyllabifier('it', LanguageProfile(data))
     marked = model.boundaries(['b', 'a', 'k', 'e', 'r'])
-    assert marked[0].ambisyllabic and marked[0].shared == 2
+    assert marked[0].ambisyllabic and marked[0].shared_index == 2
     assert not model.boundaries(['b', 'e', 'k', 'e', 'r'])[0].ambisyllabic
 
 

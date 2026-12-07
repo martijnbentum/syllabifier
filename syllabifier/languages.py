@@ -4,9 +4,8 @@ import json
 import unicodedata
 from functools import lru_cache
 from importlib import resources
-from types import MappingProxyType
 
-from .utils import B, R, RE
+from .colors import B, R, RE
 
 
 LANGUAGES = ('en', 'de', 'fr', 'it', 'es', 'nl')
@@ -18,6 +17,36 @@ LANGUAGES = ('en', 'de', 'fr', 'it', 'es', 'nl')
 # docs/romance_profiles.md (it, es: the only method available).
 DEFAULT_METHODS = {'en': 'classifier', 'de': 'classifier', 'fr': 'rules',
     'it': 'rules', 'es': 'rules', 'nl': 'rules'}
+
+
+@lru_cache(maxsize=None)
+def get_language_profile(language):
+    '''Load a language profile. Variety metadata is descriptive only.
+    language                explicit language code: en, de, fr, it, es, or nl
+    '''
+    if language not in LANGUAGES:
+        raise ConfigurationError(
+            f'unsupported language {language!r}; choose from {LANGUAGES}')
+    path = resources.files('syllabifier').joinpath(
+        'data', f'{language}.json')
+    with path.open(encoding='utf-8') as handle:
+        data = json.load(handle)
+    if data['language'] != language:
+        raise ConfigurationError('profile language does not match filename')
+    return LanguageProfile(data)
+
+
+def default_method(language):
+    '''Return the method used when none is given, for one language.
+    language                explicit language code: en, de, fr, it, es, or nl
+
+    The default is the best-performing shipped method; see the README
+    section "Default method per language" for scores and documents.
+    '''
+    if language not in LANGUAGES:
+        raise ConfigurationError(
+            f'unsupported language {language!r}; choose from {LANGUAGES}')
+    return DEFAULT_METHODS[language]
 
 
 class ConfigurationError(ValueError):
@@ -45,21 +74,20 @@ class LanguageProfile:
         self.nuclei = frozenset(data['nuclei'])
         self.consonants = frozenset(data['consonants'])
         self.known = self.nuclei | self.consonants
-        self.aliases = MappingProxyType(dict(data.get('aliases', {})))
+        self.aliases = dict(data.get('aliases', {}))
         self.onsets = frozenset(tuple(c) for c in data['onsets'])
         self.legal_onsets = self.onsets | frozenset(
             tuple(c) for c in data.get('legal_onsets', []))
         self.codas = frozenset(tuple(c) for c in data['codas'])
         self.max_coda = data.get('max_coda')
-        self.sonority = MappingProxyType({k: tuple(v) for k, v in
-            data.get('sonority', {}).items()})
-        self.ambisyllabic = MappingProxyType(dict(data.get('ambisyllabic',
-            {})))
+        self.sonority = {k: tuple(v) for k, v in
+            data.get('sonority', {}).items()}
+        self.ambisyllabic = dict(data.get('ambisyllabic', {}))
         rhyme = data.get('minimal_rhyme', {})
         self.minimal_rhyme_vowels = frozenset(rhyme.get('vowels', []))
         self.shared_onsets = frozenset(
             tuple(c) for c in rhyme.get('shared_onsets', []))
-        self.metadata = MappingProxyType(dict(data.get('metadata', {})))
+        self.metadata = dict(data.get('metadata', {}))
         self._validate()
 
     def _validate(self):
@@ -100,12 +128,14 @@ class LanguageProfile:
     def canonical_label(self, label):
         '''Normalize Unicode and map a language-specific input alias.
         label                   IPA phone label
+
+        Canonical labels map to themselves, so canonicalizing twice is
+        harmless; internal code skips it for labels already canonical.
         '''
         label = unicodedata.normalize('NFC', label)
         label = self.aliases.get(label, label)
-        if self._long_base(label) is not None:
-            return self._long_base(label)
-        return label
+        base = self._long_base(label)
+        return label if base is None else base
 
     def _long_base(self, label):
         '''Short counterpart of a length-marked consonant, if enabled.'''
@@ -129,7 +159,7 @@ class LanguageProfile:
         '''
         return [self.canonical_label(label) for label in labels]
 
-    def check_known(self, labels):
+    def require_known(self, labels):
         '''Raise ValueError for phones outside this language inventory.
         labels                  list of IPA labels
         '''
@@ -171,34 +201,3 @@ class LanguageProfile:
         '''
         return not labels or tuple(self.canonical_labels(labels)) in (
             self.codas)
-
-
-@lru_cache(maxsize=None)
-def default_method(language):
-    '''Return the method used when none is given, for one language.
-    language                explicit language code: en, de, fr, it, es, or nl
-
-    The default is the best-performing shipped method; see the README
-    section "Default method per language" for scores and documents.
-    '''
-    if language not in LANGUAGES:
-        raise ConfigurationError(
-            f'unsupported language {language!r}; choose from {LANGUAGES}')
-    return DEFAULT_METHODS[language]
-
-
-@lru_cache(maxsize=None)
-def get_language_profile(language):
-    '''Load a language profile. Variety metadata is descriptive only.
-    language                explicit language code: en, de, fr, it, es, or nl
-    '''
-    if language not in LANGUAGES:
-        raise ConfigurationError(
-            f'unsupported language {language!r}; choose from {LANGUAGES}')
-    path = resources.files('syllabifier').joinpath(
-        'data', f'{language}.json')
-    with path.open(encoding='utf-8') as handle:
-        data = json.load(handle)
-    if data['language'] != language:
-        raise ConfigurationError('profile language does not match filename')
-    return LanguageProfile(data)

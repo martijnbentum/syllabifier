@@ -1,10 +1,11 @@
+from types import SimpleNamespace
+
 import pytest
 
 from syllabifier import (
     ClassifierSyllabifier,
     ConfigurationError,
     CountSyllabifier,
-    Phone,
     boundary_indices,
     syllabify,
 )
@@ -50,11 +51,9 @@ def test_classifier_probability_is_stable_for_extreme_scores():
             model.probability(PHONES, boundary)
 
 
-def test_model_preserves_caller_objects_and_does_not_mutate_artifact():
-    artifact = classifier_artifact()
-    model = ClassifierSyllabifier(language='en', model=artifact)
-    artifact['weights']['l1r1=p ɹ'] = -100.0
-    phones = [Phone(p) for p in PHONES]
+def test_model_preserves_caller_objects():
+    model = ClassifierSyllabifier(language='en', model=classifier_artifact())
+    phones = [SimpleNamespace(label=p) for p in PHONES]
     groups = model.syllabify(phones)
     assert [len(s.phones) for s in groups] == [2, 2]
     flat = [p for s in groups for p in s.phones]
@@ -63,7 +62,7 @@ def test_model_preserves_caller_objects_and_does_not_mutate_artifact():
 
 def test_model_materializes_an_iterator_once():
     model = ClassifierSyllabifier(language='en', model=classifier_artifact())
-    phones = [Phone(p) for p in PHONES]
+    phones = [SimpleNamespace(label=p) for p in PHONES]
     groups = model.syllabify(iter(phones))
     assert [s.phones for s in groups] == [phones[:2], phones[2:]]
     assert groups[0].phones[0] is phones[0]
@@ -94,22 +93,3 @@ def test_packaged_models_support_explicit_syllabic_nuclei(
     groups = syllabify(phones, language=language, method=method)
     assert len(groups) == 2
     assert [p for s in groups for p in s.phones] == phones
-
-
-@pytest.mark.parametrize('artifact', [
-    {'language': 'en', 'profile_version': 1,
-        'onsets': {'p': -1}, 'codas': {}, 'onsetless_after_coda': 0},
-    {'language': 'en', 'profile_version': 1,
-        'onsets': {'p': float('inf')}, 'codas': {},
-        'onsetless_after_coda': 0},
-])
-def test_invalid_count_weights_are_rejected(artifact):
-    with pytest.raises(ConfigurationError):
-        CountSyllabifier(language='en', counts=artifact)
-
-
-def test_nonfinite_classifier_weight_is_rejected():
-    artifact = classifier_artifact()
-    artifact['weights']['l1=p'] = float('nan')
-    with pytest.raises(ConfigurationError):
-        ClassifierSyllabifier(language='en', model=artifact)

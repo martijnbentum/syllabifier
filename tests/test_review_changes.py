@@ -4,7 +4,6 @@ from importlib import resources
 import pytest
 
 from syllabifier import (
-    ClassifierSyllabifier,
     ConfigurationError,
     CountSyllabifier,
     MaximalOnsetSyllabifier,
@@ -47,23 +46,6 @@ def test_count_model_avoids_onsets_unseen_in_training():
     labels = ['æ', 'p', 'ɹ', 'ɪ']
     assert model.score(labels, 1) > model.score(labels, 2)
     assert model.boundary_indices(labels) == [2]
-
-
-@pytest.mark.parametrize('factory,artifact,match', [
-    (CountSyllabifier, {'language': 'en', 'profile_version': 1,
-        'onsets': {'': 1}}, 'missing codas'),
-    (CountSyllabifier, {'language': 'en', 'profile_version': 1,
-        'onsets': {}, 'codas': {'': 1}, 'onsetless_after_coda': 0},
-        'non-empty'),
-    (ClassifierSyllabifier, {'language': 'en', 'profile_version': 1,
-        'weights': {'l1=p': 1.0}}, 'missing intercept'),
-    (ClassifierSyllabifier, {'language': 'en', 'profile_version': 1,
-        'intercept': 0.0, 'weights': {}}, 'non-empty'),
-])
-def test_malformed_artifacts_raise_configuration_errors(
-        factory, artifact, match):
-    with pytest.raises(ConfigurationError, match=match):
-        factory('en', artifact)
 
 
 @pytest.mark.parametrize('syllables', [

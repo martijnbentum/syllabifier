@@ -5,13 +5,12 @@ import pytest
 from syllabifier import (
     ConfigurationError,
     Legality,
-    Phone,
     Syllable,
     boundary_indices,
     check_syllabification,
     is_legal_syllable,
-    phone_to_label,
-    phones_to_label,
+    phone_label,
+    phone_labels,
     resyllabify_phones,
     syllabify,
 )
@@ -27,7 +26,7 @@ def test_plain_strings_are_not_phone_sequences(phones):
     with pytest.raises(TypeError, match='sequence'):
         syllabify(phones, language='es')
     with pytest.raises(TypeError, match='sequence'):
-        phones_to_label(phones)
+        phone_labels(phones)
 
 
 def test_duck_phones_preserve_identity_and_labels():
@@ -39,24 +38,22 @@ def test_duck_phones_preserve_identity_and_labels():
     flattened = [p for group in groups for p in group]
     assert all(a is b for a, b in zip(flattened, original))
     assert phones == original
-    assert phones_to_label(phones) == ['t', 'a', 'b', 'r', 'o']
+    assert phone_labels(phones) == ['t', 'a', 'b', 'r', 'o']
 
 
 def test_phone_and_syllable_containers():
-    phone = Phone('tʃ')
-    assert phone_to_label(phone) == 'tʃ'
-    assert phone == 'tʃ'
-    assert hash(phone) == hash('tʃ')
+    phone = SimpleNamespace(label='tʃ')
+    assert phone_label(phone) == 'tʃ'
     assert Syllable([phone]).label == 'tʃ'
     assert Syllable([phone]) == SimpleNamespace(phones=['tʃ'])
     with pytest.raises(TypeError):
         hash(Syllable([phone]))
     with pytest.raises(TypeError):
-        phone_to_label(SimpleNamespace(label=4))
+        phone_label(SimpleNamespace(label=4))
 
 
 def test_container_materializes_an_iterator_once():
-    phones = [Phone('k'), Phone('a')]
+    phones = [SimpleNamespace(label='k'), SimpleNamespace(label='a')]
     syllable = Syllable(iter(phones))
     assert syllable.phones == phones
     assert syllable.phones[0] is phones[0]
@@ -70,26 +67,28 @@ def test_syllabification_requires_a_nucleus(phones):
 
 def test_illegal_syllable_and_advisory_coda_are_distinct():
     illegal = Legality.judge(['l', 'p', 'a'], language='es')
-    assert illegal.illegal_onset
+    assert illegal.finding == 'illegal_onset'
     assert not illegal.ok
     assert illegal.offending_phones == ['l', 'p']
     assert 'illegal onset' in illegal.reason
     advisory = Legality.judge(['a'] + ['p'] * 8, language='es')
-    assert advisory.unlisted_coda
+    assert advisory.finding == 'unlisted_coda'
     assert advisory.ok
     assert bool(advisory)
     assert is_legal_syllable(['a'] + ['p'] * 8, language='es')
 
 
 def test_missing_and_multiple_nuclei_are_findings():
-    assert Legality.judge(['s'], language='es').no_nucleus
-    assert Legality.judge(['a', 'i'], language='es').multiple_nuclei
+    assert Legality.judge(['s'], language='es').finding == 'no_nucleus'
+    assert (Legality.judge(['a', 'i'], language='es').finding
+        == 'multiple_nuclei')
     assert not is_legal_syllable(['a', 'i'], language='es')
 
 
 def test_result_preserves_inputs_and_explains_boundary_difference():
-    first = SimpleNamespace(phones=[Phone('k'), Phone('a'), Phone('s')])
-    second = SimpleNamespace(phones=[Phone('a')])
+    first = SimpleNamespace(phones=[SimpleNamespace(label=p)
+        for p in ['k', 'a', 's']])
+    second = SimpleNamespace(phones=[SimpleNamespace(label='a')])
     result = check_syllabification([first, second], language='es')
     assert not result.ok
     assert not result.uncheckable
@@ -114,7 +113,7 @@ def test_nucleus_free_check_is_incorrect_not_uncheckable():
     result = check_syllabification([['s']], language='es')
     assert not result.ok
     assert not result.uncheckable
-    assert result.current[0].legality.no_nucleus
+    assert result.current[0].legality.finding == 'no_nucleus'
     assert result.suggested is None
 
 
@@ -147,7 +146,8 @@ def test_default_method_is_the_best_shipped_method_per_language():
 
 
 def test_results_name_the_resolved_default_method():
-    first = SimpleNamespace(phones=[Phone('k'), Phone('æ'), Phone('t')])
+    first = SimpleNamespace(phones=[SimpleNamespace(label=p)
+        for p in ['k', 'æ', 't']])
     assert check_syllabification([first], language='en').method == (
         'classifier')
     assert check_syllabification([first], language='en',

@@ -12,7 +12,8 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .lexique import NUCLEUS_TYPES, _components
+from .dataset import flatten_syllables, lemma_group_keys
+from .lexique import NUCLEUS_TYPES
 
 DEFAULT_PATH = (Path(__file__).resolve().parents[2] / 'data' / 'wiktionary'
     / 'fr_wiktionary.tsv')
@@ -22,11 +23,70 @@ TIE = '͡'
 COMBINING = ('̃',)
 
 
-def _inventory():
-    '''Return {French label: type} from phone_mapper.'''
-    from phone_mapper import inventory
+def load_examples(path=None, subset='all'):
+    '''Load Wiktionary examples, inventory, and an aggregate audit.
+    path                    fr_wiktionary.tsv; default data/wiktionary/
+    subset                  'all', 'lemmas' (entries that are their own
+                            lemma) or 'inflected'
 
-    return inventory.ipa_inventory['fra']
+    One example per distinct pronunciation; when editors syllabify the same
+    phones differently the most frequent syllabification is kept and the
+    conflict is counted. Grouping joins lemmas sharing a pronunciation.
+    '''
+    from phone_mapper.inventory import ipa_inventory
+
+    path = Path(path or DEFAULT_PATH)
+    types = ipa_inventory['fra']
+    stats, reasons, unknown = Counter(), Counter(), Counter()
+    votes, pairs = defaultdict(Counter), []
+    with path.open(encoding='utf-8', newline='') as handle:
+        for row in csv.DictReader(handle, delimiter='\t',
+                quoting=csv.QUOTE_NONE):
+            stats['source_rows'] += 1
+            inflected = row['word'] != row['lemma']
+            if subset == 'lemmas' and inflected or (
+                    subset == 'inflected' and not inflected):
+                continue
+            if ' ' in row['word']:
+                reasons['multiword entry'] += 1
+                continue
+            syllables, reason = _syllables(row, types)
+            if syllables is None:
+                key = reason.split(' ')[0] if reason.startswith(
+                    'unknown') else reason
+                reasons[key] += 1
+                if reason.startswith('unknown'):
+                    unknown[reason[15:]] += 1
+                continue
+            phones, labels = flatten_syllables(syllables)
+            votes[phones][labels] += 1
+            pairs.append((' '.join(phones), row['lemma']))
+    keys = lemma_group_keys(pairs)
+    examples, conflicts = [], 0
+    for phones, counter in sorted(votes.items()):
+        conflicts += len(counter) > 1
+        labels = sorted(counter.items(), key=lambda x: (-x[1], x[0]))[0][0]
+        examples.append((phones, labels, keys[' '.join(phones)]))
+    used = sorted({p for phones, _, _ in examples for p in phones})
+    inventory = {
+        'nuclei': [p for p in used if types[p] in NUCLEUS_TYPES],
+        'consonants': [p for p in used if types[p] not in NUCLEUS_TYPES]}
+    audit = dict(stats)
+    audit.update({'subset': subset, 'excluded': dict(reasons.most_common()),
+        'unknown_symbols': dict(unknown.most_common(20)),
+        'accepted_rows': len(pairs), 'accepted_examples': len(examples),
+        'pronunciations_with_conflicting_syllabification': conflicts,
+        'groups': len(set(keys.values())),
+        'source': 'French Wiktionary (kaikki.org wiktextract)',
+        'source_file': path.name,
+        'source_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+        'grouping': 'connected components of lemma and pronunciation',
+        'normalization': 'phonemic \\...\\ only; stress and length removed; '
+            'g r ʀ ɑ -> ɡ ʁ ʁ a (as the French profile); tie-bar '
+            'affricates split; phone_mapper fra inventory',
+        'deduplication': 'one example per distinct pronunciation, '
+            'majority syllabification'})
+    return examples, inventory, audit
 
 
 def clean(ipa):
@@ -85,74 +145,3 @@ def _syllables(row, types):
         if sum(types[p] in NUCLEUS_TYPES for p in syllable) != 1:
             return None, 'syllable without exactly one vowel'
     return syllables, None
-
-
-def _labels(syllables):
-    phones, labels = [], []
-    for syllable in syllables:
-        phones += syllable
-        labels += [0] * (len(syllable) - 1) + [1]
-    return tuple(phones), tuple(labels[:-1])
-
-
-def load_examples(path=None, subset='all'):
-    '''Load Wiktionary examples, inventory, and an aggregate audit.
-    path                    fr_wiktionary.tsv; default data/wiktionary/
-    subset                  'all', 'lemmas' (entries that are their own
-                            lemma) or 'inflected'
-
-    One example per distinct pronunciation; when editors syllabify the same
-    phones differently the most frequent syllabification is kept and the
-    conflict is counted. Grouping joins lemmas sharing a pronunciation.
-    '''
-    path = Path(path or DEFAULT_PATH)
-    types = _inventory()
-    stats, reasons, unknown = Counter(), Counter(), Counter()
-    votes, pairs = defaultdict(Counter), []
-    with path.open(encoding='utf-8', newline='') as handle:
-        for row in csv.DictReader(handle, delimiter='\t',
-                quoting=csv.QUOTE_NONE):
-            stats['source_rows'] += 1
-            inflected = row['word'] != row['lemma']
-            if subset == 'lemmas' and inflected or (
-                    subset == 'inflected' and not inflected):
-                continue
-            if ' ' in row['word']:
-                reasons['multiword entry'] += 1
-                continue
-            syllables, reason = _syllables(row, types)
-            if syllables is None:
-                key = reason.split(' ')[0] if reason.startswith(
-                    'unknown') else reason
-                reasons[key] += 1
-                if reason.startswith('unknown'):
-                    unknown[reason[15:]] += 1
-                continue
-            phones, labels = _labels(syllables)
-            votes[phones][labels] += 1
-            pairs.append((' '.join(phones), row['lemma']))
-    keys = _components(pairs)
-    examples, conflicts = [], 0
-    for phones, counter in sorted(votes.items()):
-        conflicts += len(counter) > 1
-        labels = sorted(counter.items(), key=lambda x: (-x[1], x[0]))[0][0]
-        examples.append((phones, labels, keys[' '.join(phones)]))
-    used = sorted({p for phones, _, _ in examples for p in phones})
-    inventory = {
-        'nuclei': [p for p in used if types[p] in NUCLEUS_TYPES],
-        'consonants': [p for p in used if types[p] not in NUCLEUS_TYPES]}
-    audit = dict(stats)
-    audit.update({'subset': subset, 'excluded': dict(reasons.most_common()),
-        'unknown_symbols': dict(unknown.most_common(20)),
-        'accepted_rows': len(pairs), 'accepted_examples': len(examples),
-        'pronunciations_with_conflicting_syllabification': conflicts,
-        'groups': len(set(keys.values())),
-        'source': 'French Wiktionary (kaikki.org wiktextract)',
-        'source_file': path.name,
-        'source_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
-        'grouping': 'connected components of lemma and pronunciation',
-        'normalization': 'phonemic \\...\\ only; stress and length removed; '
-            'g r ʀ ɑ -> ɡ ʁ ʁ a (as the French profile); tie-bar affricates split; phone_mapper fra '
-            'inventory', 'deduplication': 'one example per distinct '
-            'pronunciation, majority syllabification'})
-    return examples, inventory, audit

@@ -137,7 +137,7 @@ placed the boundary:
 from syllabifier import boundaries, syllabify
 
 boundaries(['p', 'a', 'tː', 'o'], language='it')
-# [Boundary index 3 | shared 2]
+# [Boundary index 3 | shared_index 2]
 syllables = syllabify(['p', 'a', 'tː', 'o'], language='it')
 # [['p', 'a', 'tː'], ['o']]; syllables[1].shared == 'tː'
 ```
@@ -177,8 +177,9 @@ result = check_syllabification([['k', 'a'], ['s', 'a']], language='es')
 assert result.ok
 ```
 
-Legality is a separate phonotactic judgment. Findings are `no_nucleus`,
-`multiple_nuclei`, `illegal_onset`, and `unlisted_coda`. Unlisted codas are
+Legality is a separate phonotactic judgment. `Legality.finding` is None or
+one of `no_nucleus`, `multiple_nuclei`, `illegal_onset`, and
+`unlisted_coda`. Unlisted codas are
 advisory and do not make a syllable illegal. These tables are not exhaustive
 linguistic authorities: CELEX clusters are observed in all accepted CELEX
 words; the Romance profiles are provisional authored tables. CELEX profiles

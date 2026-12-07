@@ -20,12 +20,28 @@ splits them after the first consonant as well. The script's final-schwa
 deletion is not ported: phones are taken as given.
 '''
 
+from .languages import ConfigurationError
 from .learned import _Syllabifier
 
 GLIDES = frozenset({'j', 'w', 'ɥ'})
 LIQUIDS = frozenset({'l', 'ʁ'})
 C1 = frozenset({'p', 'k', 'b', 'ɡ', 'f', 's', 'ʃ', 'v', 'z', 'ʒ'})
 DENTAL_R = frozenset({('t', 'ʁ'), ('d', 'ʁ')})
+
+
+class PallierSyllabifier(_Syllabifier):
+    '''French rule syllabifier reproducing Lexique's syll convention.
+    language                must be fr
+    profile                 LanguageProfile; omit to load the packaged one
+    '''
+
+    def __init__(self, language='fr', profile=None):
+        if language != 'fr':
+            raise ConfigurationError('pallier is a French method (fr only)')
+        super().__init__(language, profile)
+
+    def _syllable_start(self, labels, left, right):
+        return right - _onset_length(labels[left + 1:right])
 
 
 def _onset_length(cluster):
@@ -49,20 +65,3 @@ def _onset_length(cluster):
     if n == 3 and tuple(cluster[:2]) in DENTAL_R and cluster[2] in GLIDES:
         return 3
     return n - 1
-
-
-class PallierSyllabifier(_Syllabifier):
-    '''French rule syllabifier reproducing Lexique's syll convention.
-    language                must be fr
-    profile                 LanguageProfile; omit to load the packaged one
-    '''
-
-    def __init__(self, language='fr', profile=None):
-        from .languages import ConfigurationError
-
-        if language != 'fr':
-            raise ConfigurationError('pallier is a French method (fr only)')
-        self._configure(language, profile)
-
-    def _boundary(self, labels, left, right):
-        return right - _onset_length(labels[left + 1:right])

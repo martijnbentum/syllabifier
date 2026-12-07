@@ -1,37 +1,14 @@
-'''Phone containers and conversion without language-specific mutation.'''
-
-from .utils import B, R, RE
+'''Read IPA labels from caller phones without language-specific mutation.'''
 
 
-class Phone:
-    '''A phone label; language validation happens at analysis time.
-    label                   one IPA phone, including multi-character phones
+def phone_labels(phones):
+    '''Read labels without ever splitting an IPA string into characters.
+    phones                  sequence of IPA strings or phone objects
     '''
-
-    def __init__(self, label):
-        if not isinstance(label, str) or not label:
-            raise ValueError('phone label must be a non-empty string')
-        self._label = label
-
-    @property
-    def label(self):
-        return self._label
-
-    def __repr__(self):
-        return f'{R}Phone{RE} {B}label {RE}{self.label}'
-
-    def __eq__(self, other):
-        if isinstance(other, str):
-            return self.label == other
-        if isinstance(other, Phone):
-            return self.label == other.label
-        return NotImplemented
-
-    def __hash__(self):
-        return hash(self.label)
+    return [phone_label(phone) for phone in phone_list(phones)]
 
 
-def phone_to_label(phone):
+def phone_label(phone):
     '''Read a label from a string or caller-owned phone object.
     phone                   IPA string or object with a .label attribute
     '''
@@ -41,10 +18,10 @@ def phone_to_label(phone):
     return label
 
 
-def phones_to_label(phones):
-    '''Read labels without ever splitting an IPA string into characters.
-    phones                  sequence of IPA strings or phone objects
+def phone_list(phones):
+    '''Return phones as a list; a string is refused, never split.
+    phones                  sequence or iterator of phones
     '''
     if isinstance(phones, (str, bytes)):
         raise TypeError('phones must be a sequence of phones, not a string')
-    return [phone_to_label(phone) for phone in phones]
+    return list(phones)

@@ -1,6 +1,6 @@
 # Provenance
 
-The Phone, Syllable, legality/result API, boundary feature templates,
+The Syllable, legality/result API, boundary feature templates,
 constrained decoding, and training approach are adapted from Martijn Bentum's
 MIT-licensed dutch_syllabifier. Its copyright and license are retained in
 LICENSE. The original package is neither imported nor modified at runtime.

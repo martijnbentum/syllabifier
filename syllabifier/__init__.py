@@ -6,7 +6,7 @@ from .learned import (ClassifierSyllabifier, CountSyllabifier,
     MaximalOnsetSyllabifier, RuleSyllabifier)
 from .pallier import PallierSyllabifier
 from .boundaries import Boundary
-from .phones import Phone, phone_to_label, phones_to_label
+from .phones import phone_label, phone_labels
 from .syllabifier import (
     METHODS,
     Legality,
@@ -24,11 +24,10 @@ __all__ = [
     'Boundary', 'DEFAULT_METHODS', 'LANGUAGES', 'METHODS',
     'ClassifierSyllabifier', 'ConfigurationError',
     'CountSyllabifier', 'LanguageProfile', 'Legality',
-    'MaximalOnsetSyllabifier', 'PallierSyllabifier', 'Phone', 'Result',
+    'MaximalOnsetSyllabifier', 'PallierSyllabifier', 'Result',
     'RuleSyllabifier', 'Syllable',
     'boundaries',
     'boundary_indices', 'default_method',
     'check_syllabification', 'get_language_profile', 'is_legal_syllable',
-    'phone_to_label',
-    'phones_to_label', 'resyllabify_phones', 'syllabify',
+    'phone_label', 'phone_labels', 'resyllabify_phones', 'syllabify',
 ]

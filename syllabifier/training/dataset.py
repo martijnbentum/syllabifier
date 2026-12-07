@@ -7,6 +7,10 @@ from pathlib import Path
 
 
 CELEX_NAMES = {'en': 'english', 'de': 'german', 'nl': 'dutch'}
+SYLLABIC = {'n': 'n̩', 'l': 'l̩', 'm': 'm̩'}
+SONORANTS = frozenset({'l', 'm', 'n', 'ŋ', 'r', 'j', 'w'})
+SYLLABIC_COPY_RULE = ('schwa + n/l/m after an obstruent within one '
+    'syllable becomes n̩/l̩/m̩; boundaries unchanged')
 
 
 def syllable_groups(phones, labels):
@@ -25,6 +29,45 @@ def syllable_groups(phones, labels):
             start = index + 1
     groups.append(phones[start:])
     return groups
+
+
+def flatten_syllables(syllables):
+    '''Return flat phones and boundary-after-phone labels (inverse of
+    syllable_groups).
+    syllables               list of phone lists
+    '''
+    phones, labels = [], []
+    for syllable in syllables:
+        phones += syllable
+        labels += [0] * (len(syllable) - 1) + [1]
+    return tuple(phones), tuple(labels[:-1])
+
+
+def lemma_group_keys(pairs):
+    '''Group pronunciations that share a lemma, transitively.
+    pairs                   (pronunciation, lemma) tuples
+
+    Returns {pronunciation: key}; the key is the component's smallest
+    pronunciation, so it is deterministic and independent of row order.
+    '''
+    parent = {}
+
+    def find(node):
+        parent.setdefault(node, node)
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    for phon, lemma in pairs:
+        left, right = find(('p', phon)), find(('l', lemma))
+        if left != right:
+            parent[max(left, right)] = min(left, right)
+    members = defaultdict(list)
+    for phon, _ in pairs:
+        members[find(('p', phon))].append(phon)
+    return {phon: 'c:' + min(group) for group in members.values()
+        for phon in group}
 
 
 def _lemma_key(word):
@@ -46,7 +89,7 @@ def _source_path(language, celex_data):
     return Path(celex_data) / folder / prefix / f'{prefix}.CD'
 
 
-def normalize_source_phone(phone, language):
+def celex_phone_to_ipa(phone, language):
     '''Correct shared DISC mappings for the selected source language.
     phone                   source CELEX Phone object
     language                en or de
@@ -79,9 +122,8 @@ def _record(word, key, roles, stats, language):
         stats['empty_pronunciations'] += 1
         return None
     _, labels = word_to_example(word)
-    phones = [normalize_source_phone(p, language) for p in word.phones]
-    for phone in word.phones:
-        label = normalize_source_phone(phone, language)
+    phones = [celex_phone_to_ipa(p, language) for p in word.phones]
+    for phone, label in zip(word.phones, phones):
         roles[label].add(phone.phoneme_type)
         if label != phone.ipa:
             stats['normalized_source_phone_tokens'] += 1
@@ -200,12 +242,6 @@ def overlap_audit(parts):
             len(values) > 1 for values in labels.values())}
 
 
-SYLLABIC = {'n': 'n̩', 'l': 'l̩', 'm': 'm̩'}
-SONORANTS = frozenset({'l', 'm', 'n', 'ŋ', 'r', 'j', 'w'})
-SYLLABIC_COPY_RULE = ('schwa + n/l/m after an obstruent within one '
-    'syllable becomes n̩/l̩/m̩; boundaries unchanged')
-
-
 def _make_syllabic(group, profile):
     '''Return a syllable with its first eligible schwa+sonorant merged.'''
     for index in range(1, len(group) - 1):
@@ -234,9 +270,5 @@ def syllabic_copies(examples, profile):
         changed = [_make_syllabic(g, profile) for g in groups]
         if changed == groups:
             continue
-        flat, boundaries = [], []
-        for group in changed:
-            flat += group
-            boundaries += [0] * (len(group) - 1) + [1]
-        copies.append((tuple(flat), tuple(boundaries[:-1]), key))
+        copies.append((*flatten_syllables(changed), key))
     return copies
